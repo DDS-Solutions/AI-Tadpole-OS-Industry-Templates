@@ -74,11 +74,13 @@ export default function ModeSelector({ templateCount = 0, onSelectMode, onBrowse
           <span className="brand-mark" aria-hidden="true"><Layers className="w-5 h-5" /></span>
           <span><strong>SWARM<span className="text-cyber-green">.</span></strong><span className="brand-subtitle">ARCHITECT / AI-TADPOLE-OS</span></span>
         </a>
-        <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-6">
-          <button type="button" onClick={onBrowseTemplates} className="nav-link">Template library <ArrowUpRight className="w-3.5 h-3.5" /></button>
+        <nav aria-label="Primary" className="flex items-center gap-3.5 sm:gap-6 shrink-0">
+          <button type="button" onClick={onBrowseTemplates} aria-label="Template library" className="nav-link inline-flex">
+            <span>Template<span className="hidden sm:inline"> library</span><span className="sm:hidden">s</span></span> <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
           {onImportArchive && (
-            <button type="button" onClick={() => importInputRef.current?.click()} className="nav-link">
-              <Upload className="w-3.5 h-3.5" /> Import archive
+            <button type="button" onClick={() => importInputRef.current?.click()} aria-label="Import archive" className="nav-link inline-flex">
+              <Upload className="w-3.5 h-3.5" /> <span>Import<span className="hidden sm:inline"> archive</span></span>
             </button>
           )}
           <a href="https://github.com/DDS-Solutions/AI-Tadpole-OS-Industry-Templates" target="_blank" rel="noopener noreferrer" className="nav-link hidden sm:inline-flex">Source <ArrowUpRight className="w-3.5 h-3.5" /></a>

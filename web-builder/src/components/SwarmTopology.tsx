@@ -114,10 +114,10 @@ export default function SwarmTopology({
     <section
       aria-label="Live swarm topology"
       data-testid="live-swarm-topology"
-      className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 text-left space-y-4"
+      className="p-5 rounded-xl bg-gradient-to-br from-[#12161b] to-[#0a0c10] border border-white/[0.11] shadow-[0_14px_38px_-22px_rgba(34,197,94,0.25)] text-left space-y-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800/60">
-        <div className="flex items-center gap-2 text-xs font-mono text-zinc-300 uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2 text-xs font-mono text-zinc-200 uppercase tracking-wider">
           <GitBranch className="w-3.5 h-3.5 text-cyber-green" aria-hidden="true" />
           <span>Live Swarm Topology</span>
           <HelpTip
@@ -132,7 +132,7 @@ export default function SwarmTopology({
               ? 'bg-red-950/40 border-red-800/60 text-red-300'
               : isFlatPeerSwarm
               ? 'bg-cyan-950/40 border-cyan-800/60 text-cyan-300'
-              : 'bg-cyber-green/10 border-cyber-green/25 text-cyber-green'
+              : 'bg-cyber-green/10 border-cyber-green/30 text-cyber-green'
           }`}
         >
           {hasTopologyIssue
@@ -145,85 +145,100 @@ export default function SwarmTopology({
         </span>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-0">
         {tiers.map((tierNodes, tierIdx) => (
-          <div key={tierIdx} className="space-y-2">
-            <div className="text-[10px] font-mono uppercase text-zinc-500">
-              {tierIdx === 0
-                ? (isFlatPeerSwarm ? 'Peer Agents (Autonomous Roots)' : 'Root Coordinator')
-                : `Tier ${tierIdx} Specialists`}
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {tierNodes.map(node => {
-                const supervisorLabel = node.effectiveSupervisor
-                  ? (agentNameById.get(node.effectiveSupervisor) || node.effectiveSupervisor)
-                  : null;
-                return (
-                  <li
-                    key={node.agent.id}
-                    className={`p-3 rounded-lg border text-xs space-y-1.5 ${
-                      node.hasCycle || node.hasDanglingSupervisor
-                        ? 'bg-red-950/20 border-red-800/60'
-                        : tierIdx === 0
-                        ? 'bg-cyber-green/5 border-cyber-green/35'
-                        : 'bg-zinc-900/70 border-zinc-800'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span aria-hidden="true" className="text-base shrink-0">{node.agent.emoji || '🤖'}</span>
-                        <div className="min-w-0">
-                          <div className="font-semibold text-zinc-100 truncate">{node.agent.name}</div>
-                          <div className="text-[10px] font-mono text-zinc-400 truncate">{node.agent.role || node.cleanId}</div>
+          <div key={tierIdx}>
+            {tierIdx > 0 && (
+              <div className="relative h-6 flex items-center justify-center" aria-hidden="true">
+                <div className="w-px h-full bg-gradient-to-b from-cyber-green/55 to-cyber-green/20" />
+                {tierNodes.length > 1 && (
+                  <div className="absolute top-1/2 left-1/4 right-1/4 h-px bg-cyber-green/20" />
+                )}
+                <span className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-cyber-green shadow-[0_0_8px_rgba(34,197,94,0.7)]" />
+              </div>
+            )}
+            <div className="space-y-2">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                {tierIdx === 0
+                  ? (isFlatPeerSwarm ? 'Peer Agents (Autonomous Roots)' : 'Root Coordinator')
+                  : `Tier ${tierIdx} Specialists`}
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {tierNodes.map(node => {
+                  const supervisorLabel = node.effectiveSupervisor
+                    ? (agentNameById.get(node.effectiveSupervisor) || node.effectiveSupervisor)
+                    : null;
+                  return (
+                    <li
+                      key={node.agent.id}
+                      className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
+                        node.hasCycle || node.hasDanglingSupervisor
+                          ? 'bg-red-950/30 border-red-800/60'
+                          : tierIdx === 0
+                          ? 'bg-gradient-to-br from-cyber-green/[0.10] via-zinc-900/90 to-zinc-950 border-cyber-green/45 shadow-[0_0_24px_-12px_rgba(34,197,94,0.3)]'
+                          : 'bg-zinc-900/90 border-white/[0.11]'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span aria-hidden="true" className="text-base shrink-0">{node.agent.emoji || '🤖'}</span>
+                          <div className="min-w-0">
+                            <div className="font-semibold text-zinc-100 truncate">{node.agent.name}</div>
+                            <div className="text-[10px] font-mono text-zinc-400 truncate">{node.agent.role || node.cleanId}</div>
+                          </div>
                         </div>
+                        <span className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border shrink-0 ${
+                          node.priority === 'critical'
+                            ? 'bg-cyber-green/15 border-cyber-green/35 text-cyber-green'
+                            : 'bg-zinc-950 border-zinc-700 text-zinc-300'
+                        }`}>
+                          {node.priority}
+                        </span>
                       </div>
-                      <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 shrink-0">
-                        {node.priority}
-                      </span>
-                    </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                      {supervisorLabel && (
-                        <span className="text-zinc-400">
-                          ↳ reports to <span className="text-zinc-200">{supervisorLabel}</span>
-                        </span>
-                      )}
-                      {node.hasCycle && (
-                        <span className="text-red-400 inline-flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Cycle detected
-                        </span>
-                      )}
-                      {node.hasDanglingSupervisor && (
-                        <span className="text-red-400 inline-flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Missing supervisor
-                        </span>
-                      )}
-                    </div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                        {supervisorLabel && (
+                          <span className="text-zinc-400">
+                            ↳ reports to <span className="text-zinc-200">{supervisorLabel}</span>
+                          </span>
+                        )}
+                        {node.hasCycle && (
+                          <span className="text-red-400 inline-flex items-center gap-1">
+                            <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Cycle detected
+                          </span>
+                        )}
+                        {node.hasDanglingSupervisor && (
+                          <span className="text-red-400 inline-flex items-center gap-1">
+                            <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Missing supervisor
+                          </span>
+                        )}
+                      </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-800/60 text-[10px] font-mono">
-                      {node.needsOversight ? (
-                        <span className="inline-flex items-center gap-1 text-amber-300">
-                          <Shield className="w-3 h-3" aria-hidden="true" /> Oversight
-                        </span>
-                      ) : (
-                        <span className="text-cyber-green/80">Read-only</span>
-                      )}
-                      {(node.agent.mcpTools?.length ?? 0) > 0 && (
-                        <span className="text-zinc-400">
-                          · {node.agent.mcpTools!.length} MCP {node.agent.mcpTools!.length === 1 ? 'grant' : 'grants'}
-                        </span>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-white/[0.07] text-[10px] font-mono">
+                        {node.needsOversight ? (
+                          <span className="inline-flex items-center gap-1 text-amber-300">
+                            <Shield className="w-3 h-3" aria-hidden="true" /> Oversight
+                          </span>
+                        ) : (
+                          <span className="text-cyber-green">Read-only</span>
+                        )}
+                        {(node.agent.mcpTools?.length ?? 0) > 0 && (
+                          <span className="text-zinc-400">
+                            · {node.agent.mcpTools!.length} MCP {node.agent.mcpTools!.length === 1 ? 'grant' : 'grants'}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         ))}
       </div>
 
       {(activeConnectors.length > 0 || workflows.length > 0) && (
-        <div className="pt-3 border-t border-zinc-800/60 flex flex-wrap gap-3 text-[11px] font-mono text-zinc-400">
+        <div className="pt-3 border-t border-white/[0.08] flex flex-wrap gap-3 text-[11px] font-mono text-zinc-300">
           {workflows.length > 0 && (
             <div className="flex items-center gap-1.5">
               <Workflow className="w-3.5 h-3.5 text-cyber-green shrink-0" aria-hidden="true" />

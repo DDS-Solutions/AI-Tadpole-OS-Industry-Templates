@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import {
-  Shield,
   Upload,
   Sparkles,
   Terminal,
@@ -134,8 +133,8 @@ function SwarmBuilderShell() {
     return (
       <div className="min-h-screen">
         {draftToast && (
-          <div role="status" className="fixed top-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm shadow-lg flex items-center gap-2">
-            <BookmarkCheck className="w-4 h-4" /> {draftToast}
+          <div role="status" className="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border border-cyber-green/35 text-zinc-100 text-sm shadow-2xl flex items-center gap-2.5">
+            <BookmarkCheck className="w-4 h-4 text-cyber-green shrink-0" /> <span>{draftToast}</span>
           </div>
         )}
         <ModeSelector
@@ -155,8 +154,8 @@ function SwarmBuilderShell() {
     <div className="workspace-shell min-h-screen flex flex-col items-center animate-fadeIn">
       <a href="#workspace-content" className="skip-link">Skip to workspace</a>
       {draftToast && (
-        <div role="status" className="fixed top-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 text-sm shadow-lg flex items-center gap-2">
-          <BookmarkCheck className="w-4 h-4" /> {draftToast}
+        <div role="status" className="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border border-cyber-green/35 text-zinc-100 text-sm shadow-2xl flex items-center gap-2.5">
+          <BookmarkCheck className="w-4 h-4 text-cyber-green shrink-0" /> <span>{draftToast}</span>
         </div>
       )}
 
@@ -182,18 +181,18 @@ function SwarmBuilderShell() {
           onClick={goHome}
           aria-label="Swarm Architect home"
           data-tooltip="Return to mode selector home view"
-          className="focus-sovereign tooltip-bottom flex items-center gap-3 text-left rounded-lg cursor-pointer"
+          className="focus-sovereign tooltip-bottom brand-lockup text-left rounded-lg cursor-pointer"
         >
-          <div className="bg-cyber-green/20 p-2.5 rounded-xl border border-cyber-green/30">
-            <Shield className="text-cyber-green w-6 h-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-white">Swarm Architect</h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-cyber-green font-semibold">v1.0</span>
-            </div>
-            <p className="text-xs text-zinc-500 font-mono uppercase tracking-widest">AI-Tadpole-OS Engine</p>
-          </div>
+          <span className="brand-mark" aria-hidden="true">
+            <Layers className="w-5 h-5" />
+          </span>
+          <span>
+            <h1 className="flex items-center gap-2">
+              <strong className="text-white">SWARM<span className="text-cyber-green">.</span></strong>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 border border-white/[0.08] text-cyber-green font-semibold tracking-normal">v1.0</span>
+            </h1>
+            <span className="brand-subtitle">ARCHITECT / AI-TADPOLE-OS</span>
+          </span>
         </button>
 
         <div className="workspace-toolbar">

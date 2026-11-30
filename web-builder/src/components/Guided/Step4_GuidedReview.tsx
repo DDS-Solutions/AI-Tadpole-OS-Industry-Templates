@@ -169,8 +169,8 @@ export default function Step4_GuidedReview({
       {/* Blueprint Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Card 1: Identity & Scope */}
-        <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+        <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
             <span className="uppercase">Organization</span>
             <button type="button" onClick={() => onJumpToStep(1)} aria-label="Edit organization" className="text-cyber-green hover:underline cursor-pointer">
               Edit
@@ -178,11 +178,11 @@ export default function Step4_GuidedReview({
           </div>
           <div className="space-y-1">
             <div className="text-base font-bold text-white">{companyInfo.name || 'Untitled Swarm'}</div>
-            <div className="text-xs text-zinc-400">{companyInfo.industry} &bull; {companyInfo.size} employees</div>
+            <div className="text-xs text-zinc-300">{companyInfo.industry} &bull; {companyInfo.size} employees</div>
             {companyInfo.goals && companyInfo.goals.length > 0 && (
-              <div className="flex flex-wrap gap-1 pt-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-1.5">
                 {companyInfo.goals.map(g => (
-                  <span key={g} className="px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 text-[10px] font-mono border border-zinc-800">
+                  <span key={g} className="px-2 py-0.5 rounded bg-zinc-950/90 text-zinc-200 text-[10px] font-mono border border-white/[0.09]">
                     {g}
                   </span>
                 ))}
@@ -192,42 +192,42 @@ export default function Step4_GuidedReview({
         </div>
 
         {/* Card 2: AI Team Roster */}
-        <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+        <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
             <span className="uppercase">Specialists ({agents.length})</span>
             <button type="button" onClick={() => onJumpToStep(2)} aria-label="Edit specialists" className="text-cyber-green hover:underline cursor-pointer">
               Edit
             </button>
           </div>
-          <div className="space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar pr-1">
+          <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-1">
             {agents.map(a => (
-              <div key={a.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 text-xs text-zinc-300">
-                <span className="flex items-center gap-1.5 min-w-0">
-                  <span className="shrink-0">{a.emoji || '🤖'}</span>
-                  <span className="font-medium text-white truncate">{a.name}</span>
-                </span>
-                <span className="text-[11px] font-mono text-zinc-500 sm:shrink-0 sm:text-right">{a.role}</span>
+              <div key={a.id} className="flex items-start gap-2 text-xs">
+                <span className="shrink-0 mt-0.5" aria-hidden="true">{a.emoji || '🤖'}</span>
+                <div className="min-w-0">
+                  <div className="font-semibold text-zinc-100 truncate">{a.name}</div>
+                  <div className="text-[11px] font-mono text-zinc-400 truncate">{a.role}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Card 3: Business Tools */}
-        <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+        <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
             <span className="uppercase">Connected Tools ({selectedConnectors.length})</span>
             <button type="button" onClick={() => onJumpToStep(3)} aria-label="Edit connected tools" className="text-cyber-green hover:underline cursor-pointer">
               Edit
             </button>
           </div>
           {selectedConnectors.length === 0 ? (
-            <div className="text-xs text-zinc-500 italic">No external tool connectors selected</div>
+            <div className="text-xs text-zinc-400 italic">No external tool connectors selected</div>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {selectedConnectors.map(cId => {
                 const conn = mcpCatalog.find(c => c.id === cId);
                 return (
-                  <span key={cId} className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
+                  <span key={cId} className="px-2.5 py-1 rounded-lg bg-zinc-950/90 border border-white/[0.09] text-xs text-zinc-200">
                     {conn?.name || cId}
                   </span>
                 );
@@ -237,8 +237,8 @@ export default function Step4_GuidedReview({
         </div>
 
         {/* Card 4: Governance & Approvals */}
-        <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+        <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3">
+          <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
             <span className="uppercase">Human Oversight</span>
             <span className={oversightAgents.length > 0 || hasUnknownPermissions ? 'text-amber-400 font-semibold' : 'text-cyber-green'}>
               {oversightAgents.length > 0
@@ -248,33 +248,33 @@ export default function Step4_GuidedReview({
                 : agents.length > 0 ? 'Read-only Capabilities' : 'No Specialists Configured'}
             </span>
           </div>
-          <div className="space-y-1.5 text-xs text-zinc-400">
+          <div className="space-y-1.5 text-xs text-zinc-300">
             {oversightAgents.length > 0 ? (
               <>
-                <div className="flex items-start gap-1.5 text-amber-200/90">
+                <div className="flex items-start gap-1.5 text-amber-200">
                   <Shield className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                   <span>
                     Operator oversight is required for: {oversightAgents.map(agent => agent.name).join(', ')}.
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-zinc-400 text-[11px]">
+                <div className="flex items-center gap-1.5 text-zinc-300 text-[11px]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyber-green shrink-0" />
                   <span>Review declared capabilities and approval settings before deployment.</span>
                 </div>
               </>
             ) : hasUnknownPermissions ? (
-              <div className="flex items-start gap-1.5 text-amber-200/90">
+              <div className="flex items-start gap-1.5 text-amber-200">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>Some capabilities or tool grants could not be verified. Resolve the permission diagnostics before deployment.</span>
               </div>
             ) : agents.length > 0 ? (
               <>
-                <div className="flex items-center gap-1.5 text-zinc-300">
+                <div className="flex items-center gap-1.5 text-zinc-200">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyber-green shrink-0" />
                   <span>The configured specialists declare only read-only capabilities and tool grants.</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-zinc-400 text-[11px]">
-                  <Shield className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                  <Shield className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                   <span>Recheck permissions whenever you change agents or connectors.</span>
                 </div>
               </>
@@ -284,15 +284,15 @@ export default function Step4_GuidedReview({
       </div>
 
       {/* Playbooks & Workflows Summary */}
-      <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3" data-testid="guided-playbooks-card">
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+      <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3" data-testid="guided-playbooks-card">
+        <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
           <span className="uppercase">Included Playbooks &amp; SOPs ({workflows.length})</span>
           <button type="button" onClick={onSwitchToAdvanced} className="text-cyber-green hover:underline cursor-pointer">
             Customize in Advanced
           </button>
         </div>
         {workflows.length === 0 ? (
-          <p className="text-xs text-zinc-500 italic">No playbooks attached yet. Add workflows in Advanced Setup if needed.</p>
+          <p className="text-xs text-zinc-400 italic">No playbooks attached yet. Add workflows in Advanced Setup if needed.</p>
         ) : (
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             {workflows.map(wf => {
@@ -302,14 +302,14 @@ export default function Step4_GuidedReview({
                 .replace(/^#+\s*/, '')
                 .replace(/^[-*]\s+/, '');
               return (
-                <li key={wf.id} className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/80 space-y-1">
+                <li key={wf.id} className="p-3 rounded-lg bg-zinc-950/75 border border-white/[0.08] space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-zinc-100 truncate">{wf.name}</span>
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 shrink-0">
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-300 shrink-0">
                       {wf.isOkfPlaybook ? 'OKF Playbook' : 'Workflow SOP'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-zinc-400 line-clamp-1">{summaryLine}</p>
+                  <p className="text-[11px] text-zinc-300/90 line-clamp-1">{summaryLine}</p>
                 </li>
               );
             })}
@@ -318,19 +318,19 @@ export default function Step4_GuidedReview({
       </div>
 
       {/* Pre-Export Capabilities & Egress Disclosure */}
-      <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3" data-testid="swarm-disclosure-card">
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+      <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/[0.1] space-y-3" data-testid="swarm-disclosure-card">
+        <div className="flex items-center justify-between text-xs font-mono text-zinc-300 border-b border-white/[0.08] pb-2">
           <span className="uppercase">What This Swarm Can Do (Pre-Export Disclosure)</span>
-          <span className="text-[11px] text-zinc-500">Static Capability Manifest</span>
+          <span className="text-[11px] text-zinc-400">Static Capability Manifest</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div>
-            <div className="text-[10px] font-mono uppercase text-zinc-500 mb-1">Declared Runtime Tools</div>
-            <div className="text-zinc-300 font-mono">{disclosure.capabilities.join(', ') || 'None'}</div>
+            <div className="text-[10px] font-mono uppercase text-zinc-400 mb-1">Declared Runtime Tools</div>
+            <div className="text-zinc-200 font-mono">{disclosure.capabilities.join(', ') || 'None'}</div>
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-zinc-500 mb-1">MCP Grants &amp; Env Variables</div>
-            <div className="text-zinc-300 font-mono">
+            <div className="text-[10px] font-mono uppercase text-zinc-400 mb-1">MCP Grants &amp; Env Variables</div>
+            <div className="text-zinc-200 font-mono">
               {disclosure.mcpGrants.length > 0 ? disclosure.mcpGrants.join(', ') : 'No MCP tool grants'}
               {disclosure.requiredEnvVars.length > 0 ? ` (Env: ${disclosure.requiredEnvVars.join(', ')})` : ''}
             </div>
