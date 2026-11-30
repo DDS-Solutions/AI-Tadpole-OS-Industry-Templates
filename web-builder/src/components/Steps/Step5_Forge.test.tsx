@@ -77,4 +77,31 @@ describe('Advanced export validation gate', () => {
     expect(html).toContain('workflows/ (1 file)');
     expect(html).toContain('knowledge/ (1 playbook + knowledge.json)');
   });
+
+  it('counts agents with mutating MCP tool grants in Oversight Agents telemetry', () => {
+    const html = renderToStaticMarkup(
+      <Step5_Forge
+        companyInfo={{ name: 'Acme' }}
+        agents={[{ ...agent, mcpTools: ['crm:update_record'], requiresOversight: false }]}
+        workflows={[]}
+        selectedConnectors={['mcp-crm']}
+        mcpCatalog={[{
+          id: 'mcp-crm',
+          name: 'CRM',
+          category: 'CRM',
+          description: 'CRM connector',
+          version: '1.0.0',
+          path: 'mcp-blueprints/crm',
+          tools: [{ id: 'crm:update_record', name: 'Update Record', description: 'Mutates CRM', risk: 'write' }],
+        }]}
+        validationIssues={[]}
+        isExporting={false}
+        onExport={vi.fn()}
+        onPrevious={vi.fn()}
+        onReset={vi.fn()}
+      />,
+    );
+
+    expect(html).toMatch(/Oversight Agents<\/div><div[^>]*>1<\/div>/);
+  });
 });

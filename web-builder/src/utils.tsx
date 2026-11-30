@@ -1,13 +1,14 @@
 import React from 'react';
 
 export const highlightText = (text: string, search: string): React.JSX.Element => {
-  if (!search.trim()) return <span>{text}</span>;
-  const regex = new RegExp(`(${search.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
+  const trimmed = search.trim();
+  if (!trimmed) return <span>{text}</span>;
+  const regex = new RegExp(`(${trimmed.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
   const parts = text.split(regex);
   return (
     <span>
       {parts.map((part, i) =>
-        regex.test(part) ? (
+        i % 2 === 1 ? (
           <span key={i} className="text-cyber-green bg-cyber-green/10 px-0.5 rounded font-semibold">
             {part}
           </span>

@@ -3,6 +3,9 @@ import type { Agent, CompanyInfo, MCPConnector, ValidationIssue, WorkflowItem } 
 import { DANGEROUS_SKILL_SET, VALID_RUNTIME_CAPABILITIES } from '../../constants/capabilities';
 import { buildSwarmDisclosureSummary } from '../../utils/disclosureSummary';
 import { normalizeMcpGrant } from '../../utils/mcpGrants';
+import SwarmTopology from '../SwarmTopology';
+import ArchiveInspector from '../ArchiveInspector';
+import ExportHandoffCard, { type ExportHandoffSummary } from '../ExportHandoffCard';
 
 interface Step4GuidedReviewProps {
   companyInfo: CompanyInfo;
@@ -12,6 +15,8 @@ interface Step4GuidedReviewProps {
   mcpCatalog: MCPConnector[];
   validationIssues: ValidationIssue[];
   isExporting: boolean;
+  lastExportResult?: ExportHandoffSummary | null;
+  onDismissExportResult?: () => void;
   onExport: () => void;
   onSaveDraft: () => boolean;
   onSwitchToAdvanced: () => void;
@@ -28,6 +33,8 @@ export default function Step4_GuidedReview({
   mcpCatalog,
   validationIssues,
   isExporting,
+  lastExportResult,
+  onDismissExportResult,
   onExport,
   onSaveDraft,
   onSwitchToAdvanced,
@@ -140,6 +147,7 @@ export default function Step4_GuidedReview({
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => {
                     if (issue.section === 'identity') onJumpToStep(1);
                     else if (issue.section === 'agents') onJumpToStep(2);
@@ -147,6 +155,7 @@ export default function Step4_GuidedReview({
                     else if (issue.section === 'workflows') onSwitchToAdvanced();
                     else onJumpToStep(1);
                   }}
+                  aria-label={issue.section === 'workflows' ? `Edit in Advanced: ${issue.message}` : `Edit: ${issue.message}`}
                   className="text-cyber-green hover:underline shrink-0 text-[11px] font-mono cursor-pointer"
                 >
                   {issue.section === 'workflows' ? 'Edit in Advanced \u2192' : 'Edit \u2192'}
@@ -163,7 +172,7 @@ export default function Step4_GuidedReview({
         <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
             <span className="uppercase">Organization</span>
-            <button onClick={() => onJumpToStep(1)} className="text-cyber-green hover:underline cursor-pointer">
+            <button type="button" onClick={() => onJumpToStep(1)} aria-label="Edit organization" className="text-cyber-green hover:underline cursor-pointer">
               Edit
             </button>
           </div>
@@ -186,11 +195,11 @@ export default function Step4_GuidedReview({
         <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
             <span className="uppercase">Specialists ({agents.length})</span>
-            <button onClick={() => onJumpToStep(2)} className="text-cyber-green hover:underline cursor-pointer">
+            <button type="button" onClick={() => onJumpToStep(2)} aria-label="Edit specialists" className="text-cyber-green hover:underline cursor-pointer">
               Edit
             </button>
           </div>
-          <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+          <div className="space-y-1.5 max-h-36 overflow-y-auto custom-scrollbar pr-1">
             {agents.map(a => (
               <div key={a.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 text-xs text-zinc-300">
                 <span className="flex items-center gap-1.5 min-w-0">
@@ -207,7 +216,7 @@ export default function Step4_GuidedReview({
         <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
             <span className="uppercase">Connected Tools ({selectedConnectors.length})</span>
-            <button onClick={() => onJumpToStep(3)} className="text-cyber-green hover:underline cursor-pointer">
+            <button type="button" onClick={() => onJumpToStep(3)} aria-label="Edit connected tools" className="text-cyber-green hover:underline cursor-pointer">
               Edit
             </button>
           </div>
@@ -274,6 +283,40 @@ export default function Step4_GuidedReview({
         </div>
       </div>
 
+      {/* Playbooks & Workflows Summary */}
+      <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3" data-testid="guided-playbooks-card">
+        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
+          <span className="uppercase">Included Playbooks &amp; SOPs ({workflows.length})</span>
+          <button type="button" onClick={onSwitchToAdvanced} className="text-cyber-green hover:underline cursor-pointer">
+            Customize in Advanced
+          </button>
+        </div>
+        {workflows.length === 0 ? (
+          <p className="text-xs text-zinc-500 italic">No playbooks attached yet. Add workflows in Advanced Setup if needed.</p>
+        ) : (
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {workflows.map(wf => {
+              const lines = (wf.description || '').split('\n').map(line => line.trim()).filter(Boolean);
+              const proseLine = lines.find(line => !line.startsWith('#') && !/^[-*_]{3,}$/.test(line));
+              const summaryLine = (proseLine || lines[0] || 'Standard operating procedure')
+                .replace(/^#+\s*/, '')
+                .replace(/^[-*]\s+/, '');
+              return (
+                <li key={wf.id} className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/80 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-zinc-100 truncate">{wf.name}</span>
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 shrink-0">
+                      {wf.isOkfPlaybook ? 'OKF Playbook' : 'Workflow SOP'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-400 line-clamp-1">{summaryLine}</p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+
       {/* Pre-Export Capabilities & Egress Disclosure */}
       <div className="p-5 rounded-xl bg-zinc-950 border border-zinc-800/80 space-y-3" data-testid="swarm-disclosure-card">
         <div className="flex items-center justify-between text-xs font-mono text-zinc-400 border-b border-zinc-800/60 pb-2">
@@ -306,6 +349,23 @@ export default function Step4_GuidedReview({
         )}
       </div>
 
+      {/* Live Swarm Topology & Pre-Export File Inspector */}
+      <SwarmTopology
+        agents={agents}
+        workflows={workflows}
+        selectedConnectors={selectedConnectors}
+        mcpCatalog={mcpCatalog}
+      />
+
+      <ArchiveInspector
+        companyInfo={companyInfo}
+        agents={agents}
+        workflows={workflows}
+        selectedConnectors={selectedConnectors}
+        mcpCatalog={mcpCatalog}
+        disabled={!isReady}
+      />
+
       {/* Primary Action Area */}
       <div className="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
@@ -334,6 +394,13 @@ export default function Step4_GuidedReview({
           {isExporting ? 'Packaging Swarm...' : 'Download AI-Tadpole-OS Swarm'}
         </button>
       </div>
+
+      {lastExportResult && (
+        <ExportHandoffCard
+          summary={lastExportResult}
+          onDismiss={() => onDismissExportResult?.()}
+        />
+      )}
 
       {/* Secondary Actions & Advanced Transition */}
       <div className="pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">

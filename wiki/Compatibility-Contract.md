@@ -2,7 +2,7 @@
 
 This registry supports the public [AI-Tadpole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) distribution (`v1.1.464`), with authoritative upstream implementation contracts pinned in [`COMPATIBILITY_MATRIX.md`](../COMPATIBILITY_MATRIX.md) and [`compatibility.lock.json`](../compatibility.lock.json).
 
-The current read-only audit verified [DDS-Solutions/AI-TadPole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) Release `v1.1.464` at commit `2dfc14f1bc52b9da7acbdb27a00985aff0b6dfff` on 2026-11-13. See [`COMPATIBILITY_MATRIX.md`](../COMPATIBILITY_MATRIX.md) for field-to-source evidence.
+The current read-only audit verified [DDS-Solutions/AI-TadPole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) Release `v1.1.464` at commit `a96b98d2d7a3b740028694c6f528fb2166be161d` on 2026-11-25. See [`COMPATIBILITY_MATRIX.md`](../COMPATIBILITY_MATRIX.md) for field-to-source evidence.
 
 ## Required audit before implementation
 
@@ -31,9 +31,10 @@ Before changing a schema, validator, archive, migration, workflow, MCP layout, k
 
 ## Known upstream boundaries
 
-- The hardened `v1.1.464` install transaction validates and stages all supported artifacts before writing (with rollback on failure), resolves MCP `env` / `${NAME}` placeholders (`Mcp_Secrets_Wizard_Modal`), enforces `mcp_tools` at tool advertisement and pre-execution, and uses `directives/` with `data/workflows` as legacy fallback.
+- The hardened `v1.1.464` install transaction validates and stages all supported artifacts before writing (with rollback on failure), requires `RequireAdmin` (`NEURAL_ADMIN_TOKEN`) on `/v1/engine/templates/{install,import,uninstall}`, resolves MCP `env` / `${NAME}` placeholders (`Mcp_Secrets_Wizard_Modal`), enforces `mcp_tools` at tool advertisement and pre-execution, and uses `directives/` with `.agent/workflows/` and `data/workflows` as fallbacks.
 - `knowledge.json` and `knowledge/*.md` power UI preview (`PlaybookPreview[]`) and are schema-validated; the hardened install transaction does not claim automatic install-time OKF knowledge-store ingestion.
 - Automatic installation and verification of external MCP package dependencies (`connector-lock.json` / `npx` packages) remain operator/upstream responsibilities.
+- **Open consumer defects at `a96b98d2d7a3`**: (1) `server-rs/src/agent/types/model/config.rs` (`ModelConfig`) uses `#[serde(rename_all = "camelCase")]` without snake_case aliases (`alias = "model_id"`, `alias = "system_prompt"`, `alias = "max_turns"`), dropping snake_case nested `model_config.*` fields unless `model_override` or upstream aliases are applied; (2) `server-rs/src/security/command_guard.rs` restricts `allowed_commands` (excluding `python3`/`npx`), requires `TADPOLE_TRUST_INTERPRETERS=1` to launch stdio `python`/`node` MCP servers, and includes `execution/` in `dangerous_flags` (rejecting file-backed `execution/*.py` MCP launchers during `validate_mcp_server_config`).
 
 Do not describe these boundaries as solved by registry metadata.
 

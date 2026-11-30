@@ -1,29 +1,12 @@
 import { Globe, Zap, Shield } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { INDUSTRY_CODES_MAP } from '../../constants';
 import { getCompanySizeOptions } from '../../constants/companySizes';
-import type { TemplateItem } from '../../types';
-
-interface Industry {
-  name: string;
-  path: string;
-  keywords: string[];
-}
-
-interface CompanyInfo {
-  name: string;
-  size: string;
-  description: string;
-  mission: string;
-  industry: string;
-  industryPath: string;
-  industryCode: string;
-}
+import type { CompanyInfo, IndustryItem, TemplateItem } from '../../types';
 
 interface Step1Props {
   companyInfo: CompanyInfo;
   setCompanyInfo: (info: CompanyInfo) => void;
-  dynamicIndustries: Industry[];
+  dynamicIndustries: IndustryItem[];
   dynamicRegistry: TemplateItem[];
   selectedTemplateId: string | null;
   setSelectedTemplateId: (id: string | null) => void;
@@ -60,13 +43,9 @@ export default function Step1_CompanyMission({
   onNext
 }: Step1Props) {
   return (
-    <motion.div
-      key="step1"
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
+    <div
       data-tooltip="Phase 1: Configures your organization's metadata, NAICS/SIC industry code classification, and target directory paths."
-      className="w-full sovereign-panel p-5 sm:p-8"
+      className="w-full sovereign-panel p-5 sm:p-8 animate-fadeIn"
     >
       <div className="flex items-center gap-3 mb-6 text-cyber-green">
         <Globe className="w-5 h-5 shrink-0" />
@@ -263,6 +242,7 @@ export default function Step1_CompanyMission({
               onChange={e => setCompanyInfo({...companyInfo, description: e.target.value})}
             />
             <button
+              type="button"
               onClick={onAiAssist}
               className="absolute bottom-4 right-4 bg-cyber-green/10 text-cyber-green hover:bg-cyber-green/20 p-2 rounded-lg border border-cyber-green/30 flex items-center gap-2 text-sm transition-all cursor-pointer"
             >
@@ -306,7 +286,7 @@ export default function Step1_CompanyMission({
                   }`}
                 >
                   <span className="block font-bold text-xs text-zinc-200">{t.name}</span>
-                  <span className="block text-[10px] text-zinc-550 mt-1.5 leading-relaxed">{t.description}</span>
+                  <span className="block text-[10px] text-zinc-400 mt-1.5 leading-relaxed">{t.description}</span>
                 </button>
               ))
             }
@@ -316,6 +296,7 @@ export default function Step1_CompanyMission({
 
       <div className="mt-8 sm:mt-12 flex flex-wrap justify-end gap-3">
         <button
+          type="button"
           onClick={onNext}
           disabled={!companyInfo.name.trim() || !companyInfo.industry.trim()}
           className="w-full sm:w-auto bg-neural-pulse text-zinc-950 font-bold px-8 py-3 rounded-lg hover:bg-white disabled:opacity-50 transition-all cursor-pointer"
@@ -323,6 +304,6 @@ export default function Step1_CompanyMission({
           Next Architecture
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,5 +1,3 @@
-import type { TemplateItem } from './types';
-
 export const INDUSTRY_MAP = [
   {
     "name": "Legal Services",
@@ -464,8 +462,6 @@ export const INDUSTRY_MAP = [
   ]
 }
 ];
-
-export const REGISTRY: TemplateItem[] = [];
 
 export const INDUSTRY_CODES_MAP: Record<string, { code: string; label: string }[]> = {
   "Legal Services": [

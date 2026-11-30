@@ -18,6 +18,8 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "mode": { "type": "string", "enum": ["auto", "prefer_http", "http", "stdio"] },
+          "deferred": { "type": "boolean" },
           "command": { "type": "string", "enum": ["node", "npx", "python", "python3"] },
           "args": {
             "type": "array",
@@ -38,11 +40,49 @@
             "items": { "type": "string", "enum": ["2026-07-28", "2024-11-05"] }
           },
           "cwd": { "type": "string" },
-          "transport": { "type": "string" }
+          "transport": { "type": "string" },
+          "http": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "minLength": 1 },
+              "protocol_versions": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["2026-07-28", "2024-11-05"] }
+              },
+              "resource": { "type": ["string", "null"] },
+              "headers": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
+              "discovery_timeout_ms": { "type": "integer", "minimum": 1, "maximum": 300000 },
+              "tool_timeout_ms": { "type": "integer", "minimum": 1, "maximum": 300000 }
+            }
+          },
+          "stdio_fallback": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command"],
+            "properties": {
+              "command": { "type": "string", "enum": ["node", "npx", "python", "python3"] },
+              "args": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "cwd": { "type": ["string", "null"] },
+              "env": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              }
+            }
+          }
         },
         "anyOf": [
           { "required": ["command"] },
-          { "required": ["url"] }
+          { "required": ["url"] },
+          { "required": ["http"] },
+          { "required": ["stdio_fallback"] }
         ]
       }
     }

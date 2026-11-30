@@ -86,4 +86,13 @@ describe('highlightText', () => {
     const markup = renderToStaticMarkup(el);
     expect(markup).toContain('<span class="text-cyber-green bg-cyber-green/10 px-0.5 rounded font-semibold">(1.0)</span>');
   });
+
+  it('should highlight all repeated and adjacent occurrences deterministically', () => {
+    const el = highlightText('crm and CRM and crmcrm', 'crm');
+    const markup = renderToStaticMarkup(el);
+    const highlightClass = 'text-cyber-green bg-cyber-green/10 px-0.5 rounded font-semibold';
+    expect(markup).toBe(
+      `<span class="${highlightClass}">crm</span> and <span class="${highlightClass}">CRM</span> and <span class="${highlightClass}">crm</span><span class="${highlightClass}">crm</span>`,
+    );
+  });
 });

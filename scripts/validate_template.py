@@ -439,9 +439,11 @@ def _validate_model_config_slot(
         errors.append(f"{slot_name}: provider 'openai' cannot be paired with '{cfg.get('model_id')}'")
     elif provider == "deepseek" and not model_id.startswith("deepseek"):
         errors.append(f"{slot_name}: provider 'deepseek' cannot be paired with '{cfg.get('model_id')}'")
-    elif provider == "ollama-cloud" and not model_id.endswith("-cloud"):
-        errors.append(f"{slot_name}: provider 'ollama-cloud' requires a '-cloud' model identifier: '{cfg.get('model_id')}'")
-    elif provider == "ollama" and model_id.endswith("-cloud"):
+    elif provider == "ollama-cloud" and not (
+        model_id.endswith("-cloud") or model_id.endswith(":cloud") or "ollama-cloud" in model_id
+    ):
+        errors.append(f"{slot_name}: provider 'ollama-cloud' requires a '-cloud' or ':cloud' model identifier: '{cfg.get('model_id')}'")
+    elif provider == "ollama" and (model_id.endswith("-cloud") or model_id.endswith(":cloud")):
         errors.append(f"{slot_name}: provider 'ollama' cannot be paired with cloud identifier '{cfg.get('model_id')}'")
 
     max_turns = cfg.get("max_turns")
@@ -555,6 +557,97 @@ def validate_workflow_content(content: str) -> list[str]:
     return errors
 
 
+def _validate_mcp_stdio_fields(stdio: dict[str, Any], prefix: str, errors: list[str]) -> None:
+    command = stdio.get("command")
+    if not isinstance(command, str) or not command.strip():
+        errors.append(f"{prefix}.command must be a non-empty string")
+        return
+    if command.strip().lower() not in ALLOWED_MCP_COMMANDS:
+        errors.append(
+            f"{prefix}.command must use an approved executable: "
+            f"{', '.join(sorted(ALLOWED_MCP_COMMANDS))}"
+        )
+    args = stdio.get("args")
+    if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+        errors.append(f"{prefix}.args must be an array of strings")
+    else:
+        for index, arg in enumerate(args):
+            if SHELL_CONTROL.search(arg):
+                errors.append(f"{prefix}.args[{index}] contains shell control syntax")
+        normalized_command = command.strip().lower()
+        if normalized_command in {"python", "python3"} and any(
+            arg in {"-c", "-m"} for arg in args
+        ):
+            errors.append(f"{prefix}.args must reference a reviewed source file, not inline/module execution")
+        if normalized_command == "node" and any(
+            arg in {"-e", "--eval", "-p", "--print"} for arg in args
+        ):
+            errors.append(f"{prefix}.args must reference a reviewed source file, not inline execution")
+        if normalized_command == "npx" and not any(
+            arg in {"--no-install", "--offline"} for arg in args
+        ) and not any(arg.endswith((".js", ".mjs", ".cjs", ".ts")) for arg in args):
+            errors.append(f"{prefix}.args must reference a local script file or enforce --no-install / --offline")
+
+
+def _validate_mcp_env_map(env: Any, prefix: str, errors: list[str]) -> None:
+    if not isinstance(env, dict) or not all(
+        isinstance(key, str) and isinstance(value, str) for key, value in env.items()
+    ):
+        errors.append(f"{prefix}.env must be an object of string values")
+        return
+    for key, value in env.items():
+        if not VALID_ENV_OR_HEADER_VAR.fullmatch(key):
+            errors.append(f"{prefix}.env.{key} has an invalid environment variable name")
+        elif key.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
+            errors.append(f"{prefix}.env.{key} cannot override reserved engine variable '{key}'")
+        if value.startswith("${") and value.endswith("}"):
+            var_name = value[2:-1]
+            if not VALID_ENV_OR_HEADER_VAR.fullmatch(var_name):
+                errors.append(f"{prefix}.env.{key} has an invalid environment placeholder '{value}'")
+            elif var_name.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
+                errors.append(f"{prefix}.env.{key} cannot reference reserved engine secret '{value}'")
+        elif SENSITIVE_ENV_NAME.search(key) and not SAFE_PLACEHOLDER.fullmatch(value.strip()):
+            errors.append(
+                f"{prefix}.env.{key} must be an explicit local-configuration placeholder"
+            )
+
+
+def _validate_mcp_headers_map(headers: Any, prefix: str, errors: list[str]) -> None:
+    if not isinstance(headers, dict) or not all(
+        isinstance(key, str) and isinstance(value, str) for key, value in headers.items()
+    ):
+        errors.append(f"{prefix}.headers must be an object of string values")
+        return
+    for key, value in headers.items():
+        if not key.strip():
+            errors.append(f"{prefix}.headers has an empty header name")
+        elif not VALID_HEADER_TOKEN_PATTERN.fullmatch(key):
+            errors.append(f"{prefix}.headers.{key} is not a valid HTTP header token")
+        elif key.lower() in RESERVED_MCP_HTTP_HEADERS or key.lower().startswith(RESERVED_MCP_HTTP_HEADER_PREFIXES):
+            errors.append(f"{prefix}.headers.{key} cannot override transport-owned HTTP header '{key}'")
+        if "\r" in value or "\n" in value:
+            errors.append(f"{prefix}.headers.{key} cannot contain CR/LF characters")
+        if value.startswith("${") and value.endswith("}"):
+            var_name = value[2:-1]
+            if not VALID_ENV_OR_HEADER_VAR.fullmatch(var_name):
+                errors.append(f"{prefix}.headers.{key} has an invalid header placeholder '{value}'")
+            elif var_name.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
+                errors.append(f"{prefix}.headers.{key} cannot reference reserved engine secret '{value}'")
+        elif SENSITIVE_ENV_NAME.search(key) and not SAFE_PLACEHOLDER.fullmatch(value.strip()):
+            errors.append(
+                f"{prefix}.headers.{key} must be an explicit local-configuration placeholder"
+            )
+
+
+def _validate_mcp_http_url(url: Any, field_name: str, prefix: str, errors: list[str]) -> None:
+    if not isinstance(url, str) or not url.strip():
+        errors.append(f"{prefix}.{field_name} must be a non-empty string")
+    else:
+        parsed = urllib.parse.urlparse(url.strip())
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            errors.append(f"{prefix}.{field_name} must use http or https scheme with valid host")
+
+
 def validate_mcp_payload(config: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(config, dict):
@@ -577,96 +670,28 @@ def validate_mcp_payload(config: Any) -> list[str]:
 
         has_command = isinstance(server.get("command"), str) and bool(server["command"].strip())
         has_url = isinstance(server.get("url"), str) and bool(server["url"].strip())
+        has_http = isinstance(server.get("http"), dict)
+        has_stdio_fallback = isinstance(server.get("stdio_fallback"), dict)
 
-        if not has_command and not has_url:
-            errors.append(f"{prefix} must specify either 'command' or 'url'")
+        if not has_command and not has_url and not has_http and not has_stdio_fallback:
+            errors.append(f"{prefix} must specify either 'command' or 'url' (or nested 'http'/'stdio_fallback')")
+
+        if "mode" in server:
+            mode = server.get("mode")
+            if mode not in {"auto", "prefer_http", "http", "stdio"}:
+                errors.append(f"{prefix}.mode must be one of: auto, prefer_http, http, stdio")
 
         if has_command:
-            command = server["command"]
-            if command.strip().lower() not in ALLOWED_MCP_COMMANDS:
-                errors.append(
-                    f"{prefix}.command must use an approved executable: "
-                    f"{', '.join(sorted(ALLOWED_MCP_COMMANDS))}"
-                )
-            args = server.get("args")
-            if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
-                errors.append(f"{prefix}.args must be an array of strings")
-            else:
-                for index, arg in enumerate(args):
-                    if SHELL_CONTROL.search(arg):
-                        errors.append(f"{prefix}.args[{index}] contains shell control syntax")
-                normalized_command = command.strip().lower() if isinstance(command, str) else ""
-                if normalized_command in {"python", "python3"} and any(
-                    arg in {"-c", "-m"} for arg in args
-                ):
-                    errors.append(f"{prefix}.args must reference a reviewed source file, not inline/module execution")
-                if normalized_command == "node" and any(
-                    arg in {"-e", "--eval", "-p", "--print"} for arg in args
-                ):
-                    errors.append(f"{prefix}.args must reference a reviewed source file, not inline execution")
-                if normalized_command == "npx" and not any(
-                    arg in {"--no-install", "--offline"} for arg in args
-                ) and not any(arg.endswith((".js", ".mjs", ".cjs", ".ts")) for arg in args):
-                    errors.append(f"{prefix}.args must reference a local script file or enforce --no-install / --offline")
+            _validate_mcp_stdio_fields(server, prefix, errors)
 
         if "url" in server:
-            url = server.get("url")
-            if not isinstance(url, str) or not url.strip():
-                errors.append(f"{prefix}.url must be a non-empty string")
-            else:
-                parsed = urllib.parse.urlparse(url.strip())
-                if parsed.scheme not in ("http", "https") or not parsed.netloc:
-                    errors.append(f"{prefix}.url must use http or https scheme with valid host")
+            _validate_mcp_http_url(server.get("url"), "url", prefix, errors)
 
         if "env" in server:
-            env = server.get("env", {})
-            if not isinstance(env, dict) or not all(
-                isinstance(key, str) and isinstance(value, str) for key, value in env.items()
-            ):
-                errors.append(f"{prefix}.env must be an object of string values")
-            else:
-                for key, value in env.items():
-                    if not VALID_ENV_OR_HEADER_VAR.fullmatch(key):
-                        errors.append(f"{prefix}.env.{key} has an invalid environment variable name")
-                    elif key.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
-                        errors.append(f"{prefix}.env.{key} cannot override reserved engine variable '{key}'")
-                    if value.startswith("${") and value.endswith("}"):
-                        var_name = value[2:-1]
-                        if not VALID_ENV_OR_HEADER_VAR.fullmatch(var_name):
-                            errors.append(f"{prefix}.env.{key} has an invalid environment placeholder '{value}'")
-                        elif var_name.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
-                            errors.append(f"{prefix}.env.{key} cannot reference reserved engine secret '{value}'")
-                    elif SENSITIVE_ENV_NAME.search(key) and not SAFE_PLACEHOLDER.fullmatch(value.strip()):
-                        errors.append(
-                            f"{prefix}.env.{key} must be an explicit local-configuration placeholder"
-                        )
+            _validate_mcp_env_map(server.get("env"), prefix, errors)
 
         if "headers" in server:
-            headers = server.get("headers", {})
-            if not isinstance(headers, dict) or not all(
-                isinstance(key, str) and isinstance(value, str) for key, value in headers.items()
-            ):
-                errors.append(f"{prefix}.headers must be an object of string values")
-            else:
-                for key, value in headers.items():
-                    if not key.strip():
-                        errors.append(f"{prefix}.headers has an empty header name")
-                    elif not VALID_HEADER_TOKEN_PATTERN.fullmatch(key):
-                        errors.append(f"{prefix}.headers.{key} is not a valid HTTP header token")
-                    elif key.lower() in RESERVED_MCP_HTTP_HEADERS or key.lower().startswith(RESERVED_MCP_HTTP_HEADER_PREFIXES):
-                        errors.append(f"{prefix}.headers.{key} cannot override transport-owned HTTP header '{key}'")
-                    if "\r" in value or "\n" in value:
-                        errors.append(f"{prefix}.headers.{key} cannot contain CR/LF characters")
-                    if value.startswith("${") and value.endswith("}"):
-                        var_name = value[2:-1]
-                        if not VALID_ENV_OR_HEADER_VAR.fullmatch(var_name):
-                            errors.append(f"{prefix}.headers.{key} has an invalid header placeholder '{value}'")
-                        elif var_name.strip().upper() in ENGINE_PRIVATE_ENV_VARS:
-                            errors.append(f"{prefix}.headers.{key} cannot reference reserved engine secret '{value}'")
-                    elif SENSITIVE_ENV_NAME.search(key) and not SAFE_PLACEHOLDER.fullmatch(value.strip()):
-                        errors.append(
-                            f"{prefix}.headers.{key} must be an explicit local-configuration placeholder"
-                        )
+            _validate_mcp_headers_map(server.get("headers"), prefix, errors)
 
         if "protocol_version" in server:
             protocol_version = server.get("protocol_version")
@@ -674,6 +699,41 @@ def validate_mcp_payload(config: Any) -> list[str]:
                 errors.append(
                     f"{prefix}.protocol_version must be one of: {', '.join(sorted(ALLOWED_MCP_PROTOCOLS))}"
                 )
+
+        if "http" in server:
+            http_cfg = server.get("http")
+            if not isinstance(http_cfg, dict):
+                errors.append(f"{prefix}.http must be an object")
+            else:
+                http_prefix = f"{prefix}.http"
+                _validate_mcp_http_url(http_cfg.get("url"), "url", http_prefix, errors)
+                if http_cfg.get("resource") is not None:
+                    _validate_mcp_http_url(http_cfg.get("resource"), "resource", http_prefix, errors)
+                if "headers" in http_cfg and http_cfg.get("headers") is not None:
+                    _validate_mcp_headers_map(http_cfg.get("headers"), http_prefix, errors)
+                if "protocol_versions" in http_cfg:
+                    pvs = http_cfg.get("protocol_versions")
+                    if not isinstance(pvs, list) or not all(
+                        isinstance(v, str) and v in ALLOWED_MCP_PROTOCOLS for v in pvs
+                    ):
+                        errors.append(
+                            f"{http_prefix}.protocol_versions must contain only: {', '.join(sorted(ALLOWED_MCP_PROTOCOLS))}"
+                        )
+                for timeout_key in ("discovery_timeout_ms", "tool_timeout_ms"):
+                    if timeout_key in http_cfg and http_cfg.get(timeout_key) is not None:
+                        val = http_cfg.get(timeout_key)
+                        if type(val) is not int or val < 1 or val > 300_000:
+                            errors.append(f"{http_prefix}.{timeout_key} must be an integer between 1 and 300000")
+
+        if "stdio_fallback" in server:
+            stdio_cfg = server.get("stdio_fallback")
+            if not isinstance(stdio_cfg, dict):
+                errors.append(f"{prefix}.stdio_fallback must be an object")
+            else:
+                stdio_prefix = f"{prefix}.stdio_fallback"
+                _validate_mcp_stdio_fields(stdio_cfg, stdio_prefix, errors)
+                if "env" in stdio_cfg and stdio_cfg.get("env") is not None:
+                    _validate_mcp_env_map(stdio_cfg.get("env"), stdio_prefix, errors)
 
     return errors
 

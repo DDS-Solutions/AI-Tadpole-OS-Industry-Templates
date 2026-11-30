@@ -1,15 +1,11 @@
 import { Workflow, Plus, Trash2 } from 'lucide-react';
-import { motion } from 'framer-motion';
-import type { WorkflowItem } from '../../types';
-
-interface CompanyInfo {
-  industry: string;
-}
+import type { CompanyInfo, WorkflowItem } from '../../types';
+import HelpTip from '../HelpTip';
 
 interface Step3Props {
   workflows: WorkflowItem[];
   setWorkflows: (workflows: WorkflowItem[]) => void;
-  companyInfo: CompanyInfo;
+  companyInfo: Pick<CompanyInfo, 'industry'>;
   onAddWorkflow: () => void;
   onRemoveWorkflow: (id: string) => void;
   onPrevious: () => void;
@@ -29,13 +25,9 @@ export default function Step3_Playbooks({
     setWorkflows(workflows.map(w => w.id === id ? { ...w, ...updates } : w));
   };
   return (
-    <motion.div
-      key="step3"
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
+    <div
       data-tooltip="Phase 3 Playbooks Setup: Define task execution procedures and ingest institutional knowledge structures."
-      className="w-full sovereign-panel p-8"
+      className="w-full sovereign-panel p-8 animate-fadeIn"
     >
       <div className="flex justify-between items-center mb-8">
         <div className="flex items-center gap-3 text-cyber-green">
@@ -48,6 +40,7 @@ export default function Step3_Playbooks({
           </div>
         </div>
         <button
+          type="button"
           onClick={onAddWorkflow}
           className="bg-cyber-green/10 text-cyber-green hover:bg-cyber-green/20 px-4 py-2 rounded-lg border border-cyber-green/30 flex items-center gap-2 transition-all cursor-pointer text-xs font-semibold"
         >
@@ -57,8 +50,9 @@ export default function Step3_Playbooks({
 
       <div className="space-y-4">
         {workflows.map(workflow => (
-          <div key={workflow.id} data-tooltip="Playbook SOP Card: Configures task guidelines or institutional knowledge mappings." className="bg-zinc-950/50 border border-zinc-800 p-6 rounded-xl relative group">
+          <div key={workflow.id} className="bg-zinc-950/50 border border-zinc-800 p-6 rounded-xl relative group">
             <button
+              type="button"
               onClick={() => onRemoveWorkflow(workflow.id)}
               aria-label={`Remove ${workflow.name || 'workflow'}`}
               className="absolute top-6 right-6 text-zinc-500 hover:text-rose-500 transition-all opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 cursor-pointer"
@@ -90,27 +84,34 @@ export default function Step3_Playbooks({
 
               {/* OKF/IKS Integration Panel */}
               <div className="pt-4 border-t border-zinc-900 mt-4 space-y-4" style={{ borderColor: 'color-mix(in srgb, var(--color-zinc-800) 40%, transparent)' }}>
-                <label htmlFor={`workflow-okf-${workflow.id}`} className="flex items-center gap-2 text-xs text-zinc-500 cursor-pointer font-mono select-none">
-                  <input
-                    id={`workflow-okf-${workflow.id}`}
-                    name={`workflow-okf-${workflow.id}`}
-                    type="checkbox"
-                    checked={!!workflow.isOkfPlaybook}
-                    onChange={e => {
-                      const isOkf = e.target.checked;
-                      updateWorkflow(workflow.id, {
-                        isOkfPlaybook: isOkf,
-                        ...(isOkf ? {
-                          topic: workflow.topic || companyInfo.industry.toLowerCase() || 'general',
-                          conceptType: workflow.conceptType || 'playbook',
-                          tags: workflow.tags || companyInfo.industry.toLowerCase() || 'general',
-                        } : {}),
-                      });
-                    }}
-                    className="rounded border-zinc-800 bg-zinc-950 text-cyber-green focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4"
+                <div className="flex items-center gap-2">
+                  <label htmlFor={`workflow-okf-${workflow.id}`} className="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer font-mono select-none">
+                    <input
+                      id={`workflow-okf-${workflow.id}`}
+                      name={`workflow-okf-${workflow.id}`}
+                      type="checkbox"
+                      checked={!!workflow.isOkfPlaybook}
+                      onChange={e => {
+                        const isOkf = e.target.checked;
+                        updateWorkflow(workflow.id, {
+                          isOkfPlaybook: isOkf,
+                          ...(isOkf ? {
+                            topic: workflow.topic || companyInfo.industry.toLowerCase() || 'general',
+                            conceptType: workflow.conceptType || 'playbook',
+                            tags: workflow.tags || companyInfo.industry.toLowerCase() || 'general',
+                          } : {}),
+                        });
+                      }}
+                      className="rounded border-zinc-800 bg-zinc-950 text-cyber-green focus:ring-0 focus:ring-offset-0 cursor-pointer w-4 h-4"
+                    />
+                    <span>Index into Institutional Knowledge Store (OKF/IKS)</span>
+                  </label>
+                  <HelpTip
+                    label="Institutional Knowledge Store"
+                    title="Workflow SOP vs. OKF Knowledge Playbook"
+                    description="Unchecked: exported as an executable workflow in workflows/*.md. Checked: packaged into knowledge.json and knowledge/*.md for semantic retrieval in AI-TadPole-OS."
                   />
-                  <span data-tooltip="Ingest this markdown procedure directly into your agents' vector memory database upon loading.">Index into Institutional Knowledge Store (OKF/IKS)</span>
-                </label>
+                </div>
 
                 {workflow.isOkfPlaybook && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-6 border-l border-zinc-800">
@@ -172,14 +173,15 @@ export default function Step3_Playbooks({
       </div>
 
       <div className="mt-12 flex justify-between">
-        <button onClick={onPrevious} className="text-zinc-500 hover:text-white transition-colors cursor-pointer">Previous</button>
+        <button type="button" onClick={onPrevious} className="text-zinc-500 hover:text-white transition-colors cursor-pointer">Previous</button>
         <button
+          type="button"
           onClick={onNext}
           className="bg-neural-pulse text-zinc-950 font-bold px-8 py-3 rounded-lg hover:bg-white transition-all cursor-pointer"
         >
           Next Data Connectors
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

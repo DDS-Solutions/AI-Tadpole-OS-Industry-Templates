@@ -1,13 +1,13 @@
 import { useId, useState } from 'react';
 import { Sliders, Shield, Terminal, FileText, AlertTriangle } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { useDialog, getModalMotionProps } from './useDialog';
+import { useDialog } from './useDialog';
+import HelpTip from '../HelpTip';
 import { DialogHeader } from './DialogHeader';
 import { DialogFooter } from './DialogFooter';
 import type { Agent } from '../../types';
 import { CANONICAL_CAPABILITIES, type CapabilityItem } from '../../constants/capabilities';
 import { DEFAULT_MODEL_SLOTS } from '../../constants/_generatedContract';
-import { normalizeAgentColor } from '../../utils/catalogHelpers';
+import { normalizeAgentColor } from '../../utils/agentHelpers';
 
 interface AgentEditorProps {
   agent: Agent;
@@ -17,9 +17,8 @@ interface AgentEditorProps {
 }
 
 export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave }: AgentEditorProps) {
-  const dialogRef = useDialog<HTMLFormElement>(onClose);
+  const dialogRef = useDialog(onClose);
   const fieldId = useId();
-  const reducedMotion = useReducedMotion();
   const [name, setName] = useState(agent.name);
   const [role, setRole] = useState(agent.role);
   const [model, setModel] = useState(agent.model || DEFAULT_MODEL_SLOTS.primary.model_id);
@@ -88,18 +87,17 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
   };
 
   return (
-    <motion.form
+    <dialog
       ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby={`${fieldId}-title`}
       aria-describedby={`${fieldId}-summary`}
-      tabIndex={-1}
-      onSubmit={event => { event.preventDefault(); handleSave(); }}
-      {...getModalMotionProps(Boolean(reducedMotion))}
-      className="sovereign-panel w-full max-w-3xl h-[85dvh] max-h-[calc(100dvh-2rem)] flex flex-col bg-zinc-900 border-zinc-800 p-0 overflow-hidden"
+      className="sovereign-dialog sovereign-panel w-[calc(100%-2rem)] max-w-3xl h-[85dvh] max-h-[calc(100dvh-2rem)] bg-zinc-900 border-zinc-800 overflow-hidden"
     >
-      <DialogHeader
+      <form
+        onSubmit={event => { event.preventDefault(); handleSave(); }}
+        className="flex flex-col flex-1 min-h-0"
+      >
+        <DialogHeader
         id={`${fieldId}-title`}
         summaryId={`${fieldId}-summary`}
         title="Configure Agent Prompt"
@@ -121,7 +119,7 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
               type="text"
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none"
               id={`${fieldId}-name`}
-              data-dialog-initial-focus
+              autoFocus
               required
               value={name}
               onChange={e => setName(e.target.value)}
@@ -151,6 +149,9 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
               <input
                 type="text"
                 id={`${fieldId}-color`}
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 aria-invalid={!validColor}
                 aria-describedby={!validColor ? `${fieldId}-color-error` : undefined}
                 pattern="#[0-9a-fA-F]{6}"
@@ -197,6 +198,9 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
             <input
               type="text"
               list={`${fieldId}-model-presets`}
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none"
               placeholder="e.g. gemma4:31b or custom Ollama tag"
               id={`${fieldId}-model`}
@@ -240,17 +244,29 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
             <option value="deepseek">deepseek (DeepSeek)</option>
             <option value="mistral">mistral (Mistral AI)</option>
             <option value="openrouter">openrouter (OpenRouter)</option>
+            <option value="xai">xai (xAI Grok)</option>
+            <option value="perplexity">perplexity (Perplexity)</option>
+            <option value="fireworks">fireworks (Fireworks AI)</option>
+            <option value="together">together (Together AI)</option>
+            <option value="cerebras">cerebras (Cerebras)</option>
+            <option value="inception">inception (Inception)</option>
           </select>
         </div>
 
         {/* Supervisor & Priority Hierarchy */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor={`${fieldId}-supervisor`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Supervisor (DAG Coordinator)</label>
+            <div className="flex items-center gap-1.5 mb-1.5">
+              <label htmlFor={`${fieldId}-supervisor`} className="block text-[10px] font-mono text-zinc-400 uppercase">Supervisor (DAG Coordinator)</label>
+              <HelpTip
+                label="Supervisor"
+                title="Execution DAG Coordinator"
+                description="Assigns a lead agent that delegates tasks to this specialist in AI-TadPole-OS. Leave as None to make this agent a root coordinator."
+              />
+            </div>
             <select
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none cursor-pointer"
               id={`${fieldId}-supervisor`}
-              data-tooltip="Assign a coordinating lead agent in the swarm execution DAG, or leave unset as a root coordinator"
               value={supervisor}
               onChange={e => setSupervisor(e.target.value)}
             >
@@ -265,11 +281,17 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
             </select>
           </div>
           <div>
-            <label htmlFor={`${fieldId}-priority`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Roster Priority</label>
+            <div className="flex items-center gap-1.5 mb-1.5">
+              <label htmlFor={`${fieldId}-priority`} className="block text-[10px] font-mono text-zinc-400 uppercase">Roster Priority</label>
+              <HelpTip
+                label="Roster Priority"
+                title="Scheduling Weight & Primary Alpha"
+                description="Controls scheduling priority in AI-TadPole-OS. When no explicit root is set, a critical agent is selected as the primary coordinator."
+              />
+            </div>
             <select
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none cursor-pointer"
               id={`${fieldId}-priority`}
-              data-tooltip="Controls scheduling weight and primary coordinator designation in Tadpole-OS"
               value={priority}
               onChange={e => setPriority(e.target.value as 'critical' | 'high' | 'normal' | 'low')}
             >
@@ -353,37 +375,53 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
 
         {/* MCP Tools Input */}
         <div>
-          <label htmlFor={`${fieldId}-mcpTools`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Declared MCP Tool IDs</label>
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <label htmlFor={`${fieldId}-mcpTools`} className="block text-[10px] font-mono text-zinc-400 uppercase">Declared MCP Tool IDs</label>
+            <HelpTip
+              label="Declared MCP Tool IDs"
+              title="Scoped Connector Tool Grants"
+              description="Comma-separated connector:tool grants this agent is permitted to invoke. Audited in the pre-export capability disclosure."
+              example="crm:get_contact, accounting:get_invoice"
+            />
+          </div>
           <input
             type="text"
-            data-tooltip="Comma-separated connector:tool grants audited in pre-export disclosure"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
             className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 font-mono focus:border-cyber-green outline-none"
             placeholder="crm:get_contact, accounting:get_invoice"
             id={`${fieldId}-mcpTools`}
-              value={mcpTools}
+            value={mcpTools}
             onChange={e => setMcpTools(e.target.value)}
           />
           <p className="text-[10px] text-zinc-600 mt-1.5">Forward-compatible declarations stored in agent profiles.</p>
         </div>
 
-        <label className="flex items-start gap-3 p-4 rounded-lg border border-zinc-800 bg-zinc-950/50 cursor-pointer">
-          <input
-            type="checkbox"
-            data-tooltip="Requires explicit human approval before executing mutating actions in Tadpole-OS"
-            className="focus-sovereign tooltip-right mt-0.5 accent-cyber-green"
-            checked={requiresOversight || dangerousSkillSelected}
-            disabled={dangerousSkillSelected}
-            onChange={e => setRequiresOversight(e.target.checked)}
+        <div className="flex items-start justify-between gap-3 p-4 rounded-lg border border-zinc-800 bg-zinc-950/50">
+          <label className="flex items-start gap-3 cursor-pointer flex-1">
+            <input
+              type="checkbox"
+              className="focus-sovereign mt-0.5 accent-cyber-green"
+              checked={requiresOversight || dangerousSkillSelected}
+              disabled={dangerousSkillSelected}
+              onChange={e => setRequiresOversight(e.target.checked)}
+            />
+            <span>
+              <span className="block text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-cyber-green" /> Require operator oversight
+              </span>
+              <span className="block text-[10px] text-zinc-500 mt-1">
+                Swarm Architect forces this on when mutating, delete, or shell capabilities are active.
+              </span>
+            </span>
+          </label>
+          <HelpTip
+            label="operator oversight"
+            title="Human-in-the-Loop Gate (requires_oversight)"
+            description="When enabled, AI-TadPole-OS pauses mutating or high-impact tool actions and requires explicit human approval before execution."
           />
-          <span>
-            <span className="block text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
-              <Shield className="w-4 h-4 text-cyber-green" /> Require operator oversight
-            </span>
-            <span className="block text-[10px] text-zinc-500 mt-1">
-              Swarm Architect forces this on when mutating, delete, or shell capabilities are active.
-            </span>
-          </span>
-        </label>
+        </div>
 
         {/* System Prompt Codeblock */}
         <div className="flex flex-col flex-1 min-h-[300px]">
@@ -405,7 +443,8 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
 
       </div>
 
-      <DialogFooter onCancel={onClose} canSave={canSave} />
-    </motion.form>
+        <DialogFooter onCancel={onClose} canSave={canSave} />
+      </form>
+    </dialog>
   );
 }

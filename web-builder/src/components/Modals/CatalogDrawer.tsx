@@ -1,16 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Sparkles, X, Search, BookOpen, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import type { CatalogAgent } from '../../types';
+import type { DepartmentItem } from '../../context/swarmBuilderStore';
 import { highlightText } from '../../utils';
 import { useDialog } from './useDialog';
-
-interface DepartmentMeta {
-  id: string;
-  label: string;
-  color: string;
-  desc: string;
-}
 
 interface CatalogDrawerProps {
   isOpen: boolean;
@@ -18,7 +11,7 @@ interface CatalogDrawerProps {
   catalog: CatalogAgent[];
   isCatalogLoading: boolean;
   onAddCatalogAgent: (agent: CatalogAgent) => void;
-  departments: DepartmentMeta[];
+  departments: DepartmentItem[];
 }
 
 export default function CatalogDrawer({
@@ -29,9 +22,8 @@ export default function CatalogDrawer({
   onAddCatalogAgent,
   departments,
 }: CatalogDrawerProps) {
-  const dialogRef = useDialog(onClose, isOpen);
+  const dialogRef = useDialog(onClose, { isOpen, lightDismiss: true });
   const fieldId = useId();
-  const reducedMotion = useReducedMotion();
   const previewHeadingRef = useRef<HTMLHeadingElement>(null);
   const [catalogSearch, setCatalogSearch] = useState('');
   const [selectedCatalogDept, setSelectedCatalogDept] = useState('all');
@@ -80,31 +72,19 @@ export default function CatalogDrawer({
   if (!isOpen) return null;
 
   return (
-    <motion.div
-      initial={reducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={reducedMotion ? undefined : { opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-5 bg-zinc-950/95 backdrop-blur-md"
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={`${fieldId}-title`}
+      aria-describedby={`${fieldId}-description`}
+      {...({ closedby: 'any' } as Record<string, string>)}
+      className="sovereign-dialog sovereign-panel w-full md:w-[calc(100%-2.5rem)] h-[100dvh] md:h-[calc(100dvh-2.5rem)] min-h-0 max-w-[1600px] max-h-[100dvh] md:max-h-[calc(100dvh-2.5rem)] bg-zinc-950 rounded-none md:rounded-2xl overflow-hidden"
     >
-      <motion.div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={`${fieldId}-title`}
-        aria-describedby={`${fieldId}-description`}
-        tabIndex={-1}
-        initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
-        transition={{ type: 'tween', duration: 0.2 }}
-        className="sovereign-panel w-full h-full min-h-0 max-w-[1600px] flex flex-col bg-zinc-950 rounded-none md:rounded-2xl p-0 overflow-hidden"
-      >
-        <div className="flex shrink-0 justify-between items-start gap-3 px-4 sm:px-6 py-4 border-b border-zinc-800">
-          <div>
-            <div className="mono-label text-[9px] text-cyber-green mb-1">Expert library</div>
-            <h3 id={`${fieldId}-title`} className="text-lg font-bold text-zinc-100 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 shrink-0 text-cyber-green" /> Browse agent catalog
-            </h3>
+      <div className="flex shrink-0 justify-between items-start gap-3 px-4 sm:px-6 py-4 border-b border-zinc-800">
+        <div>
+          <div className="mono-label text-[9px] text-cyber-green mb-1">Expert library</div>
+          <h1 id={`${fieldId}-title`} className="text-lg font-bold text-zinc-100 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 shrink-0 text-cyber-green" /> Browse agent catalog
+          </h1>
             <p id={`${fieldId}-description`} className="text-xs text-zinc-400 mt-1 leading-relaxed">
               Find a specialist, review their instructions, and add them to your roster.
             </p>
@@ -119,14 +99,17 @@ export default function CatalogDrawer({
           </button>
         </div>
 
-        <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-zinc-800">
+        <search className="shrink-0 px-4 sm:px-6 py-3 border-b border-zinc-800">
           <label htmlFor={`${fieldId}-search`} className="sr-only">Search the agent catalog</label>
           <div className="relative">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
             <input
               id={`${fieldId}-search`}
-              data-dialog-initial-focus
+              autoFocus
               type="search"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               className="focus-sovereign w-full bg-zinc-900 border border-zinc-800 rounded-lg min-h-11 py-2 pl-10 pr-16 text-base sm:text-xs focus:border-cyber-green outline-none text-zinc-200"
               placeholder="Search roles, capabilities, departments…"
               value={catalogSearch}
@@ -145,7 +128,7 @@ export default function CatalogDrawer({
           <p role="status" className="text-[10px] font-mono text-zinc-400 mt-2">
             {isCatalogLoading ? 'Loading specialists…' : `${filtered.length} ${filtered.length === 1 ? 'specialist' : 'specialists'} available`}
           </p>
-        </div>
+        </search>
 
         <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
           <nav aria-label="Filter agents by department" className="shrink-0 w-full lg:w-48 lg:border-r border-b lg:border-b-0 border-zinc-800 overflow-x-auto lg:overflow-y-auto custom-scrollbar bg-zinc-900/20 p-3 flex lg:block gap-2 lg:space-y-1">
@@ -248,7 +231,6 @@ export default function CatalogDrawer({
             )}
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+    </dialog>
   );
 }

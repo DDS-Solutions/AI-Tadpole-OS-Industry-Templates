@@ -123,8 +123,18 @@ export function validateRosterSupervisorDag(agents: Agent[]): ValidationIssue[] 
 
 export function inferProvider(modelId: string): string {
   const model = modelId.toLowerCase().trim();
-  if (model.endsWith('-cloud')) return 'ollama-cloud';
+  if (model.includes('ollama-cloud') || model.endsWith('-cloud') || model.endsWith(':cloud')) return 'ollama-cloud';
   if (model === 'gemma4:31b') return 'google';
+
+  // OpenRouter multi-vendor slugs and routing suffixes (aligned with AI-TadPole-OS provider.rs)
+  const openrouterSuffixes = [':free', ':nitro', ':floor', ':exacto', ':extended', ':online'];
+  const openrouterPrefixes = [
+    'openrouter/', 'google/', 'anthropic/', 'meta-llama/', 'mistralai/',
+    'qwen/', 'x-ai/', 'deepseek/', 'cohere/', 'nvidia/', 'nousresearch/',
+  ];
+  if (openrouterSuffixes.some(s => model.endsWith(s)) || openrouterPrefixes.some(p => model.startsWith(p))) {
+    return 'openrouter';
+  }
 
   // Ollama local model tags: e.g. gemma4:e4b, llama3.2:3b, deepseek-r1:8b, mistral-nemo:12b, qwen2.5:7b
   if (model.includes(':')) {
@@ -133,7 +143,7 @@ export function inferProvider(modelId: string): string {
 
   if (model.startsWith('gemini') || model.startsWith('gemma')) return 'google';
   if (model.startsWith('claude')) return 'anthropic';
-  if (model.startsWith('gpt') || model.startsWith('o1') || model.startsWith('o3') || model.startsWith('chatgpt')) return 'openai';
+  if (!model.startsWith('gpt-oss') && (model.startsWith('gpt') || model.startsWith('o1') || model.startsWith('o3') || model.startsWith('o4') || model.startsWith('chatgpt'))) return 'openai';
   if (model.startsWith('llama')) return 'groq';
   if (model.startsWith('deepseek')) return 'deepseek';
   if (model.startsWith('mistral') || model.startsWith('mixtral') || model.startsWith('codestral')) return 'mistral';

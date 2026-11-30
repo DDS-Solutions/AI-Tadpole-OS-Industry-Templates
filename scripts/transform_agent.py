@@ -2,7 +2,6 @@ import argparse
 import os
 import json
 import re
-import shutil
 
 try:
     from scripts._generated_contract import (

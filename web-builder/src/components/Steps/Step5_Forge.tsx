@@ -1,21 +1,21 @@
 import { AlertCircle, AlertTriangle, Cpu, Shield, Download } from 'lucide-react';
-import { motion } from 'framer-motion';
-import type { Agent, MCPConnector, ValidationIssue, WorkflowItem } from '../../types';
+import type { Agent, CompanyInfo, MCPConnector, ValidationIssue, WorkflowItem } from '../../types';
 import { scanShieldCapabilities } from '../../utils';
 import { buildSwarmDisclosureSummary } from '../../utils/disclosureSummary';
-
-interface CompanyInfo {
-  name: string;
-}
+import SwarmTopology from '../SwarmTopology';
+import ArchiveInspector from '../ArchiveInspector';
+import ExportHandoffCard, { type ExportHandoffSummary } from '../ExportHandoffCard';
 
 interface Step5Props {
-  companyInfo: CompanyInfo;
+  companyInfo: Pick<CompanyInfo, 'name'> & Partial<CompanyInfo>;
   agents: Agent[];
   workflows: WorkflowItem[];
   selectedConnectors?: string[];
   mcpCatalog?: MCPConnector[];
   validationIssues: ValidationIssue[];
   isExporting: boolean;
+  lastExportResult?: ExportHandoffSummary | null;
+  onDismissExportResult?: () => void;
   onExport: () => void;
   onPrevious: () => void;
   onReset: () => void;
@@ -29,15 +29,14 @@ export default function Step5_Forge({
   mcpCatalog = [],
   validationIssues,
   isExporting,
+  lastExportResult,
+  onDismissExportResult,
   onExport,
   onPrevious,
   onReset
 }: Step5Props) {
   const disclosure = buildSwarmDisclosureSummary(agents, selectedConnectors, mcpCatalog);
-  const dangerousSkills = new Set(['write_file', 'delete_file', 'execute_shell', 'shell', 'terminal']);
-  const oversightAgents = agents.filter(agent => (
-    agent.requiresOversight || (agent.skills || []).some(skill => dangerousSkills.has(skill))
-  )).length;
+  const oversightAgents = disclosure.oversightAgents.length;
   const capabilityCount = new Set(agents.flatMap(agent => agent.skills || [])).size;
   const declaredMcpTools = new Set(agents.flatMap(agent => agent.mcpTools || [])).size;
   const errors = validationIssues.filter(issue => issue.severity === 'error');
@@ -45,12 +44,9 @@ export default function Step5_Forge({
   const isReady = errors.length === 0;
 
   return (
-    <motion.div
-      key="step5"
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
+    <div
       data-tooltip="Phase 5 Forge Workspace: Inspect the compilation manifest, review prompt capability hints, and generate installation ZIP packages."
-      className="w-full sovereign-panel p-5 sm:p-12 text-center"
+      className="w-full sovereign-panel p-5 sm:p-12 text-center animate-fadeIn"
     >
       <div className="bg-cyber-green/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-cyber-green/30">
         <Cpu className="text-cyber-green w-8 h-8" />
@@ -160,6 +156,28 @@ export default function Step5_Forge({
         )}
       </div>
 
+      <div className="max-w-2xl mx-auto mb-8 space-y-6">
+        <SwarmTopology
+          agents={agents}
+          workflows={workflows}
+          selectedConnectors={selectedConnectors}
+          mcpCatalog={mcpCatalog}
+        />
+        <ArchiveInspector
+          companyInfo={{
+            name: companyInfo.name,
+            mission: companyInfo.mission || '',
+            size: companyInfo.size || '25',
+            industry: companyInfo.industry || '',
+          }}
+          agents={agents}
+          workflows={workflows}
+          selectedConnectors={selectedConnectors}
+          mcpCatalog={mcpCatalog}
+          disabled={!isReady}
+        />
+      </div>
+
       {/* Advisory prompt review. Enforcement happens in repository and consumer gates. */}
       {(() => {
         const allWarnings: { agentName: string; emoji: string; capability: string; reason: string; severity: 'red' | 'amber' }[] = [];
@@ -182,7 +200,7 @@ export default function Step5_Forge({
               <Shield className={`w-5 h-5 ${isClear ? 'text-emerald-500' : 'text-amber-500'}`} />
               <div>
                 <h4 className="font-bold text-xs text-white uppercase tracking-wider cursor-help" data-tooltip="Keyword-based advisory review of prompt text; repository and AI-Tadpole-OS checks remain required.">Prompt Capability Advisory</h4>
-                <p className="text-[10px] text-zinc-550 font-mono mt-0.5 font-normal">
+                <p className="text-[10px] text-zinc-400 font-mono mt-0.5 font-normal">
                   {isClear ? 'No capability keywords detected' : 'Manual security review recommended'}
                 </p>
               </div>
@@ -229,11 +247,20 @@ export default function Step5_Forge({
         >
           <Download className="w-6 h-6" /> {isExporting ? 'Packaging Swarm...' : 'Export Swarm Archive'}
         </button>
+
+        {lastExportResult && (
+          <div className="w-full max-w-2xl mt-2">
+            <ExportHandoffCard
+              summary={lastExportResult}
+              onDismiss={() => onDismissExportResult?.()}
+            />
+          </div>
+        )}
         <div className="flex gap-8 items-center mt-4">
           <button
             type="button"
             onClick={onPrevious}
-            className="focus-sovereign rounded px-2 py-1 text-zinc-550 hover:text-white transition-colors text-xs font-mono tracking-wider uppercase cursor-pointer"
+            className="focus-sovereign rounded px-2 py-1 text-zinc-400 hover:text-white transition-colors text-xs font-mono tracking-wider uppercase cursor-pointer"
           >
             &larr; Previous Step
           </button>
@@ -241,12 +268,12 @@ export default function Step5_Forge({
             type="button"
             onClick={onReset}
             data-tooltip="Discard current workspace edits and start a fresh configuration"
-            className="tooltip-top-end focus-sovereign rounded px-2 py-1 text-zinc-550 hover:text-white transition-colors text-xs font-mono tracking-wider uppercase cursor-pointer"
+            className="tooltip-top-end focus-sovereign rounded px-2 py-1 text-zinc-400 hover:text-white transition-colors text-xs font-mono tracking-wider uppercase cursor-pointer"
           >
             Restart Configuration
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

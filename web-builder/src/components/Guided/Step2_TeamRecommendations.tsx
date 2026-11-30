@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Users, Shield, Plus, Trash2, Eye, EyeOff, Info, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { Users, Shield, Plus, Trash2, Eye, EyeOff, Info, ArrowLeft, ArrowRight, Sparkles, Sliders } from 'lucide-react';
 import type { Agent, MCPConnector, RecommendedSpecialist } from '../../types';
 import { DANGEROUS_SKILL_SET, VALID_RUNTIME_CAPABILITIES } from '../../constants/capabilities';
 import { normalizeMcpGrant } from '../../utils/mcpGrants';
@@ -11,6 +11,7 @@ interface Step2TeamRecommendationsProps {
   mcpCatalog?: MCPConnector[];
   onRegenerateTeam?: () => void;
   onAddSpecialistFromCatalog: () => void;
+  onEditAgent?: (agent: Agent) => void;
   onRemoveAgent: (id: string) => void;
   onBack: () => void;
   onNext: () => void;
@@ -23,6 +24,7 @@ export default function Step2_TeamRecommendations({
   mcpCatalog = [],
   onRegenerateTeam,
   onAddSpecialistFromCatalog,
+  onEditAgent,
   onRemoveAgent,
   onBack,
   onNext,
@@ -86,6 +88,7 @@ export default function Step2_TeamRecommendations({
             </p>
           </div>
           <button
+            type="button"
             onClick={onAddSpecialistFromCatalog}
             className="px-4 py-2 rounded-xl bg-cyber-green text-zinc-950 text-xs font-semibold hover:bg-cyber-green-light transition-all inline-flex items-center gap-1.5 cursor-pointer"
           >
@@ -127,15 +130,28 @@ export default function Step2_TeamRecommendations({
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onRemoveAgent(agent.id)}
-                      aria-label={`Remove ${agent.name}`}
-                      data-tooltip={`Remove ${agent.name} from recommended team`}
-                      className="focus-sovereign tooltip-left p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {onEditAgent && (
+                        <button
+                          type="button"
+                          onClick={() => onEditAgent(agent)}
+                          aria-label={`Edit ${agent.name}`}
+                          data-tooltip={`Customize ${agent.name}'s role, model, prompt, and oversight`}
+                          className="focus-sovereign tooltip-left p-1.5 text-zinc-400 hover:text-cyber-green hover:bg-cyber-green/10 rounded-lg transition-colors cursor-pointer"
+                        >
+                          <Sliders className="w-4 h-4" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onRemoveAgent(agent.id)}
+                        aria-label={`Remove ${agent.name}`}
+                        data-tooltip={`Remove ${agent.name} from recommended team`}
+                        className="focus-sovereign tooltip-left p-1.5 text-zinc-500 hover:text-red-400 hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Why recommended */}
@@ -195,7 +211,7 @@ export default function Step2_TeamRecommendations({
                       <div className="text-zinc-400 text-[11px]">
                         <span className="text-zinc-500">Capabilities:</span> {agent.skills?.join(', ') || 'read_file'}
                       </div>
-                      <div className="text-zinc-300 text-[11px] bg-zinc-950 p-2 rounded border border-zinc-800/80 max-h-24 overflow-y-auto leading-relaxed">
+                      <div className="text-zinc-300 text-[11px] bg-zinc-950 p-2 rounded border border-zinc-800/80 max-h-24 overflow-y-auto custom-scrollbar leading-relaxed">
                         {agent.prompt}
                       </div>
                     </div>

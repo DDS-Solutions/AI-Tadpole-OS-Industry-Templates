@@ -128,6 +128,12 @@ export interface MCPConfig {
   mcpServers: Record<string, MCPServerConfig>;
 }
 
+export interface IndustryItem {
+  name: string;
+  path: string;
+  keywords: string[];
+}
+
 export interface CompanyInfo {
   name: string;
   size: string;

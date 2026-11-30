@@ -1,18 +1,13 @@
 import { useState, useMemo } from 'react';
 import { Building2, Users, Layers, CheckCircle2 } from 'lucide-react';
-import type { Agent, CatalogAgent, CompanyInfo, MCPConnector, ValidationIssue, WorkflowItem } from '../../types';
+import type { Agent, CatalogAgent, CompanyInfo, IndustryItem, MCPConnector, ValidationIssue, WorkflowItem } from '../../types';
 import { recommendTeam, generateGoalWorkflows, generateDefaultMission } from '../../utils/catalogHelpers';
+import type { ExportHandoffSummary } from '../ExportHandoffCard';
 
 import Step1_BusinessBrief from './Step1_BusinessBrief';
 import Step2_TeamRecommendations from './Step2_TeamRecommendations';
 import Step3_BusinessConnections from './Step3_BusinessConnections';
 import Step4_GuidedReview from './Step4_GuidedReview';
-
-interface Industry {
-  name: string;
-  path: string;
-  keywords: string[];
-}
 
 interface GuidedWizardProps {
   companyInfo: CompanyInfo;
@@ -21,7 +16,7 @@ interface GuidedWizardProps {
   setAgents: (agents: Agent[]) => void;
   workflows: WorkflowItem[];
   setWorkflows?: (workflows: WorkflowItem[]) => void;
-  dynamicIndustries: Industry[];
+  dynamicIndustries: IndustryItem[];
   mcpCatalog: MCPConnector[];
   selectedConnectors: string[];
   setSelectedConnectors: (connectors: string[]) => void;
@@ -31,12 +26,16 @@ interface GuidedWizardProps {
   currentStep?: number;
   onStepChange?: (step: number) => void;
   onOpenCatalogModal: () => void;
+  onEditAgent?: (agent: Agent) => void;
   validationIssues: ValidationIssue[];
   isExporting: boolean;
+  lastExportResult?: ExportHandoffSummary | null;
+  onDismissExportResult?: () => void;
   onExport: () => void;
   onSaveDraft: () => boolean;
   onSwitchToAdvanced: () => void;
   onStartOver: () => void;
+  onConfirmAction?: (options: { title: string; message: string; confirmLabel?: string; cancelLabel?: string; tone?: 'danger' | 'warning' }) => Promise<boolean>;
 }
 
 export default function GuidedWizard({
@@ -56,12 +55,16 @@ export default function GuidedWizard({
   currentStep: controlledStep,
   onStepChange,
   onOpenCatalogModal,
+  onEditAgent,
   validationIssues,
   isExporting,
+  lastExportResult,
+  onDismissExportResult,
   onExport,
   onSaveDraft,
   onSwitchToAdvanced,
   onStartOver,
+  onConfirmAction,
 }: GuidedWizardProps) {
   const [localStep, setLocalStep] = useState(1);
   const currentStep = controlledStep ?? localStep;
@@ -119,11 +122,20 @@ export default function GuidedWizard({
     setCurrentStep(2);
   };
 
-  const handleRegenerateTeam = () => {
+  const handleRegenerateTeam = async () => {
     if (isCatalogLoading || catalogLoadError || recommendedSpecialists.length === 0) return;
-    if ((agents.length > 0 || workflows.length > 0) && !window.confirm(
-      'Replace your current team and playbooks with new recommendations? Custom agent settings, tool grants, and playbook edits will be replaced.',
-    )) return;
+    if (agents.length > 0 || workflows.length > 0) {
+      const confirmed = onConfirmAction
+        ? await onConfirmAction({
+            title: 'Replace current team and playbooks?',
+            message: 'Custom agent settings, tool grants, and playbook edits will be replaced with recommendations matching your Step 1 business goals.',
+            confirmLabel: 'Replace Team',
+            cancelLabel: 'Keep Current Team',
+            tone: 'warning',
+          })
+        : window.confirm('Replace your current team and playbooks with new recommendations? Custom agent settings, tool grants, and playbook edits will be replaced.');
+      if (!confirmed) return;
+    }
     applyGeneratedWorkflowsAndAgents(true);
   };
 
@@ -194,8 +206,9 @@ export default function GuidedWizard({
           mcpCatalog={mcpCatalog}
           catalogCount={catalog.length}
           recommendedSpecialists={recommendedSpecialists}
-          onRegenerateTeam={!isCatalogLoading && !catalogLoadError && recommendedSpecialists.length > 0 ? handleRegenerateTeam : undefined}
+          onRegenerateTeam={!isCatalogLoading && !catalogLoadError && recommendedSpecialists.length > 0 ? () => { void handleRegenerateTeam(); } : undefined}
           onAddSpecialistFromCatalog={onOpenCatalogModal}
+          onEditAgent={onEditAgent}
           onRemoveAgent={handleRemoveAgent}
           onBack={() => setCurrentStep(1)}
           onNext={() => setCurrentStep(3)}
@@ -223,6 +236,8 @@ export default function GuidedWizard({
           mcpCatalog={mcpCatalog}
           validationIssues={validationIssues}
           isExporting={isExporting}
+          lastExportResult={lastExportResult}
+          onDismissExportResult={onDismissExportResult}
           onExport={onExport}
           onSaveDraft={onSaveDraft}
           onSwitchToAdvanced={onSwitchToAdvanced}

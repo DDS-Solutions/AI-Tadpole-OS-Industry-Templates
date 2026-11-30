@@ -1,7 +1,7 @@
 // AUTO-GENERATED from schemas/capabilities-contract.json. Do not edit manually.
 
 export const CONTRACT_VERSION = "1.1.464";
-export const CONSUMER_PINNED_REVISION = "2dfc14f1bc52b9da7acbdb27a00985aff0b6dfff";
+export const CONSUMER_PINNED_REVISION = "a96b98d2d7a3b740028694c6f528fb2166be161d";
 export const VALID_RUNTIME_CAPABILITIES = new Set(["read_file", "grep_search", "search_web", "write_file", "delete_file", "execute_shell", "shell", "terminal"]);
 export const ENGINE_PRIVATE_ENV_VARS = new Set(["NEURAL_TOKEN", "NEURAL_ENGINE_ACCESS_TOKEN", "NEURAL_ADMIN_TOKEN", "ADMIN_TOKEN", "VITE_NEURAL_TOKEN", "CAPABILITY_KEY_CURR", "CAPABILITY_KEY_PREV", "AUDIT_PRIVATE_KEY", "OVERSIGHT_PRIVATE_KEY", "WORKFLOW_ENCRYPTION_KEY"]);
 export const RESERVED_MCP_HTTP_HEADERS = new Set(["host", "content-type", "accept", "mcp-protocol-version", "mcp-method", "mcp-name", "origin", "mcp-session-id", "last-event-id"]);

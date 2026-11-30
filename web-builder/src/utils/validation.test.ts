@@ -45,6 +45,9 @@ describe('validateSwarm', () => {
     expect(inferProvider('gemini-1.5-flash')).toBe('google');
     expect(inferProvider('gemma4:31b')).toBe('google');
     expect(inferProvider('gemma4:31b-cloud')).toBe('ollama-cloud');
+    expect(inferProvider('mistral:cloud')).toBe('ollama-cloud');
+    expect(inferProvider('google/gemma-4-31b-it')).toBe('openrouter');
+    expect(inferProvider('google/gemma-4-31b-it:free')).toBe('openrouter');
     expect(inferProvider('gemma4:e4b')).toBe('ollama');
     expect(inferProvider('llama3.2:3b')).toBe('ollama');
     expect(inferProvider('mistral-nemo:12b')).toBe('ollama');
@@ -54,6 +57,8 @@ describe('validateSwarm', () => {
     expect(inferProvider('claude-3-5-sonnet')).toBe('anthropic');
     expect(inferProvider('gpt-4o')).toBe('openai');
     expect(inferProvider('o1-preview')).toBe('openai');
+    expect(inferProvider('o4-mini')).toBe('openai');
+    expect(() => inferProvider('gpt-oss-20b')).toThrow('Choose an explicit provider');
     expect(() => inferProvider('custom-unknown-model')).toThrow('Choose an explicit provider');
   });
 

@@ -169,7 +169,7 @@ class ConsumerContractTests(unittest.TestCase):
                 agent["model_config"]["provider"] = provider
                 agent["model_config"]["model_id"] = model_id
                 errors = validate_agent_payload(agent)
-                self.assertTrue(any("cannot be paired with" in e or "requires a '-cloud' model identifier" in e for e in errors), f"Failed to reject {provider} with {model_id}: {errors}")
+                self.assertTrue(any("cannot be paired with" in e or "requires a '-cloud' or ':cloud' model identifier" in e for e in errors), f"Failed to reject {provider} with {model_id}: {errors}")
 
     def test_agent_rejects_system_prompt_exceeding_800_chars(self):
         agent = self.valid_agent()
@@ -999,7 +999,13 @@ class ConsumerContractTests(unittest.TestCase):
 
         bad_cloud = self.valid_agent()
         bad_cloud["model_config2"] = {"provider": "ollama-cloud", "model_id": "gemma4:e4b"}
-        self.assertTrue(any("requires a '-cloud' model identifier" in e for e in validate_agent_payload(bad_cloud)))
+        self.assertTrue(any("requires a '-cloud' or ':cloud' model identifier" in e for e in validate_agent_payload(bad_cloud)))
+
+        colon_cloud = self.valid_agent()
+        colon_cloud["model_config2"] = {"provider": "ollama-cloud", "model_id": "mistral:cloud"}
+        colon_cloud["active_model_slot"] = "planning"
+        colon_cloud["stt_engine"] = "groq"
+        self.assertEqual([], validate_agent_payload(colon_cloud))
 
         bad_local = self.valid_agent()
         bad_local["model_config3"] = {"provider": "ollama", "model_id": "gemma4:31b-cloud"}
@@ -1008,6 +1014,55 @@ class ConsumerContractTests(unittest.TestCase):
         bad_policy = self.valid_agent()
         bad_policy["oversight_policies"] = [{"applies_to": [], "approver_role": ""}]
         self.assertTrue(any("oversight_policies[0]" in e for e in validate_agent_payload(bad_policy)))
+
+    def test_nested_mcp_server_config_validation(self):
+        valid_nested = {
+            "mcpServers": {
+                "hybrid-gateway": {
+                    "mode": "prefer_http",
+                    "deferred": True,
+                    "http": {
+                        "url": "https://mcp.internal.example.com/v1/mcp",
+                        "protocol_versions": ["2026-07-28"],
+                        "resource": "https://mcp.internal.example.com/v1/mcp",
+                        "headers": {"Authorization": "${GATEWAY_TOKEN}"},
+                        "discovery_timeout_ms": 5000,
+                        "tool_timeout_ms": 30000,
+                    },
+                    "stdio_fallback": {
+                        "command": "python",
+                        "args": ["server.py"],
+                        "env": {"GATEWAY_KEY": "${GATEWAY_KEY}"},
+                    },
+                }
+            }
+        }
+        self.assertEqual([], validate_mcp_payload(valid_nested))
+
+        bad_nested = {
+            "mcpServers": {
+                "hybrid-bad": {
+                    "mode": "invalid_mode",
+                    "http": {
+                        "url": "ftp://invalid.example.com",
+                        "headers": {"Mcp-Method": "tools/list"},
+                        "discovery_timeout_ms": 999999,
+                    },
+                    "stdio_fallback": {
+                        "command": "python",
+                        "args": ["-c", "print(1)"],
+                        "env": {"NEURAL_ADMIN_TOKEN": "${NEURAL_ADMIN_TOKEN}"},
+                    },
+                }
+            }
+        }
+        errors = validate_mcp_payload(bad_nested)
+        self.assertTrue(any("hybrid-bad.mode" in e for e in errors), errors)
+        self.assertTrue(any("hybrid-bad.http.url" in e for e in errors), errors)
+        self.assertTrue(any("transport-owned HTTP header" in e for e in errors), errors)
+        self.assertTrue(any("discovery_timeout_ms" in e for e in errors), errors)
+        self.assertTrue(any("inline/module execution" in e for e in errors), errors)
+        self.assertTrue(any("reserved engine variable" in e for e in errors), errors)
 
     def test_template_canonical_industry_and_verified_evals_schema(self):
         import tempfile

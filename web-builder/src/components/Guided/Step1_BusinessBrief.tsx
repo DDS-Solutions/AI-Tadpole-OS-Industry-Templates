@@ -1,18 +1,13 @@
 import { Building2, Users, Sparkles, Check } from 'lucide-react';
-import type { CompanyInfo } from '../../types';
+import type { CompanyInfo, IndustryItem } from '../../types';
 import { getGoalsForIndustry, getDefaultGoalsForIndustry } from '../../utils/catalogHelpers';
 import { getCompanySizeOptions } from '../../constants/companySizes';
-
-interface Industry {
-  name: string;
-  path: string;
-  keywords: string[];
-}
+import HelpTip from '../HelpTip';
 
 interface Step1BusinessBriefProps {
   companyInfo: CompanyInfo;
   setCompanyInfo: (info: CompanyInfo) => void;
-  dynamicIndustries: Industry[];
+  dynamicIndustries: IndustryItem[];
   onRecommendTeam: () => void;
   hasExistingTeam?: boolean;
   isCatalogLoading?: boolean;
@@ -139,13 +134,19 @@ export default function Step1_BusinessBrief({
         </div>
 
         <div>
-          <label htmlFor="guided-business-industry" className="block text-xs font-semibold uppercase text-zinc-400 mb-2">
-            Industry Sector <span className="text-cyber-green">*</span>
-          </label>
+          <div className="flex items-center gap-1.5 mb-2">
+            <label htmlFor="guided-business-industry" className="block text-xs font-semibold uppercase text-zinc-400">
+              Industry Sector <span className="text-cyber-green">*</span>
+            </label>
+            <HelpTip
+              label="Industry Sector"
+              title="Industry-Tailored Specialists & Playbooks"
+              description="Matches your business with domain-specific goals, vetted specialist personas, and starter operating procedures."
+            />
+          </div>
           <select
             id="guided-business-industry"
             required
-            data-tooltip="Tailors recommended specialists and playbooks to your industry workflows"
             className="focus-sovereign w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 focus:border-cyber-green outline-none text-white text-sm cursor-pointer"
             value={companyInfo.industry}
             onChange={handleIndustryChange}
@@ -160,14 +161,20 @@ export default function Step1_BusinessBrief({
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
-          <label htmlFor="guided-company-size" className="block text-xs font-semibold uppercase text-zinc-400 mb-2">
-            Company Size (Employees)
-          </label>
+          <div className="flex items-center gap-1.5 mb-2">
+            <label htmlFor="guided-company-size" className="block text-xs font-semibold uppercase text-zinc-400">
+              Company Size (Employees)
+            </label>
+            <HelpTip
+              label="Company Size"
+              title="Team Sizing & Delegation Scope"
+              description="Adjusts the recommended number of specialists and supervisor delegation structure based on your organization's scale."
+            />
+          </div>
           <div className="relative">
             <Users className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               id="guided-company-size"
-              data-tooltip="Adjusts suggested specialist count and delegation scope based on org size"
               className="focus-sovereign w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-3.5 focus:border-cyber-green outline-none text-white text-sm cursor-pointer"
               value={companyInfo.size || '25'}
               onChange={e => setCompanyInfo({ ...companyInfo, size: e.target.value })}

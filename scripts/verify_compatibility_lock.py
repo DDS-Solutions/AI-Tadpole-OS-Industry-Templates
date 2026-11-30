@@ -70,12 +70,12 @@ def generate_lock_data(
     resolved_revision = (
         pinned_revision
         or existing_consumer.get("pinned_revision")
-        or "2dfc14f1bc52b9da7acbdb27a00985aff0b6dfff"
+        or "a96b98d2d7a3b740028694c6f528fb2166be161d"
     )
     resolved_date = (
         review_date
         or existing_consumer.get("review_date")
-        or "2026-11-13"
+        or "2026-11-25"
     )
 
     return {

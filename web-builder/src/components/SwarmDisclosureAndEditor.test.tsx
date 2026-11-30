@@ -140,7 +140,8 @@ describe('AgentEditor and Swarm Disclosure UI', () => {
         onClose={vi.fn()}
       />,
     );
-    expect(editorHtml).toContain('data-tooltip=');
+    expect(editorHtml).toContain('role="tooltip"');
+    expect(editorHtml).toContain('popover="auto"');
     expect(editorHtml).toContain('focus-sovereign');
     expect(editorHtml).not.toContain('bg-black');
   });

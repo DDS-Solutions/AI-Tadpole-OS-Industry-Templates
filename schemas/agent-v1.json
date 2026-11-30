@@ -28,9 +28,14 @@
       "$ref": "#/definitions/slotModelConfig"
     },
     "active_model_slot": {
-      "type": "integer",
-      "enum": [1, 2, 3]
+      "oneOf": [
+        { "type": "string", "enum": ["default", "planning", "execution"] },
+        { "type": "integer", "enum": [1, 2, 3] }
+      ]
     },
+    "voice_id": { "type": ["string", "null"] },
+    "voice_engine": { "type": ["string", "null"] },
+    "stt_engine": { "type": ["string", "null"] },
     "budget_usd": {
       "type": "number",
       "minimum": 0

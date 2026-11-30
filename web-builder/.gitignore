@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 public/mcp-blueprints/
+public/ai-tadpole-catalog.min.json
+public/templates-cache/
+playwright-report/
+test-results/
 
 # Editor directories and files
 .vscode/*

@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VALID_RUNTIME_CAPABILITIES } from './_generatedContract.mjs';
@@ -12,7 +12,7 @@ function parseJson(path, label) {
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
   } catch (error) {
-    throw new Error(`${label} is not valid JSON: ${error.message}`);
+    throw new Error(`${label} is not valid JSON: ${error.message}`, { cause: error });
   }
 }
 
@@ -61,6 +61,8 @@ function validateAgentCatalog(path) {
       }
     }
   }
+
+  return catalog;
 }
 
 function validateMcpRegistry(path) {
@@ -98,6 +100,61 @@ cpSync(
   { recursive: true, force: true },
 );
 
-parseJson(resolve(publicRoot, 'registry.json'), 'Template registry');
+const registry = parseJson(resolve(publicRoot, 'registry.json'), 'Template registry');
 validateMcpRegistry(resolve(publicRoot, 'mcp_registry.json'));
-validateAgentCatalog(resolve(publicRoot, 'ai-tadpole-catalog.json'));
+const catalog = validateAgentCatalog(resolve(publicRoot, 'ai-tadpole-catalog.json'));
+
+// Emit per-template local JSON bundles under public/templates-cache/ so the Template Library
+// loads instantly and offline without relying on live raw.githubusercontent.com fetches.
+const templatesCacheRoot = resolve(publicRoot, 'templates-cache');
+rmSync(templatesCacheRoot, { recursive: true, force: true });
+mkdirSync(templatesCacheRoot, { recursive: true });
+
+if (registry && Array.isArray(registry.templates)) {
+  for (const template of registry.templates) {
+    if (template.internal || !template.path) continue;
+    const templateDir = resolve(repositoryRoot, template.path);
+    const swarmPath = resolve(templateDir, 'swarm.json');
+    if (!existsSync(swarmPath)) continue;
+
+    const swarm = parseJson(swarmPath, `Template ${template.id} swarm.json`);
+    const agents = {};
+    const agentsDir = resolve(templateDir, 'agents');
+    if (existsSync(agentsDir)) {
+      for (const file of readdirSync(agentsDir)) {
+        if (file.endsWith('.json')) {
+          agents[`agents/${file}`] = parseJson(resolve(agentsDir, file), `Template ${template.id} ${file}`);
+        }
+      }
+    }
+
+    const workflows = {};
+    const workflowsDir = resolve(templateDir, 'workflows');
+    if (existsSync(workflowsDir)) {
+      for (const file of readdirSync(workflowsDir)) {
+        if (file.endsWith('.md')) {
+          workflows[`workflows/${file}`] = readFileSync(resolve(workflowsDir, file), 'utf8');
+        }
+      }
+    }
+
+    const mcpsPath = resolve(templateDir, 'mcps.json');
+    const mcps = existsSync(mcpsPath) ? parseJson(mcpsPath, `Template ${template.id} mcps.json`) : null;
+
+    const knowledgePath = resolve(templateDir, 'knowledge.json');
+    const knowledge = existsSync(knowledgePath) ? parseJson(knowledgePath, `Template ${template.id} knowledge.json`) : null;
+
+    const cacheFile = resolve(templatesCacheRoot, `${template.path}.json`);
+    mkdirSync(dirname(cacheFile), { recursive: true });
+    writeFileSync(cacheFile, JSON.stringify({ swarm, agents, workflows, mcps, knowledge }));
+  }
+}
+
+// Emit a slim runtime catalog stripping unused pre-parsed markdown `sections` (~2.9 MB)
+// while keeping the full source catalog intact for repository validation and external tools.
+const slimCatalog = catalog.map((agent) => {
+  const slim = { ...agent };
+  delete slim.sections;
+  return slim;
+});
+writeFileSync(resolve(publicRoot, 'ai-tadpole-catalog.min.json'), JSON.stringify(slimCatalog));

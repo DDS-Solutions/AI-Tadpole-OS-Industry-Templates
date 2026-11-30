@@ -1,5 +1,4 @@
 import { Users, Search, Plus, Sliders, Trash2 } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import type { Agent } from '../../types';
 
 interface Step2Props {
@@ -21,15 +20,10 @@ export default function Step2_Roster({
   onPrevious,
   onNext
 }: Step2Props) {
-  const reducedMotion = useReducedMotion();
   return (
-    <motion.div
-      key="step2"
-      initial={reducedMotion ? false : { opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={reducedMotion ? undefined : { opacity: 0, x: -20 }}
+    <div
       data-tooltip="Phase 2 Roster Board: Manage the team of AI agents, customize system instructions, and add specialists from the library."
-      className="w-full sovereign-panel p-8"
+      className="w-full sovereign-panel p-8 animate-fadeIn"
     >
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
         <div className="flex items-center gap-3 text-cyber-green">
@@ -43,12 +37,14 @@ export default function Step2_Roster({
         </div>
         <div className="flex flex-wrap gap-3 w-full sm:w-auto">
           <button
+            type="button"
             onClick={onOpenCatalog}
             className="flex-1 sm:flex-initial bg-cyber-green/10 text-cyber-green hover:bg-cyber-green/20 px-4 py-2 rounded-lg border border-cyber-green/30 flex items-center justify-center gap-2 transition-all cursor-pointer focus-sovereign text-xs font-semibold"
           >
             <Search className="w-4 h-4" /> Browse Agent Catalog
           </button>
           <button
+            type="button"
             onClick={onCreateCustomAgent}
             className="flex-1 sm:flex-initial bg-zinc-900 text-neural-pulse hover:bg-zinc-800 px-4 py-2 rounded-lg border border-zinc-800 flex items-center justify-center gap-2 transition-all cursor-pointer focus-sovereign text-xs font-semibold"
           >
@@ -120,7 +116,7 @@ export default function Step2_Roster({
               </div>
 
               {agent.description && (
-                <div className="text-[10px] text-zinc-550 line-clamp-2 italic leading-relaxed text-left">"{agent.description}"</div>
+                <div className="text-[10px] text-zinc-400 line-clamp-2 italic leading-relaxed text-left">"{agent.description}"</div>
               )}
 
               <div className="pt-2 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500">
@@ -135,7 +131,7 @@ export default function Step2_Roster({
           </div>
         ))}
         {agents.length === 0 && (
-          <div className="col-span-full py-12 text-center text-zinc-650 font-mono text-xs border border-dashed border-zinc-850 rounded-xl">
+          <div className="col-span-full py-12 text-center text-zinc-400 font-mono text-xs border border-dashed border-zinc-850 rounded-xl">
             Roster is empty. Browse the catalog or add a custom agent to populate the Swarm team.
           </div>
         )}
@@ -152,6 +148,6 @@ export default function Step2_Roster({
           Next Playbooks
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

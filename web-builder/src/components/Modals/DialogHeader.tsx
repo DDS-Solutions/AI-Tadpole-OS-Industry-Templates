@@ -31,9 +31,9 @@ export function DialogHeader({
     >
       <div>
         {eyebrow && <div className="mono-label text-[9px] text-cyber-green mb-1">{eyebrow}</div>}
-        <h3 id={id} className="text-lg font-bold text-white flex items-center gap-2">
+        <h1 id={id} className="text-lg font-bold text-white flex items-center gap-2">
           {icon} {title}
-        </h3>
+        </h1>
         {summary && (
           <p id={summaryId} className="text-xs text-zinc-400 mt-1 leading-relaxed">
             {summary}

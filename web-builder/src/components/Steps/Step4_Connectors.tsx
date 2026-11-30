@@ -1,5 +1,4 @@
 import { Database, Info, Plus, Sliders, Trash2 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import type { MCPConnector } from '../../types';
 import { hasRuntimeDefinition } from '../../utils/connectorReadiness';
 
@@ -33,13 +32,9 @@ export default function Step4_Connectors({
   };
 
   return (
-    <motion.div
-      key="step4"
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
+    <div
       data-tooltip="Phase 4 Data Connectors: Attach MCP-compatible data connectors to provide swarms with real-time external data access."
-      className="w-full sovereign-panel p-5 sm:p-8"
+      className="w-full sovereign-panel p-5 sm:p-8 animate-fadeIn"
     >
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
         <div className="flex items-center gap-3 text-cyber-green">
@@ -170,6 +165,6 @@ export default function Step4_Connectors({
           Next Forge
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

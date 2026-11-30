@@ -83,6 +83,8 @@ describe('McpEditor modal', () => {
     );
 
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Save Connector<\/button>/);
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('double underscores');
   });
 });
 

@@ -1,6 +1,6 @@
 # AI-Tadpole-OS Industry Templates
 
-> Official community template registry and Swarm Architect builder for AI-Tadpole-OS (Contract v1.1.464, Consumer Pin `2dfc14f1bc52`).
+> Official community template registry and Swarm Architect builder for AI-Tadpole-OS (Contract v1.1.464, Consumer Pin `a96b98d2d7a3`).
 
 ## Registry Snapshot
 - Public Templates: 81 across 38 canonical industries (12 verified flagships + 69 starters, plus 1 internal smoke fixture).

@@ -10,11 +10,14 @@ Official community repository for AI-Tadpole-OS. Download, share, and install in
 Don't want to start from scratch? Use our **[Swarm Architect](https://dds-solutions.github.io/AI-Tadpole-OS-Industry-Templates/)** to design, review, and export contract-validated multi-agent swarms.
 
 *   **Dual-Experience Builder**:
-    *   **Guided Setup (Business Owners & Operators)**: A plain-language workflow. Describe your business and goals, receive a deterministic recommended team with clear operational boundaries (*What it reads, What it prepares, What requires approval*), inspect the pre-export **"What This Swarm Can Do"** capability & egress disclosure, connect verified business tools, and export a ready-to-run package.
-    *   **Advanced Setup (Developers & Administrators)**: Granular technical control over agent runtime prompts, multi-slot model configurations (`ollama-cloud` / `gemma4:31b-cloud` primary & planning slots; `ollama` / `gemma4:e4b` execution slot), capabilities (`read_file`, `write_file`, `grep_search`, `execute_shell`, `shell`, `terminal`, `search_web`), supervisor/priority DAG hierarchy, raw/structured playbook editors, MCP server parameters, and live contract diagnostics.
+    *   **Guided Setup (Business Owners & Operators)**: A plain-language 4-step workflow. Describe your business and goals, receive a deterministic recommended team with clear operational boundaries (*What it reads, What it prepares, What requires approval*), tweak any specialist inline, connect verified business tools, review included playbooks, live supervisor topology, and the **"What This Swarm Can Do"** capability & egress disclosure, and export a ready-to-run `.zip` package with an interactive post-export `AI-TadPole-OS` import checklist.
+    *   **Advanced Setup (Developers & Administrators)**: Granular technical control over agent runtime prompts, 15 supported model providers (`google`, `ollama`, `ollama-cloud`, `openai`, `anthropic`, `groq`, `deepseek`, `mistral`, `openrouter`, `xai`, `perplexity`, `fireworks`, `together`, `cerebras`, `inception`), multi-slot model configurations (`ollama-cloud` / `gemma4:31b-cloud` primary & planning slots; `ollama` / `gemma4:e4b` execution slot), capabilities (`read_file`, `write_file`, `grep_search`, `execute_shell`, `shell`, `terminal`, `search_web`), supervisor/priority DAG hierarchy, raw/structured workflow & OKF playbook editors, MCP server parameters, and live contract diagnostics.
+*   **Archive Round-Trip Import (`.zip`, `.tadpole`, `.json`)**: Import exported swarm archives or standalone `swarm.json` blueprints back into Swarm Architect with `content_sha256` integrity verification (`verified` / `mismatch` / `unsigned`), zip-slip path traversal rejection, custom MCP server reconciliation, and mode-aware navigation.
+*   **Live Swarm Topology DAG & Pre-Export Archive File Inspector**: Visually inspect root coordinator and specialist delegation tiers (including cycle/missing-supervisor detection) and preview every generated file (`swarm.json`, `agents/*.json`, `workflows/*.md`, `knowledge/*`, `mcps.json`, and canonical `content_sha256`) before downloading.
+*   **Offline-First Template Library**: Pre-bundled per-template JSON cache (`web-builder/public/templates-cache/`) enables instant, zero-GitHub-request template previews (with automatic remote fallback), direct **Load into Swarm Architect** straight to Review & Export, or **Customize from Step 1**.
+*   **Accessible Native UI & Contextual Help**: Built with native `<dialog>` modals and confirmation prompts, top-layer Popover API `<HelpTip>` toggletips with CSS Anchor Positioning, error boundaries, and automatic local draft recovery.
 *   **Unified State & Bidirectional Switching**: Switch between Guided and Advanced modes at any time without losing configuration state.
-*   **Draft Recovery**: Non-sensitive blueprint state is persisted automatically to browser local storage, with clear session recovery and discard controls.
-*   **Curated 342-Persona Catalog**: All 342 catalog personas feature validated `runtimePrompt` definitions (&le; 800 chars) with explicit domain guardrails, SMB operational competencies, and human review requirements.
+*   **Curated 342-Persona Catalog**: All 342 catalog personas feature validated `runtimePrompt` definitions (&le; 800 chars) with explicit domain guardrails, SMB operational competencies, and human review requirements (delivered via slim `ai-tadpole-catalog.min.json` in production).
 *   **Dual-Plane Permission Firewall**: Personas marked with `Plane 2: SMB-Digital-Twin` are blocked from `execute_shell`, `shell`, `terminal`, or `delete_file` capabilities and must declare `requires_oversight: true`.
 *   **81 Pre-Configured Public Templates (+1 Internal Smoke Fixture)**: 81 public industry swarms (12 `verified` flagships + 69 `starter` packs) across 38 canonical industries, composed of 246 installable agent profile files, plus [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) indexes.
 *   **AI-Tadpole-OS Contract Validation**: Continuous schema (`schemas/*.json`), DAG roster, canonical `content_sha256` digest, prompt fragment compiler (`compile_prompt_fragments.py`), and declarative eval (`run_template_evals.py`) checks aligned with `AI-TadPole-OS` v1.1.464.
@@ -42,14 +45,20 @@ Instead of configuring dozens of AI agents manually, you can download a complete
 
 ## 🚀 How to Install a Template
 
-You can install these directly from your AI-Tadpole-OS dashboard!
-
+### Option A: From the AI-Tadpole-OS Template Store
 1. Open your **AI-Tadpole-OS Dashboard**.
-2. Navigate to **Settings** -> **System Configuration**.
+2. Navigate to **Settings** -> **System Configuration** (or **Template Store** directly).
 3. Under the **Template Ecosystem** panel, click **Open Template Store**.
 4. Browse the available industries and click **Install Swarm** on the template you want.
 
-The engine clones the registry, copies agent profiles into its agent configuration vault, copies workflow Markdown into its directives area, merges a root `mcps.json` when present, and optionally ingests knowledge assets. Registry validation is important because the current installer can continue after skipping malformed individual assets.
+### Option B: From a Swarm Architect `.zip` Export
+1. Design or customize your swarm in **[Swarm Architect](https://dds-solutions.github.io/AI-Tadpole-OS-Industry-Templates/)** and download the `<name>-swarm.zip` archive (the root coordinator is ordered first in `agents/` for deterministic cluster lead selection).
+2. Open **AI-TadPole-OS** and navigate to **Template Store**.
+3. Click **Downloaded Swarms** in the filter bar and select your `.zip` archive.
+4. Confirm installation — if the swarm declares `${VAR_NAME}` MCP secrets, the **MCP Secrets Wizard** prompts you to enter them locally (credentials are never written into the archive).
+   > **Note (Bundled Python MCP connectors):** Template Store installs copy `skills/*-server.py` into `execution/` automatically; on manual `.zip` import in `AI-TadPole-OS` v1.1.464, copy bundled `skills/*-server.py` files into your workspace `execution/` folder.
+
+The engine copies agent profiles into its agent configuration vault, copies workflow Markdown into its directives area, merges a root `mcps.json` when present, and optionally ingests knowledge assets. Registry validation is important because the current installer can continue after skipping malformed individual assets.
 
 ## 📁 Repository Structure
 
@@ -91,6 +100,9 @@ tags: marketing, seo, content, organic
 description: A comprehensive playbook detailing organic search strategies.
 ---
 # Full-Funnel SEO Playbook
+
+## Overview
+
 Body content...
 ```
 
@@ -105,7 +117,7 @@ Alternatively (or additionally), you can define a `knowledge.json` file in the r
     "topic": "marketing",
     "concept_type": "playbook",
     "resource_uri": "https://confluence.example.com/display/MKT/Full-Funnel+SEO+Playbook",
-    "tags": "marketing, seo, content",
+    "tags": ["marketing", "seo", "content"],
     "text": "Playbook body..."
   }
 ]
@@ -143,7 +155,7 @@ See [wiki/Security-Policy.md](wiki/Security-Policy.md) for the exact enforced co
 We welcome contributions from industry experts! If you have built an incredibly efficient Swarm for your specific business niche, share it with the community.
 
 > [!IMPORTANT]
-> This registry targets [AI-Tadpole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) (pinned release `v1.1.464`, commit `2dfc14f1bc52`). Any change to schemas, validators, archives, MCP packaging, workflows, security claims, or migrations must keep the shared `schemas/capabilities-contract.json` codegen and consumer compatibility contract in sync.
+> This registry targets [AI-Tadpole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) (pinned release `v1.1.464`, commit `a96b98d2d7a3`). Any change to schemas, validators, archives, MCP packaging, workflows, security claims, or migrations must keep the shared `schemas/capabilities-contract.json` codegen and consumer compatibility contract in sync.
 
 The current compatibility review is pinned in [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md). Update that matrix whenever the reviewed consumer revision or accepted contract changes.
 
@@ -164,7 +176,15 @@ The current compatibility review is pinned in [COMPATIBILITY_MATRIX.md](COMPATIB
    # Run contract and characterization test suites
    python -m unittest discover -s tests -p "test_*.py"
    ```
-5. If you changed the Web Builder, run `npm ci`, `npm run lint`, `npm run test`, and `npm run build` from `/web-builder/`.
+5. If you changed the Web Builder, run the frontend verification gates from `/web-builder/`:
+   ```bash
+   cd web-builder
+   npm ci
+   npm run build      # syncs registry/catalog/templates-cache, typechecks (tsc -b), and builds Vite bundle
+   npm run lint       # ESLint across src, e2e, and build scripts
+   npm test           # Vitest unit & contract test suite
+   npm run test:e2e   # Playwright real-browser E2E smoke suite (requires built dist/)
+   ```
 6. Submit a Pull Request and complete the cross-repository audit checklist. CI repeats the migration, validation, characterization, lint, archive-test, and production-build gates.
 
 ---

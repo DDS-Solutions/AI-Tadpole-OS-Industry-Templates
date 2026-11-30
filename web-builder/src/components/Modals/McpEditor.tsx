@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Database, Globe, Key, ShieldAlert } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { useDialog, getModalMotionProps } from './useDialog';
+import { useDialog } from './useDialog';
+import HelpTip from '../HelpTip';
 import { DialogHeader } from './DialogHeader';
 import { DialogFooter } from './DialogFooter';
 import type { MCPConnector, MCPToolDescriptor } from '../../types';
@@ -14,9 +14,8 @@ interface McpEditorProps {
 }
 
 export default function McpEditor({ connector, onClose, onSave }: McpEditorProps) {
-  const dialogRef = useDialog<HTMLFormElement>(onClose);
+  const dialogRef = useDialog(onClose);
   const fieldId = useId();
-  const reducedMotion = useReducedMotion();
   const [name, setName] = useState(connector.name);
   const [category, setCategory] = useState(connector.category);
   const [version, setVersion] = useState(connector.version);
@@ -136,18 +135,17 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
   };
 
   return (
-    <motion.form
+    <dialog
       ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby={`${fieldId}-title`}
       aria-describedby={`${fieldId}-summary`}
-      tabIndex={-1}
-      onSubmit={event => { event.preventDefault(); handleSave(); }}
-      {...getModalMotionProps(Boolean(reducedMotion))}
-      className="sovereign-panel w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col bg-zinc-900 border-zinc-800 p-0 overflow-hidden"
+      className="sovereign-dialog sovereign-panel w-[calc(100%-2rem)] max-w-2xl max-h-[calc(100dvh-2rem)] bg-zinc-900 border-zinc-800 overflow-hidden"
     >
-      <DialogHeader
+      <form
+        onSubmit={event => { event.preventDefault(); handleSave(); }}
+        className="flex flex-col flex-1 min-h-0"
+      >
+        <DialogHeader
         id={`${fieldId}-title`}
         summaryId={`${fieldId}-summary`}
         title="Configure MCP Data Connector"
@@ -170,7 +168,7 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none"
               placeholder="e.g., Salesforce Sync"
               id={`${fieldId}-name`}
-              data-dialog-initial-focus
+              autoFocus
               required
               value={name}
               onChange={e => setName(e.target.value)}
@@ -206,6 +204,9 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
           <label htmlFor={`${fieldId}-path`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Blueprint Path / Repository URI</label>
           <input
             type="text"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
             className={`focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none ${!connector.isCustom ? 'opacity-60 cursor-not-allowed' : ''}`}
             placeholder="e.g., mcp-blueprints/salesforce-sync"
             id={`${fieldId}-path`}
@@ -225,7 +226,7 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
         <div>
           <label htmlFor={`${fieldId}-description`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Description / Purpose</label>
           <textarea
-            className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg p-4 font-sans text-base sm:text-xs text-zinc-300 focus:border-cyber-green outline-none h-24 leading-relaxed resize-none"
+            className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg p-4 font-sans text-base sm:text-xs text-zinc-300 focus:border-cyber-green outline-none min-h-24 leading-relaxed resize-y"
             placeholder="Describe what data resources this MCP server exposes to the swarm..."
             id={`${fieldId}-description`}
             value={description}
@@ -245,28 +246,57 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor={`${fieldId}-serverKey`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Server Key / ID</label>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <label htmlFor={`${fieldId}-serverKey`} className="block text-[10px] font-mono text-zinc-400 uppercase">Server Key / ID</label>
+                <HelpTip
+                  label="Server Key"
+                  title="mcps.json Server Identifier"
+                  description="Unique key inside mcps.json (mcpServers). Cannot contain double underscores (__) and cannot be 'gev' (reserved by AI-TadPole-OS)."
+                  example="e.g. salesforce, stripe-billing"
+                />
+              </div>
               <input
                 type="text"
-                data-tooltip="Unique identifier in mcp_servers config (gev is reserved by Tadpole-OS)"
-                className={`focus-sovereign w-full min-w-0 bg-zinc-950 border ${isReservedGev ? 'border-red-500' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none font-mono`}
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-invalid={isReservedGev || !isServerKeyValid}
+                aria-describedby={(isReservedGev || !isServerKeyValid) ? `${fieldId}-serverKey-error` : undefined}
+                className={`focus-sovereign w-full min-w-0 bg-zinc-950 border ${(isReservedGev || !isServerKeyValid) ? 'border-red-500' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none font-mono`}
                 placeholder="e.g. salesforce"
                 id={`${fieldId}-serverKey`}
                 value={serverKey}
                 onChange={e => setServerKey(e.target.value)}
               />
-              {isReservedGev && (
-                <p className="mt-1 text-[11px] text-red-400 flex items-center gap-1">
-                  <ShieldAlert className="w-3.5 h-3.5 shrink-0" /> 'gev' is reserved for Tadpole-OS internal runtime
+              {(isReservedGev || !isServerKeyValid) && (
+                <p id={`${fieldId}-serverKey-error`} className="mt-1 text-[11px] text-red-400 flex items-center gap-1">
+                  <ShieldAlert className="w-3.5 h-3.5 shrink-0" />{' '}
+                  {isReservedGev
+                    ? "'gev' is reserved for Tadpole-OS internal runtime"
+                    : hasDoubleUnderscore
+                      ? 'Server key cannot contain double underscores (__)'
+                      : 'Use letters, numbers, dots, underscores, or hyphens'}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor={`${fieldId}-remoteUrl`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Remote Streamable MCP URL</label>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <label htmlFor={`${fieldId}-remoteUrl`} className="block text-[10px] font-mono text-zinc-400 uppercase">Remote Streamable MCP URL</label>
+                <HelpTip
+                  label="Remote Streamable MCP URL"
+                  title="Streamable HTTP Endpoint"
+                  description="HTTPS endpoint speaking MCP protocol 2026-07-28. All remote URLs are surfaced in the pre-export Egress Disclosure card."
+                  example="https://api.example.com/mcp"
+                />
+              </div>
               <input
                 type="url"
-                data-tooltip="HTTPS Streamable HTTP MCP endpoint disclosed in the pre-export egress card"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-invalid={!isUrlValid}
+                aria-describedby={!isUrlValid ? `${fieldId}-remoteUrl-error` : undefined}
                 className={`focus-sovereign w-full min-w-0 bg-zinc-950 border ${!isUrlValid ? 'border-red-500' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none font-mono`}
                 placeholder="https://api.example.com/mcp"
                 id={`${fieldId}-remoteUrl`}
@@ -274,7 +304,7 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
                 onChange={e => setRemoteUrl(e.target.value)}
               />
               {!isUrlValid && (
-                <p className="mt-1 text-[11px] text-red-400">Must begin with https:// or http://</p>
+                <p id={`${fieldId}-remoteUrl-error`} className="mt-1 text-[11px] text-red-400">Must begin with https:// or http://</p>
               )}
             </div>
           </div>
@@ -282,12 +312,24 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
           {hasUrl && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-850">
               <div>
-                <label htmlFor={`${fieldId}-secretVar`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5 flex items-center gap-1">
-                  <Key className="w-3 h-3 text-cyber-green" /> Credential Var Name
-                </label>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <label htmlFor={`${fieldId}-secretVar`} className="block text-[10px] font-mono text-zinc-400 uppercase flex items-center gap-1">
+                    <Key className="w-3 h-3 text-cyber-green" /> Credential Var Name
+                  </label>
+                  <HelpTip
+                    label="Credential Var Name"
+                    title="Placeholder Secret (Zero Credentials in ZIP)"
+                    description="Written as a ${VAR_NAME} placeholder so AI-TadPole-OS's MCP Secrets Wizard prompts for the real value on import. Engine-private vars (e.g. OPENAI_API_KEY) are barred."
+                    example="${SALESFORCE_API_KEY}"
+                  />
+                </div>
                 <input
                   type="text"
-                  data-tooltip="Environment secret prompted on import; engine private vars like OPENAI_API_KEY are barred"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  aria-invalid={isReservedSecret}
+                  aria-describedby={isReservedSecret ? `${fieldId}-secretVar-error` : undefined}
                   className={`focus-sovereign w-full min-w-0 bg-zinc-950 border ${isReservedSecret ? 'border-red-500' : 'border-zinc-800'} rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none font-mono`}
                   placeholder="e.g. SALESFORCE_API_KEY"
                   id={`${fieldId}-secretVar`}
@@ -295,7 +337,7 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
                   onChange={e => setSecretVar(e.target.value.toUpperCase())}
                 />
                 {isReservedSecret && (
-                  <p className="mt-1 text-[10px] text-red-400">Cannot use reserved engine private variable</p>
+                  <p id={`${fieldId}-secretVar-error`} className="mt-1 text-[10px] text-red-400">Cannot use reserved engine private variable</p>
                 )}
               </div>
 
@@ -303,6 +345,9 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
                 <label htmlFor={`${fieldId}-authHeader`} className="block text-[10px] font-mono text-zinc-400 uppercase mb-1.5">Authorization Header Value</label>
                 <input
                   type="text"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none font-mono"
                   placeholder={cleanSecretVar ? `Bearer \${${cleanSecretVar}}` : 'Bearer ${API_KEY}'}
                   id={`${fieldId}-authHeader`}
@@ -342,7 +387,8 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
 
       </div>
 
-      <DialogFooter onCancel={onClose} canSave={canSave} saveLabel="Save Connector" />
-    </motion.form>
+        <DialogFooter onCancel={onClose} canSave={canSave} saveLabel="Save Connector" />
+      </form>
+    </dialog>
   );
 }

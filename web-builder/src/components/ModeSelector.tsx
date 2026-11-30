@@ -1,4 +1,5 @@
-import { Sparkles, Terminal, Layers, ArrowRight, Clock, RotateCcw, ShieldCheck, ArrowUpRight, Check } from 'lucide-react';
+import { useRef } from 'react';
+import { Sparkles, Terminal, Layers, ArrowRight, Clock, RotateCcw, ShieldCheck, ArrowUpRight, Check, Upload } from 'lucide-react';
 import type { ExperienceMode } from '../types';
 import type { SavedDraft } from '../utils/draftStorage';
 import SwarmPreview from './SwarmPreview';
@@ -7,6 +8,7 @@ interface ModeSelectorProps {
   templateCount?: number;
   onSelectMode: (mode: ExperienceMode) => void;
   onBrowseTemplates: () => void;
+  onImportArchive?: (file: File) => void;
   savedDraft: SavedDraft | null;
   onResumeDraft: () => void;
   onDiscardDraft: () => void;
@@ -47,17 +49,38 @@ const SETUP_MODES = [
   },
 ];
 
-export default function ModeSelector({ templateCount = 0, onSelectMode, onBrowseTemplates, savedDraft, onResumeDraft, onDiscardDraft }: ModeSelectorProps) {
+export default function ModeSelector({ templateCount = 0, onSelectMode, onBrowseTemplates, onImportArchive, savedDraft, onResumeDraft, onDiscardDraft }: ModeSelectorProps) {
+  const importInputRef = useRef<HTMLInputElement>(null);
+
   return (
     <div className="landing-page">
+      {onImportArchive && (
+        <input
+          ref={importInputRef}
+          type="file"
+          accept=".zip,.tadpole,.json"
+          aria-label="Import swarm archive"
+          className="sr-only"
+          onChange={event => {
+            const file = event.target.files?.[0];
+            if (file) onImportArchive(file);
+            event.target.value = '';
+          }}
+        />
+      )}
       <a href="#setup-options" className="skip-link">Skip to setup options</a>
       <header className="landing-nav">
         <a href="#" className="brand-lockup" aria-label="Swarm Architect home">
           <span className="brand-mark" aria-hidden="true"><Layers className="w-5 h-5" /></span>
           <span><strong>SWARM<span className="text-cyber-green">.</span></strong><span className="brand-subtitle">ARCHITECT / AI-TADPOLE-OS</span></span>
         </a>
-        <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-6">
+        <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-6">
           <button type="button" onClick={onBrowseTemplates} className="nav-link">Template library <ArrowUpRight className="w-3.5 h-3.5" /></button>
+          {onImportArchive && (
+            <button type="button" onClick={() => importInputRef.current?.click()} className="nav-link">
+              <Upload className="w-3.5 h-3.5" /> Import archive
+            </button>
+          )}
           <a href="https://github.com/DDS-Solutions/AI-Tadpole-OS-Industry-Templates" target="_blank" rel="noopener noreferrer" className="nav-link hidden sm:inline-flex">Source <ArrowUpRight className="w-3.5 h-3.5" /></a>
         </nav>
       </header>

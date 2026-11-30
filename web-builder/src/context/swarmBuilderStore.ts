@@ -12,6 +12,8 @@ import type {
 } from '../types';
 import { INDUSTRY_MAP } from '../constants';
 import { loadDraft, type SavedDraft } from '../utils/draftStorage';
+import type { ConfirmDialogOptions } from '../components/Modals/ConfirmDialog';
+import type { ExportHandoffSummary } from '../components/ExportHandoffCard';
 
 export interface DepartmentItem {
   id: string;
@@ -100,7 +102,9 @@ export interface SwarmBuilderState {
   dynamicRegistry: TemplateItem[];
   isExporting: boolean;
   exportError: string | null;
+  lastExportResult: ExportHandoffSummary | null;
   draftToast: string | null;
+  confirmRequest: ConfirmDialogOptions | null;
 }
 
 export interface SwarmBuilderContextValue extends SwarmBuilderState {
@@ -127,10 +131,13 @@ export interface SwarmBuilderContextValue extends SwarmBuilderState {
   removeWorkflow: (id: string) => void;
   handleAiAssist: () => Promise<void>;
   handleExport: () => Promise<void>;
+  handleImportArchive: (file: File) => Promise<void>;
+  requestConfirm: (options: ConfirmDialogOptions) => Promise<boolean>;
+  resolveConfirm: (confirmed: boolean) => void;
   fetchSwarmDetails: (templatePath: string, applyToBuilder?: boolean) => Promise<void>;
   handleTemplateClick: (template: TemplateItem) => void;
   handleUpdateSelectedTemplate: <K extends keyof TemplateItem>(key: K, value: TemplateItem[K]) => void;
-  handleLoadSwarmIntoBuilder: () => void;
+  handleLoadSwarmIntoBuilder: (jumpToReview?: boolean) => void;
   handleManualSaveDraft: () => boolean;
   handleStartOver: () => void;
   goHome: () => void;
@@ -196,7 +203,9 @@ export function createInitialState(): SwarmBuilderState {
     dynamicRegistry: [],
     isExporting: false,
     exportError: null,
+    lastExportResult: null,
     draftToast: null,
+    confirmRequest: null,
   };
 }
 
@@ -235,6 +244,7 @@ export function swarmReducer(state: SwarmBuilderState, action: Action): SwarmBui
         selectedConnectors: [],
         hasSelectedMode: false,
         step: 1,
+        lastExportResult: null,
       };
     default:
       return state;

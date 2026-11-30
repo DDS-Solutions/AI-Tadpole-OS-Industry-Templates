@@ -2,7 +2,7 @@
 
 This policy distinguishes controls enforced by this registry, declarations emitted by Swarm Architect, and runtime boundaries in AI-Tadpole-OS (`v1.1.464`).
 
-The authoritative consumer review verified [DDS-Solutions/AI-TadPole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) Release `v1.1.464` at commit `2dfc14f1bc52b9da7acbdb27a00985aff0b6dfff`, reviewed read-only on `2026-11-13`. Re-audit upstream before changing a contract or promoting a security claim.
+The authoritative consumer review verified [DDS-Solutions/AI-TadPole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) Release `v1.1.464` at commit `a96b98d2d7a3b740028694c6f528fb2166be161d`, reviewed read-only on `2026-11-25`. Re-audit upstream before changing a contract or promoting a security claim.
 
 ## Enforced by this registry
 
@@ -49,17 +49,19 @@ The Phase 5 prompt capability panel is a keyword heuristic. It does not parse be
 
 ## Upstream `v1.1.464` enforcement and remaining boundaries
 
-At the pinned `v1.1.464` baseline (`2dfc14f1bc52b9da7acbdb27a00985aff0b6dfff`):
+At the pinned `v1.1.464` baseline (`a96b98d2d7a3b740028694c6f528fb2166be161d`):
 
+- Mutating template lifecycle endpoints (`POST /v1/engine/templates/{install,import,uninstall}`) require `RequireAdmin` (`NEURAL_ADMIN_TOKEN` / browser Step-Up Admin Token).
 - The installer validates repository URLs and requested paths, skips symlinks, scans supported top-level `skills/` source and workflows with `skillspector` before writing, fails closed on scan errors or score `>= 50`, and rolls back on later write/config errors.
-- MCP config `env` values are applied and `${NAME}` placeholders resolve from the host environment or post-install `Mcp_Secrets_Wizard_Modal`.
-- Installed workflows write to `directives/` (matching the canonical loader with `data/workflows` legacy fallback).
+- MCP config `env` values are applied and `${NAME}` placeholders resolve from the host environment or post-install `Mcp_Secrets_Wizard_Modal`. Stdio interpreter launchers (`python`, `node`, `npm`, `pnpm`) require explicit operator opt-in (`TADPOLE_TRUST_INTERPRETERS=1`) at spawn time.
+- Installed workflows write to `directives/` (matching the canonical loader with `.agent/workflows/` and `data/workflows` fallbacks).
 - Uninstalling supports archival via `installed_manifest.json`.
 
 Remaining operator/upstream boundaries:
 
 - **Knowledge activation**: Hardened installation does not claim automatic install-time OKF knowledge-store ingestion (`knowledge.json` powers UI preview).
 - **Dependency provenance**: Several connectors use `connector-lock.json` or unpinned `npx -y` package names; automatic dependency installation and upstream package immutability remain operator responsibilities outside the launcher policy.
+- **Command guard vs. file-backed MCP skills (`a96b98d2d7a3`)**: Upstream `command_guard.rs` denies `python3`/`npx` and flags `execution/` in `dangerous_flags`, which currently blocks `validate_mcp_server_config` for bundled `execution/*.py` stdio launchers until upstream reconciles its skill-installer destination with `command_guard.rs`.
 
 ## Re-audit rule
 
