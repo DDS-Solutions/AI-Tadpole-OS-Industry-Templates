@@ -1,7 +1,7 @@
 // AUTO-GENERATED from schemas/capabilities-contract.json. Do not edit manually.
 
 export const CONTRACT_VERSION = "1.1.464";
-export const CONSUMER_PINNED_REVISION = "a96b98d2d7a3b740028694c6f528fb2166be161d";
+export const CONSUMER_PINNED_REVISION = "c63ce85e3066e7ab896933a115a0f4e5a1395b27";
 
 export interface GeneratedCapabilityDef {
   readonly id: string;

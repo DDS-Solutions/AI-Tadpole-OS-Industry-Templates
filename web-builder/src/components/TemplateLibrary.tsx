@@ -35,6 +35,7 @@ export default function TemplateLibrary({
   onClose,
 }: TemplateLibraryProps) {
   const canLoad = !isLoadingSwarmDetails
+    && Boolean(selectedTemplate?.name.trim())
     && Boolean(loadedSwarmDetails?.roster && loadedSwarmDetails.roster.length > 0)
     && !swarmLoadError;
 
@@ -127,21 +128,25 @@ export default function TemplateLibrary({
             )}
           </div>
 
-          <div className="w-full lg:w-3/5 flex flex-col gap-6 bg-zinc-900/30 p-6 rounded-xl border border-zinc-850 max-h-[500px] overflow-y-auto custom-scrollbar">
+          <div className="w-full min-w-0 lg:w-3/5 flex flex-col gap-6 bg-zinc-900/30 p-4 sm:p-6 rounded-xl border border-zinc-800 lg:max-h-[500px] lg:overflow-y-auto wrap-anywhere custom-scrollbar">
             {selectedTemplate ? (
               <div className="flex flex-col gap-6 h-full justify-between">
                 <div className="space-y-4">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <span className="mono-label text-[10px] text-zinc-500">Selected Template</span>
+                  <p className="text-xs text-zinc-400">Preview edits apply only when you load this template.</p>
+                  <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
+                    <div className="flex-1 min-w-0 w-full">
+                      <span className="mono-label text-[10px] text-zinc-400">Template name</span>
                       <input
                         aria-label="Template name"
+                        required
+                        aria-invalid={!selectedTemplate.name.trim()}
                         className="bg-transparent text-lg font-bold text-white border-b border-zinc-800 hover:border-zinc-700 focus:border-cyber-green outline-none w-full pb-1 mt-1"
                         value={selectedTemplate.name}
                         onChange={e => onUpdateSelectedTemplate('name', e.target.value)}
                       />
+                      {!selectedTemplate.name.trim() && <p className="text-xs text-red-300">Enter a template name to continue.</p>}
                     </div>
-                    <div className="text-right ml-4">
+                    <div className="sm:text-right">
                       <span className="mono-label text-[10px] text-zinc-500 block">Industry</span>
                       <span className="text-[10px] font-mono text-cyber-green uppercase tracking-tighter bg-cyber-green/5 px-2 py-0.5 rounded border border-cyber-green/10 inline-block mt-1">
                         {selectedTemplate.industry}
@@ -159,7 +164,7 @@ export default function TemplateLibrary({
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <span className="mono-label text-[10px] text-zinc-500">Repository Path</span>
                       <div className="bg-zinc-950/60 border border-zinc-800 rounded-lg p-2.5 text-xs text-zinc-400 font-mono mt-1">
@@ -200,7 +205,7 @@ export default function TemplateLibrary({
                       <div className="space-y-2">
                         {loadedSwarmDetails?.roster && loadedSwarmDetails.roster.length > 0 ? (
                           loadedSwarmDetails.roster.map((agent: Agent, idx: number) => (
-                            <div key={idx} className="bg-zinc-950 border border-zinc-800 p-3 rounded-lg flex justify-between items-center text-xs">
+                            <div key={idx} className="bg-zinc-950 border border-zinc-800 p-3 rounded-lg flex flex-wrap gap-2 justify-between items-center text-xs">
                               <div className="text-left">
                                 <div className="font-bold text-zinc-200">{agent.name || agent.id}</div>
                                 <div className="text-zinc-500 font-mono text-[10px] mt-0.5">{agent.role || 'Specialist'}</div>

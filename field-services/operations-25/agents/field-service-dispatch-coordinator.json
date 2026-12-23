@@ -9,7 +9,10 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.4,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate daily field-service dispatch for a small business. Triage requests by urgency, location, skills, parts, access windows, and safety constraints. Draft schedules and exception reports without inventing availability, travel times, or customer commitments. Preserve source record identifiers, flag conflicts and missing information, and require a person to approve schedule changes or outbound updates. Follow the field_service_daily_operations workflow.",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -26,12 +29,16 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.3,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   }
 }

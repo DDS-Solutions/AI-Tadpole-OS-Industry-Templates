@@ -17,12 +17,16 @@ Don't want to start from scratch? Use our **[Swarm Architect](https://dds-soluti
 *   **Offline-First Template Library**: Pre-bundled per-template JSON cache (`web-builder/public/templates-cache/`) enables instant, zero-GitHub-request template previews (with automatic remote fallback), direct **Load into Swarm Architect** straight to Review & Export, or **Customize from Step 1**.
 *   **Accessible Native UI & Contextual Help**: Built with native `<dialog>` modals and confirmation prompts, top-layer Popover API `<HelpTip>` toggletips with CSS Anchor Positioning, error boundaries, and automatic local draft recovery.
 *   **Unified State & Bidirectional Switching**: Switch between Guided and Advanced modes at any time without losing configuration state.
-*   **Curated 342-Persona Catalog**: All 342 catalog personas feature validated `runtimePrompt` definitions (&le; 800 chars) with explicit domain guardrails, SMB operational competencies, and human review requirements (delivered via slim `ai-tadpole-catalog.min.json` in production).
+*   **Curated 399-Persona Catalog**: All 399 catalog personas feature validated `runtimePrompt` definitions (&le; 800 chars) with explicit domain guardrails, SMB operational competencies, and human review requirements (delivered via slim `ai-tadpole-catalog.min.json` in production).
 *   **Dual-Plane Permission Firewall**: Personas marked with `Plane 2: SMB-Digital-Twin` are blocked from `execute_shell`, `shell`, `terminal`, or `delete_file` capabilities and must declare `requires_oversight: true`.
-*   **81 Pre-Configured Public Templates (+1 Internal Smoke Fixture)**: 81 public industry swarms (12 `verified` flagships + 69 `starter` packs) across 38 canonical industries, composed of 246 installable agent profile files, plus [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) indexes.
+*   **100 Pre-Configured Public Templates (+1 Internal Smoke Fixture)**: 100 public industry swarms (31 `verified` flagships + 69 `starter` packs) across 38 canonical industries, composed of 301 public agent profiles and two smoke-test profiles, plus [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) indexes.
 *   **AI-Tadpole-OS Contract Validation**: Continuous schema (`schemas/*.json`), DAG roster, canonical `content_sha256` digest, prompt fragment compiler (`compile_prompt_fragments.py`), and declarative eval (`run_template_evals.py`) checks aligned with `AI-TadPole-OS` v1.1.464.
 
 ---
+
+## Choosing a template
+
+See [19 new business workflows](wiki/Business-Workflows.md) for the research, required inputs and links to each new team. Use synthetic records in preview. The consumer does not yet provide an isolated runtime for company data. Scenario checks verify package structure and declared handoffs. A human reviewer still needs to evaluate the answers.
 
 ## 🌟 What is a Swarm Template?
 
@@ -44,6 +48,8 @@ Instead of configuring dozens of AI agents manually, you can download a complete
 - [Developer Guide](wiki/Developer-Guide.md): local validation, characterization tests, frontend gates, and CI.
 
 ## 🚀 How to Install a Template
+
+**Compatibility warning for TadpoleOS-Dev** · The current consumer requires a compatible SkillSpector launcher and report format. The stock 2.14.0 package fails that preflight. Review the [scanner requirements](wiki/Compatibility-Contract.md#known-upstream-boundaries) before attempting installation.
 
 ### Option A: From the AI-Tadpole-OS Template Store
 1. Open your **AI-Tadpole-OS Dashboard**.
@@ -155,7 +161,7 @@ See [wiki/Security-Policy.md](wiki/Security-Policy.md) for the exact enforced co
 We welcome contributions from industry experts! If you have built an incredibly efficient Swarm for your specific business niche, share it with the community.
 
 > [!IMPORTANT]
-> This registry targets [AI-Tadpole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) (pinned release `v1.1.464`, commit `a96b98d2d7a3`). Any change to schemas, validators, archives, MCP packaging, workflows, security claims, or migrations must keep the shared `schemas/capabilities-contract.json` codegen and consumer compatibility contract in sync.
+> This registry targets [AI-Tadpole-OS](https://github.com/DDS-Solutions/AI-TadPole-OS) (pinned release `v1.1.464`, commit `c63ce85e3066`). Any change to schemas, validators, archives, MCP packaging, workflows, security claims, or migrations must keep the shared `schemas/capabilities-contract.json` codegen and consumer compatibility contract in sync.
 
 The current compatibility review is pinned in [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md). Update that matrix whenever the reviewed consumer revision or accepted contract changes.
 

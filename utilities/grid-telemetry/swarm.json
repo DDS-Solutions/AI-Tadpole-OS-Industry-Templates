@@ -42,5 +42,34 @@
     "purchasing-vendor-purchasing-clerk"
   ],
   "id": "utilities-grid-telemetry",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Utilities Operations: Preventative maintenance logs, OSHA safety compliance, and parts purchasing. Utility safety lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/substation_maintenance.md",
+    "workflows/high_voltage_safety.md",
+    "workflows/utility_materials.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "high_voltage_safety_review"
+      ],
+      "approver_role": "Utility safety lead",
+      "threshold": "Utility safety lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "compliance-osha-safety-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Utility safety lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

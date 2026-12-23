@@ -3,8 +3,8 @@
   "consumer": {
     "repository": "https://github.com/DDS-Solutions/AI-TadPole-OS",
     "branch": "main",
-    "pinned_revision": "a96b98d2d7a3b740028694c6f528fb2166be161d",
-    "review_date": "2026-11-25"
+    "pinned_revision": "c63ce85e3066e7ab896933a115a0f4e5a1395b27",
+    "review_date": "2026-12-22"
   },
   "upstream": {
     "repository": "https://github.com/DDS-Solutions/AI-Tadpole-OS-Industry-Templates",
@@ -12,27 +12,27 @@
     "pinned_contract_version": "1.0.0"
   },
   "critical_contract_files": {
-    "COMPATIBILITY_MATRIX.md": "55c9659d7a1f870485d670fbbed39bbc70cd90e39fc53b81bc897e30689569e2",
+    "COMPATIBILITY_MATRIX.md": "60db03956964bf758964064ef958f8ba9df423c8eea2c754be9a98f8a107c5d9",
     "TEMPLATE_SPEC.md": "f36b2c49f88258c70a9c6f3a5762682b66ac14017e9ae39e1757dedc7568742c",
-    "index.json": "4991bdcf277d4d447632bed4d69756a34edb7580b7485680bf44e6e21975f554",
-    "mcp_registry.json": "85e24d943cd682a733be8e2a1d2a85c8e383fb63f6458fbd5e370dad1b5eb1dc",
-    "registry.json": "4593eac390aede6bf7c53dd54190423f6e70808adce51e0def3e32e52157281c",
+    "index.json": "d2bbe98d29c6f3aa0c9e90bae73cfe4e8204c3b753d54f0cc22a5b8b071eea79",
+    "mcp_registry.json": "26f4fc5de1c7902cccb655a975dd1e0b6895dc058c56d4718c4aee0d0937ba3c",
+    "registry.json": "655436cceada97a039b64b764e9ee24a5ff193815fa82ed078c0cf4a64f95349",
     "schemas/agent-v1.json": "b53836338343fd13d3803b390db0071de5a4f8bbfbe2d108536948bfb6455b17",
-    "schemas/capabilities-contract.json": "3aaf85e7238305956e902a38915de9160e6019db561a97b5638bb77d3c6c3bff",
+    "schemas/capabilities-contract.json": "e32f95d25af60f063a5cee1531d6ff95bb796f00a13d0a3d5e4d8b4517e461d5",
     "schemas/eval-v1.json": "021212ed8ccf22d7b70556d38f44c8266f25198a2ecd0c2284c52e0075fe9813",
     "schemas/knowledge-v1.json": "8ec3c0ff2f002145bcaab0e3130271ce3f7bcbae600e013a1208f10ef578a3f8",
     "schemas/mcp-registry-v1.json": "c440ebcef804a72263eeb287bcce8c82c7a0edd925e4f0d59815147b8b7e0a97",
     "schemas/mcps-v1.json": "60046b6c4822108d4229f9c4c165c26a8008c7aa1244627c9ad96c8db6990594",
     "schemas/swarm-v1.json": "8e1982de92e79ebdd8ae535efec110ef6d42d807f38fe8e218136a609621d375",
     "schemas/template-registry-v1.json": "bf493d3ded946e1752b9a6c3eb88cbe5cae8a973ca65585154bd952d46153e45",
-    "scripts/_generated_contract.py": "e81330ba2fe760d2e83a771156b0760e8b119e9977891246e279f2f06fc7ff6c",
+    "scripts/_generated_contract.py": "dba7943d73b67b589f93ebbc6b9071aa7b749854e362a6d22313f0de4b5e3e55",
     "scripts/capabilities.py": "d97b76497766c7317b539ba454d88603e6d18ea40e32860ab20544e47f389b00",
     "scripts/codegen_contract.py": "318330b1d8898036ae62ba842196edc826c516e4fdcc7c3747861913cde766ee",
-    "scripts/compile_prompt_fragments.py": "e0976aac1de936e67e0d4f1599d0d164f46152e7e3bef510e59ac7297d3102ea",
-    "scripts/generate_llms_docs.py": "8632024e768dee9821775652ae4d3ee9eb574fa4aa540297fc72d0bc70eec591",
-    "scripts/migrate_consumer_contract.py": "9f45e6b44c10cd5c64a42f1334639c5483bb6a9d194aead735e78af3a69dc25a",
-    "scripts/run_template_evals.py": "5ce9294b5de3a33f1d0231911d3306f35bfc13317ff56366751b9c1068e0b59b",
-    "scripts/validate_template.py": "4b4f61de5ca0ade5530656ff58952d7880880254265518c8bcd193dff85de67a",
-    "scripts/verify_compatibility_lock.py": "fdd8ffc6806a7fa45eec6146d4a00f97420efeded61fbc25f51a68c070250970"
+    "scripts/compile_prompt_fragments.py": "8336bdb66f01cb4180591dcc57ee1400ffcd147560fbad0f370344440a2de72d",
+    "scripts/generate_llms_docs.py": "65af3ae1f8d4b77b191c5be3c38843101f20c8358abeff7f31ea23f62edf9c78",
+    "scripts/migrate_consumer_contract.py": "6998b9bc35eca53274d7a1fc2e0dc093a988af3e058bc46e0de3b1acac226e8e",
+    "scripts/run_template_evals.py": "36b6852a8aaba0d82955af65b1958f81fd1b5279441cc307218c8508e8aaf48f",
+    "scripts/validate_template.py": "db99a19ef6af36552c39f82a4bfdac5cd99a3312f520011b04d87017cdcd2b70",
+    "scripts/verify_compatibility_lock.py": "155bf1403b5f8f0ec328aa7568da2925b809eb38fdb480a2ae6c784dbe959a28"
   }
 }

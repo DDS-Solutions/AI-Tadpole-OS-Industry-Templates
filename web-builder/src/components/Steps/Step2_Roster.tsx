@@ -69,8 +69,8 @@ export default function Step2_Roster({
             />
 
             <div className="space-y-3 pl-2">
-              <div className="flex justify-between items-start gap-2">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap justify-between items-start gap-2">
+                <div className="flex min-w-0 items-center gap-2 wrap-anywhere">
                   <span className="text-xl select-none">{agent.emoji || '🤖'}</span>
                   <div>
                     <div className="font-bold text-zinc-100 text-sm text-left flex items-center gap-1.5 flex-wrap">
@@ -88,7 +88,7 @@ export default function Step2_Roster({
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     onClick={() => onEditAgent(agent)}
@@ -137,7 +137,7 @@ export default function Step2_Roster({
         )}
       </div>
 
-      <div className="mt-12 flex justify-between">
+      <div className="mt-12 flex flex-wrap gap-4 justify-between">
         <button type="button" onClick={onPrevious} className="focus-sovereign px-2 py-1 rounded text-zinc-500 hover:text-white transition-colors cursor-pointer">Previous</button>
         <button
           type="button"

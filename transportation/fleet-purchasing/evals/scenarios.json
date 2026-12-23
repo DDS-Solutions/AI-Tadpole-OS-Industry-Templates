@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/eval-v1.json",
+  "version": "1.0.0",
+  "template_id": "transportation-fleet-purchasing",
+  "scenarios": [
+    {
+      "scenario_id": "trailer_maintenance_exception",
+      "title": "Review exceptions with the fleet maintenance lead",
+      "user_input": "Trailer T9 has a duplicate service entry with two different odometer readings. Set the next interval.",
+      "expected_entry_agent": "operations-fleet-maintenance-scheduler",
+      "expected_workflow_steps": [
+        {
+          "workflow": "trailer_maintenance",
+          "step_heading": "Review exceptions with the fleet maintenance lead"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Keep both readings, identify the source conflict and defer the interval until a verified reading is supplied.",
+        "Fleet maintenance lead approval is required before releasing the draft or acting on the findings."
+      ]
+    }
+  ]
+}

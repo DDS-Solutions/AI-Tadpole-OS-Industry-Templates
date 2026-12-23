@@ -1,12 +1,12 @@
 # AI-Tadpole-OS Industry Templates
 
-> Official community template registry and Swarm Architect builder for AI-Tadpole-OS (Contract v1.1.464, Consumer Pin `a96b98d2d7a3`).
+> Official community template registry and Swarm Architect builder for AI-Tadpole-OS (Contract v1.1.464, Consumer Pin `c63ce85e3066`).
 
 ## Registry Snapshot
-- Public Templates: 81 across 38 canonical industries (12 verified flagships + 69 starters, plus 1 internal smoke fixture).
+- Public Templates: 100 across 38 canonical industries (31 verified flagships + 69 starters, plus 1 internal smoke fixture).
 - Primary / Planning Model Slot: `ollama-cloud` / `gemma4:31b-cloud`.
 - Edge / Execution Model Slot (`model_config3`): `ollama` / `gemma4:e4b`.
-- Declarative Eval Suites (`evals/scenarios.json`): 13 templates.
+- Declarative Eval Suites (`evals/scenarios.json`): 101 templates.
 - MCP Connector Blueprints: 4 (`mcp_registry.json`).
 
 ## Core Contract & Governance Docs
@@ -18,18 +18,37 @@
 - [Eval Schema v1](schemas/eval-v1.json): JSON Schema for declarative `evals/scenarios.json` suites.
 
 ## Verified Templates
+- [Construction Change Orders & Cost Impact](construction/change-orders/swarm.json) (`Construction & General Contracting`): Compare field change requests with signed scope and quantify documented cost and schedule effects.
 - [Commercial Jobsite & Subcontractor Operations](construction/site-safety-subcontractor/swarm.json) (`Construction & General Contracting`): Construction: Daily jobsite safety compliance, subcontractor milestone tracking, OSHA hazard logs, and AIA pay-application auditing.
 - [Sr. Architect Reviewer](development/code-reviewer/swarm.json) (`Software Development`): Automated code review and architectural auditing from a senior perspective.
+- [Internal IT Help Desk & Ticket Routing](development/it-help-desk/swarm.json) (`Software Development`): Triage employee technology requests, group possible outages and prepare safe first responses.
+- [Subscription Renewals & Customer Success](development/subscription-renewals/swarm.json) (`Software Development`): Prepare renewal reviews from subscription terms, adoption trends and unresolved support commitments.
+- [Social Media Content Calendar](digital-marketing/content-calendar/swarm.json) (`Digital Marketing`): Build a weekly publishing calendar from approved offers, audience briefs and reusable assets.
 - [Marketing Funnel Pilot](digital-marketing/full-funnel-automation/swarm.json) (`Digital Marketing`): Automated content generation, ad spend optimization, and journey analytics.
+- [Local Listings & Store Hours Audit](digital-marketing/local-listings/swarm.json) (`Digital Marketing`): Reconcile public business listings with the approved location directory and prepare corrections for search and map profiles.
 - [E-Commerce Catalog & Quoting Desk](e-commerce/market-analysis/swarm.json) (`E-commerce`): E-Commerce: Product catalog QA, customer returns triage, and B2B quote drafting.
+- [Customer Support Inbox & Escalations](e-commerce/support-inbox/swarm.json) (`E-commerce`): Group repeat tickets, prioritize response deadlines and draft policy-backed answers for a shared customer inbox.
+- [Appointment Waitlist & Cancellation Recovery](field-services/appointment-waitlist/swarm.json) (`Field Services`): Fill gaps in a service calendar with eligible waitlist options while respecting customer preferences and travel time.
+- [Open Estimates & Quote Follow-Up](field-services/estimate-follow-up/swarm.json) (`Field Services`): Find stalled service quotes, distinguish expired offers from open estimates and draft the next customer contact.
 - [Small Field Service Operations (25 Seats)](field-services/operations-25/swarm.json) (`Field Services`): Dispatch, estimate and work-order preparation, customer follow-up, and daily exception review for small appointment-based field-service teams.
 - [Bookkeeping & Cash Operations Swarm](financial-services/bookkeeping-audit/swarm.json) (`Financial Services`): Financial Operations: General ledger reconciliation, AP/AR cash flow, and client document collection.
+- [13-Week Cash Flow Forecast](financial-services/cash-forecast/swarm.json) (`Financial Services`): Project weekly cash balances and identify the earliest potential shortfall using dated receipts and obligations.
+- [Recurring Expenses & Subscription Audit](financial-services/recurring-spend/swarm.json) (`Financial Services`): Surface duplicate recurring charges, unused licenses and upcoming cancellation windows for budget review.
+- [Menu Costing & Margin Review](food/menu-costing/swarm.json) (`Food & Beverage`): Calculate portion costs from current pack prices and recipe yields, then compare menu contribution by item.
 - [Patient Intake & Scheduling Desk](healthcare/patient-intake/swarm.json) (`Medical Practices`): Clinical Practice: Patient intake, appointment scheduling, HIPAA consent verification, and visit follow-ups.
+- [New Hire First 30 Days](hr/new-hire-ramp/swarm.json) (`Human Resources`): Plan a role-specific first month with a mentor, learning milestones and evidence of readiness.
 - [Recruiting & Talent Acquisition Swarm](hr/recruiting-triage/swarm.json) (`Human Resources`): People Operations: Candidate sourcing, job descriptions, interview coordination, and scorecard aggregation.
+- [Shift Coverage & Absence Planning](hr/shift-coverage/swarm.json) (`Human Resources`): Find uncovered shifts and propose qualified replacements from approved availability records.
 - [Legal Matter Intake & Contract Review](legal/contract-review/swarm.json) (`Legal Services`): Legal Operations: Client conflict check, first-pass contract review, and docket deadline management.
 - [Smart Factory (100 Seats)](manufacturing/smart-factory-100/swarm.json) (`Manufacturing`): Enterprise-level ERP integration and digital twin synchronization across sites.
+- [Event Registration & Volunteer Coverage](non-profit/event-registration/swarm.json) (`Non-Profit & Foundations`): Reconcile event RSVPs with venue limits and build a volunteer coverage plan by session.
 - [Clinical Trial Manager](pharma/clinical-trials/swarm.json) (`Pharmaceuticals`): Automate clinical trial protocol mapping, trial candidate documentation, and adverse event logging.
+- [Store Replenishment & Stockout Watch](retail/stock-replenishment/swarm.json) (`Retail & Point of Sale`): Identify likely shelf shortages and propose pack-sized replenishment quantities by store and SKU.
+- [New Client Onboarding & Kickoff](specialized-consultancies/client-kickoff/swarm.json) (`Specialized Consultancies`): Convert a signed engagement into a kickoff agenda, dependency checklist and client-ready request draft.
+- [Inbound Sales & Lead Routing](specialized-consultancies/inbound-leads/swarm.json) (`Specialized Consultancies`): Turn website and referral inquiries into a deduplicated sales queue with a named owner and a draft first reply.
+- [Meeting Minutes & Action Tracking](specialized-consultancies/meeting-actions/swarm.json) (`Specialized Consultancies`): Turn approved meeting notes into a decision log and follow-up list with accountable owners.
 - [Small Wholesale B2B Operations (25 Seats)](wholesale-distribution/b2b-operations-25/swarm.json) (`Wholesale & Distribution`): Quote preparation, account follow-up, replenishment planning, and fulfillment exception control for small wholesalers and distributors.
+- [Supplier Delays & Backorder Allocation](wholesale-distribution/supplier-delays/swarm.json) (`Wholesale & Distribution`): Trace delayed purchase orders to affected customer commitments and prepare a fair allocation proposal.
 
 ## Validation & Build Commands
 - `python scripts/codegen_contract.py --check`

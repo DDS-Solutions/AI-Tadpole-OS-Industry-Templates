@@ -1,10 +1,7 @@
-import sys
 import os
-import json
 import time
 
-# Note: Users of this blueprint need to install:
-# pip install pyserial pymodbus
+# Install the pinned connector dependencies with pip install -r requirements.txt.
 import serial
 from pymodbus.client import ModbusTcpClient
 from mcp.server.fastmcp import FastMCP
@@ -46,9 +43,11 @@ def read_temperature_sensor(register_address: int = 100) -> str:
         client = ModbusTcpClient(MODBUS_HOST, port=MODBUS_PORT)
         if client.connect():
             # Read holding register containing the temperature (e.g., scaled by 10)
-            result = client.read_holding_registers(address=register_address, count=1, slave=1)
-            client.close()
-            
+            try:
+                result = client.read_holding_registers(address=register_address, count=1, device_id=1)
+            finally:
+                client.close()
+
             if not result.isError():
                 temp_c = result.registers[0] / 10.0
                 return f"Sensor Reading: {temp_c}°C"
@@ -68,9 +67,11 @@ def read_pressure_sensor(register_address: int = 200) -> str:
         client = ModbusTcpClient(MODBUS_HOST, port=MODBUS_PORT)
         if client.connect():
             # Read holding register containing the pressure (e.g., in PSI)
-            result = client.read_holding_registers(address=register_address, count=1, slave=1)
-            client.close()
-            
+            try:
+                result = client.read_holding_registers(address=register_address, count=1, device_id=1)
+            finally:
+                client.close()
+
             if not result.isError():
                 pressure_psi = result.registers[0]
                 return f"Sensor Reading: {pressure_psi} PSI"

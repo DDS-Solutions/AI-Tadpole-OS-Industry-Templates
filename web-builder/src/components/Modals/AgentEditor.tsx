@@ -4,7 +4,8 @@ import { useDialog } from './useDialog';
 import HelpTip from '../HelpTip';
 import { DialogHeader } from './DialogHeader';
 import { DialogFooter } from './DialogFooter';
-import type { Agent } from '../../types';
+import type { Agent, WorkflowItem } from '../../types';
+import { tryNormalizeId } from '../../utils/validation';
 import { CANONICAL_CAPABILITIES, type CapabilityItem } from '../../constants/capabilities';
 import { DEFAULT_MODEL_SLOTS } from '../../constants/_generatedContract';
 import { normalizeAgentColor } from '../../utils/agentHelpers';
@@ -12,21 +13,20 @@ import { normalizeAgentColor } from '../../utils/agentHelpers';
 interface AgentEditorProps {
   agent: Agent;
   rosterAgents?: Agent[];
+  workflows?: WorkflowItem[];
   onClose: () => void;
   onSave: (updatedAgent: Agent) => void;
 }
 
-export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave }: AgentEditorProps) {
+export default function AgentEditor({ agent, rosterAgents = [], workflows = [], onClose, onSave }: AgentEditorProps) {
   const dialogRef = useDialog(onClose);
   const fieldId = useId();
   const [name, setName] = useState(agent.name);
   const [role, setRole] = useState(agent.role);
   const [model, setModel] = useState(agent.model || DEFAULT_MODEL_SLOTS.primary.model_id);
   const [provider, setProvider] = useState(agent.provider || '');
-  const [supervisor, setSupervisor] = useState<string>(agent.supervisor || '');
-  const [priority, setPriority] = useState<'critical' | 'high' | 'normal' | 'low'>(
-    agent.priority || (agent.supervisor === null ? 'critical' : 'normal'),
-  );
+  const [supervisor, setSupervisor] = useState(agent.supervisor);
+  const [priority, setPriority] = useState(agent.priority);
   const [prompt, setPrompt] = useState(agent.prompt);
   const [description, setDescription] = useState(agent.description || '');
   const [department, setDepartment] = useState(agent.department || 'Operations');
@@ -37,6 +37,9 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
   );
   const [mcpTools, setMcpTools] = useState((agent.mcpTools || []).join(', '));
   const [requiresOversight, setRequiresOversight] = useState(agent.requiresOversight || false);
+  const [assigned, setAssigned] = useState(agent.workflows ?? []);
+  const executable = workflows.filter(w => !w.isOkfPlaybook);
+  const missing = assigned.filter(id => !executable.some(w => tryNormalizeId(w.id) === tryNormalizeId(id)));
 
   const dangerousSkillSelected = selectedSkills.some(value =>
     ['write_file', 'delete_file', 'execute_shell', 'shell', 'terminal'].includes(value),
@@ -78,9 +81,10 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
       emoji,
       color,
       skills: selectedSkills,
+      workflows: assigned,
       mcpTools: mcpTools.split(',').map(value => value.trim()).filter(Boolean),
       requiresOversight: requiresOversight || dangerousSkillSelected || (department.trim().toLowerCase() === 'plane 2: smb-digital-twin'),
-      supervisor: supervisor.trim() ? supervisor.trim() : null,
+      supervisor,
       priority,
       vibe: agent.vibe,
     });
@@ -261,16 +265,20 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
               <HelpTip
                 label="Supervisor"
                 title="Execution DAG Coordinator"
-                description="Assigns a lead agent that delegates tasks to this specialist in AI-TadPole-OS. Leave as None to make this agent a root coordinator."
+                description="Automatic follows the team hierarchy. Choose Root Coordinator to lead the team, or select the agent this specialist reports to."
               />
             </div>
             <select
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none cursor-pointer"
               id={`${fieldId}-supervisor`}
-              value={supervisor}
-              onChange={e => setSupervisor(e.target.value)}
+              value={supervisor === undefined ? ':auto' : supervisor ?? ''}
+              onChange={e => setSupervisor(e.target.value === ':auto' ? undefined : e.target.value || null)}
             >
-              <option value="">None (Root Coordinator)</option>
+              <option value=":auto">Automatic (Follow team hierarchy)</option>
+              <option value="">Root Coordinator</option>
+              {supervisor && !rosterAgents.some(a => a.id === supervisor && a.id !== agent.id) && (
+                <option value={supervisor} disabled>Invalid supervisor ({supervisor})</option>
+              )}
               {rosterAgents
                 .filter(candidate => candidate.id !== agent.id)
                 .map(candidate => (
@@ -292,9 +300,10 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
             <select
               className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-base sm:text-xs text-zinc-200 focus:border-cyber-green outline-none cursor-pointer"
               id={`${fieldId}-priority`}
-              value={priority}
-              onChange={e => setPriority(e.target.value as 'critical' | 'high' | 'normal' | 'low')}
+              value={priority ?? ''}
+              onChange={e => setPriority((e.target.value || undefined) as Agent['priority'])}
             >
+              <option value="">Automatic (Based on role)</option>
               <option value="critical">critical (Primary Alpha / Coordinator)</option>
               <option value="high">high</option>
               <option value="normal">normal</option>
@@ -372,6 +381,28 @@ export default function AgentEditor({ agent, rosterAgents = [], onClose, onSave 
             })}
           </div>
         </div>
+
+        {(executable.length > 0 || missing.length > 0) && (
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-semibold text-zinc-200">Assigned workflows</legend>
+            {executable.map(workflow => {
+              const matches = (id: string) => tryNormalizeId(id) === tryNormalizeId(workflow.id);
+              return (
+                <label key={workflow.id} className="flex items-center gap-3 min-h-10 text-sm text-zinc-300 cursor-pointer">
+                  <input type="checkbox" className="accent-cyber-green size-4" checked={assigned.some(matches)}
+                    onChange={e => setAssigned(e.target.checked ? [...assigned, workflow.id] : assigned.filter(id => !matches(id)))} />
+                  {workflow.name || workflow.id}
+                </label>
+              );
+            })}
+            {missing.map(id => (
+              <button key={id} type="button" className="button-secondary text-warning"
+                onClick={() => setAssigned(assigned.filter(ref => ref !== id))}>
+                Remove missing workflow “{id}”
+              </button>
+            ))}
+          </fieldset>
+        )}
 
         {/* MCP Tools Input */}
         <div>

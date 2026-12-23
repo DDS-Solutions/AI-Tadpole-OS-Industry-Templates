@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "hr-shift-coverage",
+  "name": "Shift Coverage & Absence Planning",
+  "description": "Find uncovered shifts and propose qualified replacements from approved availability records.",
+  "industry": "Human Resources",
+  "tags": [
+    "staffing",
+    "rotas",
+    "schedules",
+    "coverage",
+    "absences"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Find uncovered shifts and propose qualified replacements from approved availability records. Duty manager approval is required before anyone can publish shifts, approve overtime or contact employees.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "shift-coverage-lead",
+      "path": "agents/shift-coverage-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "shift-coverage-analyst",
+      "path": "agents/shift-coverage-analyst.json",
+      "supervisor": "shift-coverage-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "shift-coverage-reviewer",
+      "path": "agents/shift-coverage-reviewer.json",
+      "supervisor": "shift-coverage-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "shift-coverage-lead",
+    "shift-coverage-analyst",
+    "shift-coverage-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/shift_coverage.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "shift_coverage_brief"
+      ],
+      "approver_role": "Duty manager",
+      "threshold": "Duty manager approval is required before anyone can publish shifts, approve overtime or contact employees.",
+      "gate_agent": "shift-coverage-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Duty manager approval is required before anyone can publish shifts, approve overtime or contact employees."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

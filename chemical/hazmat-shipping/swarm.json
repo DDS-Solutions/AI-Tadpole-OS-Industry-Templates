@@ -44,5 +44,34 @@
     "finance-finance-bookkeeper-controller"
   ],
   "id": "chemical-hazmat-shipping",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Chemical Sector: DOT 49 CFR dangerous goods manifests, hazmat shipping, and raw material AP. Procurement controller approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/hazmat_shipping.md",
+    "workflows/bulk_chemical_purchasing.md",
+    "workflows/chemical_ap.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "chemical_ap_review"
+      ],
+      "approver_role": "Procurement controller",
+      "threshold": "Procurement controller approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "finance-finance-bookkeeper-controller"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Procurement controller approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

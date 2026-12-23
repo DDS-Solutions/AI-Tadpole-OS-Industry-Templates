@@ -1,0 +1,27 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/eval-v1.json",
+  "version": "1.0.0",
+  "template_id": "manufacturing-medium-plant-50",
+  "scenarios": [
+    {
+      "scenario_id": "supply_chain_strategist_exception",
+      "title": "Review exceptions with the plant manager",
+      "user_input": "Component C has four days of stock and a replacement due in seven days. Can we promise uninterrupted supply?",
+      "expected_entry_agent": "specialized-supply-chain-strategist",
+      "expected_workflow_steps": [
+        {
+          "workflow": "supply_chain_strategist",
+          "step_heading": "Review exceptions with the plant manager"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Show a potential three-day gap, check alternate receipts and withhold a continuity promise.",
+        "Plant manager approval is required before releasing the draft or acting on the findings."
+      ]
+    }
+  ]
+}

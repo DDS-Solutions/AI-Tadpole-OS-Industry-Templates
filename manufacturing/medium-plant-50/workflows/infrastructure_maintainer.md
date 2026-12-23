@@ -1,13 +1,13 @@
-# support-support-infrastructure-maintainer SOP
+# Equipment History Reviewer
 
-## Step 1: Equipment Service Cycle
+## Step 1: Identify source records
 
-Coordinate maintenance intervals and lubrication schedules for heavy machinery.
+Match work orders and maintenance history to the equipment ID on the schedule.
 
-## Step 2: Work Order Triage
+## Step 2: Reconcile evidence
 
-Prioritize emergency repair tickets and assign technician resources.
+Flag overdue inspections or unconfirmed restoration times against the planned run.
 
-## Step 3: Compliance Sign-off
+## Step 3: Prepare the handoff
 
-Document OSHA and ISO plant safety inspection records.
+Prepare a maintenance handover with evidence needed for supervisor clearance.

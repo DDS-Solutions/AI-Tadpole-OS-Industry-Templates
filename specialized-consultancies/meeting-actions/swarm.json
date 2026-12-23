@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "specialized-consultancies-meeting-actions",
+  "name": "Meeting Minutes & Action Tracking",
+  "description": "Turn approved meeting notes into a decision log and follow-up list with accountable owners.",
+  "industry": "Specialized Consultancies",
+  "tags": [
+    "meetings",
+    "minutes",
+    "decisions",
+    "actions",
+    "follow-up"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Turn approved meeting notes into a decision log and follow-up list with accountable owners. Meeting chair approval is required before anyone can distribute minutes or change the task tracker.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "meeting-actions-lead",
+      "path": "agents/meeting-actions-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "meeting-actions-analyst",
+      "path": "agents/meeting-actions-analyst.json",
+      "supervisor": "meeting-actions-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "meeting-actions-reviewer",
+      "path": "agents/meeting-actions-reviewer.json",
+      "supervisor": "meeting-actions-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "meeting-actions-lead",
+    "meeting-actions-analyst",
+    "meeting-actions-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/meeting_actions.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "meeting_actions_brief"
+      ],
+      "approver_role": "Meeting chair",
+      "threshold": "Meeting chair approval is required before anyone can distribute minutes or change the task tracker.",
+      "gate_agent": "meeting-actions-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Meeting chair approval is required before anyone can distribute minutes or change the task tracker."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

@@ -1,10 +1,13 @@
-# Buyer Lead Response & Showing Schedule SOP
+# Comparable Sales Reviewer
 
-## Step 1: Instant Lead Qualification
-Respond to incoming property portal inquiries within 5 minutes.
+## Step 1: Identify source records
 
-## Step 2: Showing Tour Scheduling
-Coordinate showing time slots between buyer and listing agent.
+Match sale records to parcel IDs and dated closing evidence.
 
-## Step 3: Showing Feedback Collection
-Collect buyer feedback after showings and summarize for seller reports.
+## Step 2: Reconcile evidence
+
+Remove duplicate reports of the same transfer. Divide closed price by verified floor area in consistent units and flag noncomparable properties.
+
+## Step 3: Prepare the handoff
+
+Report unadjusted ratios with cited sources and refrain from inferring market value.

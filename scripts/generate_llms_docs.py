@@ -94,7 +94,7 @@ def render_llms_full_txt(root: Path = ROOT) -> str:
         "",
         "---",
         "",
-        "## Canonical Industries (38)",
+        f"## Canonical Industries ({len(CANONICAL_INDUSTRIES)})",
         "",
     ]
     for ind in CANONICAL_INDUSTRIES:
@@ -104,9 +104,10 @@ def render_llms_full_txt(root: Path = ROOT) -> str:
     parts.extend(["", "## All Public Swarm Templates", ""])
     for tpl in sorted(public_templates, key=lambda x: (x.get("industry", ""), x.get("path", ""))):
         models = ", ".join(tpl.get("required_models", []))
+        swarm = json.loads((root / tpl["path"] / "swarm.json").read_text(encoding="utf-8"))
         parts.append(
             f"- `{tpl['path']}` | id=`{tpl['id']}` | industry=`{tpl['industry']}` | "
-            f"maturity=`{tpl.get('maturity', 'starter')}` | agents={len(tpl.get('agents', []))} | models=[{models}]"
+            f"maturity=`{tpl.get('maturity', 'starter')}` | agents={len(swarm['roster'])} | models=[{models}]"
         )
 
     parts.extend(["", "## MCP Connector Blueprints", ""])

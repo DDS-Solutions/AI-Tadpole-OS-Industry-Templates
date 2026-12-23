@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate full-funnel marketing readiness and AI Engine Optimization infrastructure (llms.txt, robots controls, canonical schemas). Audit landing-page machine readability, coordinate creative and growth test deliverables, and enforce pre-launch approval gates before publishing or spending budget. Follow campaign_launch. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -36,36 +43,71 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["campaign_id", "target_url"],
+    "required": [
+      "campaign_id",
+      "target_url"
+    ],
     "properties": {
-      "campaign_id": { "type": "string" },
-      "target_url": { "type": "string" },
-      "launch_window": { "type": "string" }
+      "campaign_id": {
+        "type": "string"
+      },
+      "target_url": {
+        "type": "string"
+      },
+      "launch_window": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["aeo_findings", "launch_readiness", "audit_path"],
+      "required": [
+        "aeo_findings",
+        "launch_readiness",
+        "audit_path"
+      ],
       "properties": {
-        "aeo_findings": { "type": "array", "items": { "type": "string" } },
-        "launch_readiness": { "type": "string", "enum": ["ready_for_director_approval", "blocked_tracking_or_aeo"] },
-        "audit_path": { "type": "string" }
+        "aeo_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "launch_readiness": {
+          "type": "string",
+          "enum": [
+            "ready_for_director_approval",
+            "blocked_tracking_or_aeo"
+          ]
+        },
+        "audit_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["public_campaign_publish", "robots_or_llms_txt_deploy"],
+      "applies_to": [
+        "public_campaign_publish",
+        "robots_or_llms_txt_deploy"
+      ],
       "approver_role": "Marketing Director",
       "threshold": "All production site discovery and campaign go-live packets"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate full-funnel marketing readiness and AI Engine Optimization infrastructure (llms.txt, robots controls, canonical schemas). Audit landing-page machine readability, coordinate creative and growth test deliverables, and enforce pre-launch approval gates before publishing or spending budget. Follow campaign_launch.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

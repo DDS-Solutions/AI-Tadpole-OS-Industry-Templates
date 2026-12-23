@@ -25,7 +25,7 @@ export function buildSwarmDisclosureSummary(
   const oversightSet = new Set<string>();
 
   const selectedConnectorObjs = mcpCatalog.filter(c => selectedConnectors.includes(c.id));
-  const toolRiskById = new Map<string, 'read' | 'write' | 'execute'>();
+  const toolRiskById = new Map<string, string>();
 
   let hasBundledPythonSkills = false;
   for (const conn of selectedConnectorObjs) {
@@ -35,7 +35,7 @@ export function buildSwarmDisclosureSummary(
       }
     }
     for (const tool of conn.tools || []) {
-      toolRiskById.set(tool.id, tool.risk);
+      toolRiskById.set(normalizeMcpGrant(tool.id), tool.risk);
     }
     const servers = conn.config?.mcpServers || {};
     for (const srv of Object.values(servers)) {
@@ -62,7 +62,7 @@ export function buildSwarmDisclosureSummary(
       const normalizedGrant = normalizeMcpGrant(grant);
       grantSet.add(normalizedGrant);
       const risk = toolRiskById.get(normalizedGrant);
-      if (risk === 'write' || risk === 'execute') {
+      if (risk && risk !== 'read') {
         needsOversight = true;
       }
     }

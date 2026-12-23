@@ -174,7 +174,7 @@ export default function Step3_BusinessConnections({
                           <span
                             key={tool.id}
                             className={`text-[10px] font-mono px-2 py-0.5 rounded border flex items-center gap-1 ${
-                              tool.risk === 'write' || tool.risk === 'execute'
+                              tool.risk !== 'read'
                                 ? 'bg-amber-950/40 border-amber-800/60 text-amber-300'
                                 : 'bg-zinc-900 border-zinc-800 text-zinc-300'
                             }`}

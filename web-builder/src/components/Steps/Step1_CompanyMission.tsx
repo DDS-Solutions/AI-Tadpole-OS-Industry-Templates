@@ -19,6 +19,8 @@ interface Step1Props {
   showCustomCodeInput: boolean;
   setShowCustomCodeInput: (val: boolean) => void;
   onAiAssist: () => void;
+  isCatalogLoading?: boolean;
+  catalogLoadError?: string | null;
   onLoadSwarmDetails: (path: string) => void;
   onNext: () => void;
 }
@@ -39,6 +41,8 @@ export default function Step1_CompanyMission({
   showCustomCodeInput,
   setShowCustomCodeInput,
   onAiAssist,
+  isCatalogLoading,
+  catalogLoadError,
   onLoadSwarmDetails,
   onNext
 }: Step1Props) {
@@ -232,8 +236,8 @@ export default function Step1_CompanyMission({
         </div>
 
         <div>
-          <label htmlFor="advanced-company-description" className="block text-xs font-mono uppercase text-zinc-500 mb-2 cursor-help" data-tooltip="Enter a paragraph explaining your core services, tools, or target workflows to calculate recommended agent catalog profiles.">What does your company do?</label>
-          <div className="relative">
+          <label htmlFor="advanced-company-description" className="block text-xs font-mono uppercase text-zinc-400 mb-2">What does your company do?</label>
+          <div>
             <textarea
               id="advanced-company-description"
               className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 min-h-[100px] focus:border-cyber-green outline-none text-zinc-300"
@@ -241,13 +245,22 @@ export default function Step1_CompanyMission({
               value={companyInfo.description}
               onChange={e => setCompanyInfo({...companyInfo, description: e.target.value})}
             />
-            <button
-              type="button"
-              onClick={onAiAssist}
-              className="absolute bottom-4 right-4 bg-cyber-green/10 text-cyber-green hover:bg-cyber-green/20 p-2 rounded-lg border border-cyber-green/30 flex items-center gap-2 text-sm transition-all cursor-pointer"
-            >
-              <Zap className="w-4 h-4" /> AI Suggest
-            </button>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+              <p id="suggest-help" className="text-xs text-zinc-400 leading-relaxed flex-1 min-w-40">
+                {catalogLoadError ? 'Retry loading the specialist catalog above to get suggestions.'
+                  : 'Suggest a team using your industry, goals and company size. Your existing mission is preserved.'}
+              </p>
+              <button
+                type="button"
+                onClick={onAiAssist}
+                disabled={isCatalogLoading || Boolean(catalogLoadError)}
+                aria-describedby="suggest-help"
+                aria-busy={isCatalogLoading}
+                className="focus-sovereign bg-cyber-green/10 text-cyber-green hover:bg-cyber-green/20 px-4 min-h-11 rounded-lg border border-cyber-green/30 flex items-center gap-2 text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <Zap className="w-4 h-4" /> {isCatalogLoading ? 'Loading specialists…' : 'AI Suggest'}
+              </button>
+            </div>
           </div>
         </div>
 

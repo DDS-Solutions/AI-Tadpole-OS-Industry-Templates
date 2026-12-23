@@ -42,5 +42,34 @@
     "operations-fleet-maintenance-scheduler"
   ],
   "id": "transportation-policy-compliance",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Transportation: FMCSA hours-of-service compliance, driver qualification files, and safety audits. Fleet compliance lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/driver_qualification.md",
+    "workflows/transport_permits.md",
+    "workflows/roadside_inspection.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "roadside_inspection_review"
+      ],
+      "approver_role": "Fleet compliance lead",
+      "threshold": "Fleet compliance lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-fleet-maintenance-scheduler"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Fleet compliance lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

@@ -1,11 +1,13 @@
-# Workflow: CAD Specification Audit SOP
+# CAD Design Specification Auditor review
 
-## Step 1
+## Step 1: Identify source records
 
-Parse dimensions from newly uploaded CAD files.
-## Step 2
+Collect the dated reports from Drawing Revision Analyst, Design Review Coordinator, Inspection Evidence Reviewer. Verify that record IDs and reporting periods agree.
 
-Match tolerances against international standards.
-## Step 3
+## Step 2: Reconcile evidence
 
-Output a manufacturing readiness assessment memo.
+Reconcile unresolved items against each source reference. Record the evidence still required and avoid drawing conclusions from incomplete records.
+
+## Step 3: Prepare the handoff
+
+Prepare a summary for the design authority. Design authority approval is required before releasing the draft or acting on the findings.

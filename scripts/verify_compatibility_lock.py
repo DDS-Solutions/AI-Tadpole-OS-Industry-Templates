@@ -70,12 +70,12 @@ def generate_lock_data(
     resolved_revision = (
         pinned_revision
         or existing_consumer.get("pinned_revision")
-        or "a96b98d2d7a3b740028694c6f528fb2166be161d"
+        or json.loads((ROOT / "schemas/capabilities-contract.json").read_text(encoding="utf-8"))["consumer_pinned_revision"]
     )
     resolved_date = (
         review_date
         or existing_consumer.get("review_date")
-        or "2026-11-25"
+        or "2026-12-22"
     )
 
     return {
@@ -147,10 +147,25 @@ def verify_consumer_repo(
         return [f"Consumer repository path does not exist: {consumer_repo}"]
 
     head_sha = resolve_git_head_revision(consumer_repo)
-    if expected_revision and head_sha and head_sha != expected_revision:
+    if expected_revision and not head_sha:
+        mismatches.append("Unable to resolve consumer git HEAD")
+    elif expected_revision and head_sha != expected_revision:
         mismatches.append(
             f"Consumer git HEAD mismatch (checkout: {head_sha[:12]}..., pinned: {expected_revision[:12]}...)"
         )
+
+    model_config_rs = consumer_repo / "server-rs/src/agent/types/model/config.rs"
+    if not model_config_rs.is_file():
+        mismatches.append("Consumer ModelConfig source missing")
+    else:
+        source = model_config_rs.read_text(encoding="utf-8")
+        config = re.search(r'#\[serde\(rename_all = "camelCase"\)\]\s*pub struct ModelConfig\s*\{([^}]+)\}', source)
+        if not config:
+            mismatches.append("Consumer ModelConfig casing changed, review serialized slot fields")
+        else:
+            for field in ("model_id", "system_prompt", "max_turns"):
+                if f"pub {field}:" not in config[1] or f'alias = "{field}"' in config[1]:
+                    mismatches.append(f"Review dual spelling of {field} against consumer ModelConfig")
 
     validate_rs = consumer_repo / "server-rs" / "src" / "routes" / "templates" / "validate.rs"
     if not validate_rs.is_file():
@@ -231,6 +246,9 @@ def verify_lockfile(
     mismatches: list[str] = []
 
     consumer_meta = lock_data.get("consumer", {})
+    contract = json.loads((ROOT / "schemas/capabilities-contract.json").read_text(encoding="utf-8"))
+    if consumer_meta.get("pinned_revision") != contract.get("consumer_pinned_revision"):
+        mismatches.append("Consumer revision in capabilities contract differs from compatibility lock")
     if consumer_meta.get("repository") != "https://github.com/DDS-Solutions/AI-TadPole-OS":
         mismatches.append(
             f"Unexpected consumer.repository in lockfile: {consumer_meta.get('repository')!r}"

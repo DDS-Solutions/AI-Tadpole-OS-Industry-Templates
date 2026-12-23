@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "specialized-consultancies-inbound-leads",
+  "name": "Inbound Sales & Lead Routing",
+  "description": "Turn website and referral inquiries into a deduplicated sales queue with a named owner and a draft first reply.",
+  "industry": "Specialized Consultancies",
+  "tags": [
+    "sales",
+    "leads",
+    "crm",
+    "inquiries",
+    "follow-up"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Turn website and referral inquiries into a deduplicated sales queue with a named owner and a draft first reply. Sales manager approval is required before anyone can merge records, assign a lead or send a reply.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "inbound-leads-lead",
+      "path": "agents/inbound-leads-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "inbound-leads-analyst",
+      "path": "agents/inbound-leads-analyst.json",
+      "supervisor": "inbound-leads-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "inbound-leads-reviewer",
+      "path": "agents/inbound-leads-reviewer.json",
+      "supervisor": "inbound-leads-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "inbound-leads-lead",
+    "inbound-leads-analyst",
+    "inbound-leads-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/inbound_leads.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "inbound_leads_brief"
+      ],
+      "approver_role": "Sales manager",
+      "threshold": "Sales manager approval is required before anyone can merge records, assign a lead or send a reply.",
+      "gate_agent": "inbound-leads-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Sales manager approval is required before anyone can merge records, assign a lead or send a reply."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

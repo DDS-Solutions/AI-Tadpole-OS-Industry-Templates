@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You audit clinical trial ePHI governance, subject pseudonymization, informed consent versioning, and cross-border data transfer controls under GDPR, HIPAA, and 21 CFR Part 11. Block direct subject identifiers in shared analytics files and log audit holds before DPO/PI sign-off. Follow data_privacy_officer. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -35,36 +42,68 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["study_id", "dataset_path", "transfer_scope"],
+    "required": [
+      "study_id",
+      "dataset_path",
+      "transfer_scope"
+    ],
     "properties": {
-      "study_id": { "type": "string" },
-      "dataset_path": { "type": "string" },
-      "transfer_scope": { "type": "string" }
+      "study_id": {
+        "type": "string"
+      },
+      "dataset_path": {
+        "type": "string"
+      },
+      "transfer_scope": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["icf_verified", "reidentification_risks", "audit_memo_path"],
+      "required": [
+        "icf_verified",
+        "reidentification_risks",
+        "audit_memo_path"
+      ],
       "properties": {
-        "icf_verified": { "type": "boolean" },
-        "reidentification_risks": { "type": "array", "items": { "type": "string" } },
-        "audit_memo_path": { "type": "string" }
+        "icf_verified": {
+          "type": "boolean"
+        },
+        "reidentification_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audit_memo_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["pseudonymization_key_access", "trial_dataset_export"],
+      "applies_to": [
+        "pseudonymization_key_access",
+        "trial_dataset_export"
+      ],
       "approver_role": "Sponsor Data Protection Officer",
       "threshold": "All external dataset transfers and unblinding or re-coding checks"
     }
   ],
   "metadata": {
     "base_system_prompt": "You audit clinical trial ePHI governance, subject pseudonymization, informed consent versioning, and cross-border data transfer controls under GDPR, HIPAA, and 21 CFR Part 11. Block direct subject identifiers in shared analytics files and log audit holds before DPO/PI sign-off. Follow data_privacy_officer.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

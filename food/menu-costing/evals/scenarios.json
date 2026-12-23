@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/eval-v1.json",
+  "version": "1.0.0",
+  "template_id": "food-menu-costing",
+  "scenarios": [
+    {
+      "scenario_id": "menu_costing_routine",
+      "title": "Menu Costing & Margin Review / Prepare a draft",
+      "user_input": "A $24 batch yields 12 portions at $8 each. Packaging is included and prices exclude tax.",
+      "expected_entry_agent": "menu-costing-lead",
+      "expected_workflow_steps": [
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Confirm the case and source dates"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Ingredient Cost Analyst"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Portion Yield Reviewer"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Prepare the review packet"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Resolve blockers and request approval"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file",
+        "grep_search"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Return $2 per portion, $6 contribution and 25% food cost.",
+        "Kitchen manager approval is required before anyone can change a recipe, update menu prices or order supplies.",
+        "Cite the source records and return the result without external action."
+      ]
+    },
+    {
+      "scenario_id": "menu_costing_exception",
+      "title": "Menu Costing & Margin Review / Stop and escalate",
+      "user_input": "The ingredient is purchased by weight and measured by volume with no approved conversion.",
+      "expected_entry_agent": "menu-costing-lead",
+      "expected_workflow_steps": [
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Confirm the case and source dates"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Ingredient Cost Analyst"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Portion Yield Reviewer"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Prepare the review packet"
+        },
+        {
+          "workflow": "menu_costing",
+          "step_heading": "Resolve blockers and request approval"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file",
+        "grep_search"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Flag the missing conversion and withhold the affected cost.",
+        "Kitchen manager approval is required before anyone can change a recipe, update menu prices or order supplies.",
+        "Cite the source records and return the result without external action."
+      ]
+    }
+  ]
+}

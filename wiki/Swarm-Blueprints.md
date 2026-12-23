@@ -24,7 +24,7 @@ graph TD
 
 ## 🏢 Roster Design: Knowledge Work vs. Edge Operations
 
-Across the 38 canonical industries represented in the catalog (81 public swarms: 12 `verified` flagships and 69 `starter` templates, plus 1 internal smoke fixture), swarms use one of two core archetypes. Field Services and Wholesale & Distribution also include compact three-agent starter teams for businesses with up to 25 seats:
+Across the 38 canonical industries represented in the catalog (100 public swarms: 31 `verified` flagships and 69 `starter` templates, plus 1 internal smoke fixture), swarms use one of two core archetypes. Field Services and Wholesale & Distribution also include compact three-agent starter teams for businesses with up to 25 seats:
 
 ### 1. Knowledge Work Swarms (Cognitive Layer)
 - **Focus**: High-context information retrieval, document audits, policy synthesis, case law precedent research, and regulatory reporting.
@@ -82,7 +82,7 @@ Every template directory must host a `swarm.json` config matching [`schemas/swar
 }
 ```
 
-Verified flagship templates and `testing/smoke-test` (`13` suites total) also include `evals/scenarios.json` validated against [`schemas/eval-v1.json`](../schemas/eval-v1.json) via `scripts/run_template_evals.py --check`.
+All 100 public templates and `testing/smoke-test` (101 suites total) include `evals/scenarios.json` validated against [`schemas/eval-v1.json`](../schemas/eval-v1.json) via `scripts/run_template_evals.py --check`.
 
 ---
 

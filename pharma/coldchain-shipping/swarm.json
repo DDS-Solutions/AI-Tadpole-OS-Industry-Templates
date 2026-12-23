@@ -1,8 +1,8 @@
 {
   "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
-  "name": "Cold-Chain Shipping Receiving & GMP QA",
+  "name": "Cold-Chain Shipment Documentation",
   "version": "1.0.0",
-  "description": "Edge Operations: Thermally managed shipping, clinical stock receiving, and GMP quality inspections.",
+  "description": "Reconcile shipment paperwork, signed receipts and custody record references for quality review.",
   "industry": "Pharmaceuticals",
   "tags": [
     "pharma",
@@ -39,8 +39,34 @@
   ],
   "required_mcps": "mcps.json",
   "global_workflows": [
+    "workflows/supply_chain_strategist.md",
+    "workflows/workflow_optimizer.md",
+    "workflows/academic_academic_psychologist.md",
     "workflows/coldchain_receiving_sop.md"
   ],
   "id": "pharma-coldchain-shipping",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Reconcile shipment paperwork, signed receipts and custody record references for quality review. Quality records manager approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "supply_chain_strategist_review"
+      ],
+      "approver_role": "Quality records manager",
+      "threshold": "Quality records manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "specialized-supply-chain-strategist"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Quality records manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

@@ -35,7 +35,7 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
   const [toolName, setToolName] = useState(
     connector.tools?.[0]?.name || 'Query records'
   );
-  const [toolRisk, setToolRisk] = useState<'read' | 'write' | 'execute'>(
+  const [toolRisk, setToolRisk] = useState<MCPToolDescriptor['risk']>(
     connector.tools?.[0]?.risk || 'read'
   );
 
@@ -100,9 +100,10 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
           risk: toolRisk,
         };
         updatedTools = [declaredTool];
-      } else if (cleanServerKey !== firstServerKey) {
-        updatedTools = updatedTools.map(t => ({
+      } else {
+        updatedTools = updatedTools.map((t, index) => ({
           ...t,
+          ...(index === 0 ? { name: toolName.trim() || t.name, risk: toolRisk } : {}),
           id: t.id.startsWith(`${firstServerKey}:`)
             ? t.id.replace(`${firstServerKey}:`, `${cleanServerKey}:`)
             : t.id,
@@ -374,8 +375,9 @@ export default function McpEditor({ connector, onClose, onSave }: McpEditorProps
                   className="focus-sovereign w-full min-w-0 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-200 focus:border-cyber-green outline-none cursor-pointer"
                   id={`${fieldId}-toolRisk`}
                   value={toolRisk}
-                  onChange={e => setToolRisk(e.target.value as 'read' | 'write' | 'execute')}
+                  onChange={e => setToolRisk(e.target.value as MCPToolDescriptor['risk'])}
                 >
+                  {toolRisk === 'unknown' && <option value="unknown">Unknown (Requires oversight)</option>}
                   <option value="read">Read (Safe querying)</option>
                   <option value="write">Write (Requires oversight)</option>
                   <option value="execute">Execute (Requires oversight)</option>

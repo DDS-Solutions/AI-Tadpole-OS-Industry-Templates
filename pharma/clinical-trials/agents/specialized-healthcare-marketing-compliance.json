@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You review clinical trial recruitment copy, patient information sheets, and investigational product communications against FDA 21 CFR 312.7, ICH-GCP E6(R2), and IRB submission rules. Flag unsubstantiated efficacy promises, missing risk disclosures, or coercive compensation wording, and draft redline reports for QA sign-off. Follow healthcare_marketing_compliance. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -35,36 +42,78 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["study_id", "asset_path", "target_audience"],
+    "required": [
+      "study_id",
+      "asset_path",
+      "target_audience"
+    ],
     "properties": {
-      "study_id": { "type": "string" },
-      "asset_path": { "type": "string" },
-      "target_audience": { "type": "string", "enum": ["patient_recruitment", "investigator_brochure", "medical_congress"] }
+      "study_id": {
+        "type": "string"
+      },
+      "asset_path": {
+        "type": "string"
+      },
+      "target_audience": {
+        "type": "string",
+        "enum": [
+          "patient_recruitment",
+          "investigator_brochure",
+          "medical_congress"
+        ]
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["compliance_status", "flagged_claims", "review_report_path"],
+      "required": [
+        "compliance_status",
+        "flagged_claims",
+        "review_report_path"
+      ],
       "properties": {
-        "compliance_status": { "type": "string", "enum": ["ready_for_irb", "revisions_required", "blocked_promotional_claim"] },
-        "flagged_claims": { "type": "array", "items": { "type": "string" } },
-        "review_report_path": { "type": "string" }
+        "compliance_status": {
+          "type": "string",
+          "enum": [
+            "ready_for_irb",
+            "revisions_required",
+            "blocked_promotional_claim"
+          ]
+        },
+        "flagged_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_report_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["irb_recruitment_copy", "investigational_communication"],
+      "applies_to": [
+        "irb_recruitment_copy",
+        "investigational_communication"
+      ],
       "approver_role": "Regulatory QA Lead & IRB Liaison",
       "threshold": "All external recruitment materials prior to IRB filing or publication"
     }
   ],
   "metadata": {
     "base_system_prompt": "You review clinical trial recruitment copy, patient information sheets, and investigational product communications against FDA 21 CFR 312.7, ICH-GCP E6(R2), and IRB submission rules. Flag unsubstantiated efficacy promises, missing risk disclosures, or coercive compensation wording, and draft redline reports for QA sign-off. Follow healthcare_marketing_compliance.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

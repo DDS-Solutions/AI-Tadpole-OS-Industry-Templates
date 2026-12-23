@@ -43,5 +43,34 @@
     "project-management-ticket-triage-pm"
   ],
   "id": "development-qa-iso9000",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Software Studio: Automated test packaging, release gate audits, and client acceptance logs. Release manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/qa_evidence.md",
+    "workflows/security_audit.md",
+    "workflows/acceptance_testing.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "acceptance_testing_review"
+      ],
+      "approver_role": "Release manager",
+      "threshold": "Release manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "project-management-ticket-triage-pm"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Release manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

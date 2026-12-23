@@ -17,7 +17,7 @@ Welcome to the official documentation wiki for the **AI-Tadpole-OS Swarm Templat
 Don't want to start from scratch? Use our **[Swarm Architect](https://dds-solutions.github.io/AI-Tadpole-OS-Industry-Templates/)** to visually design your intelligence roster, mission, and playbooks.
 
 *   **Hybrid AI Profiler**: Suggests skills based on your company mission.
-*   **Agent Catalog**: Browse 342 specialized AI agent roles across multiple departments to easily build your team.
+*   **Agent Catalog**: Browse 399 specialized AI agent roles across multiple departments to easily build your team.
 *   **Contract-Aware Export**: Generates native `idle` agents with exact capability, MCP, workflow, multi-slot model (`ollama-cloud` / `ollama`), supervisor DAG, and oversight fields plus root MCP configuration.
 *   **Round-Trip Coverage**: Preserves global and agent-owned workflows and packages full OKF content with canonical `content_sha256` verification.
 *   **Safety Checks**: Rejects unsafe repository paths, normalized filename collisions, missing workflow references, cycle/dangling roster supervisors, and overlong prompts.

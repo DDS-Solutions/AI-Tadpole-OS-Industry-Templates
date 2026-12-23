@@ -37,8 +37,34 @@
   ],
   "required_mcps": "mcps.json",
   "global_workflows": [
+    "workflows/brand_guardian.md",
+    "workflows/optimization_architect.md",
+    "workflows/reality_checker.md",
     "workflows/design_sop.md"
   ],
   "id": "manufacturing-design-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Knowledge Work: Reviewing product designs, indexing mechanical blueprints, and material compliance audits. Design authority approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "optimization_architect_review"
+      ],
+      "approver_role": "Design authority",
+      "threshold": "Design authority approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "engineering-engineering-autonomous-optimization-architect"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Design authority approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

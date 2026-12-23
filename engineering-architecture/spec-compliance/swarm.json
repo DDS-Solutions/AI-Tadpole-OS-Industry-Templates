@@ -42,5 +42,34 @@
     "finance-job-costing-estimator"
   ],
   "id": "engineering-spec-compliance",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Engineering & Architecture: RFI tracking, specification compliance, and jobsite OSHA safety logs. Site superintendent approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/rfi_management.md",
+    "workflows/jobsite_safety.md",
+    "workflows/construction_costing.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "jobsite_safety_review"
+      ],
+      "approver_role": "Site superintendent",
+      "threshold": "Site superintendent approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "compliance-osha-safety-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Site superintendent approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

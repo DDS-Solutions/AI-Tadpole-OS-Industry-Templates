@@ -10,7 +10,10 @@
     "model_id": "gemma4:31b-cloud",
     "system_prompt": "You are a Jobsite Safety & OSHA Clerk. You verify daily job hazard analyses, log safety meeting attendance, and maintain compliance binders. Follow the associated workflow SOP.",
     "temperature": 0.4,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You are a Jobsite Safety & OSHA Clerk. You verify daily job hazard analyses, log safety meeting attendance, and maintain compliance binders. Follow the associated workflow SOP.",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -20,17 +23,21 @@
     "jobsite_safety"
   ],
   "mcp_tools": [],
-  "requires_oversight": false,
+  "requires_oversight": true,
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.3,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   }
 }

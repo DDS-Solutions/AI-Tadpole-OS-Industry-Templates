@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "financial-services-recurring-spend",
+  "name": "Recurring Expenses & Subscription Audit",
+  "description": "Surface duplicate recurring charges, unused licenses and upcoming cancellation windows for budget review.",
+  "industry": "Financial Services",
+  "tags": [
+    "expenses",
+    "subscriptions",
+    "cost",
+    "savings",
+    "vendors",
+    "software"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Surface duplicate recurring charges, unused licenses and upcoming cancellation windows for budget review. Budget owner approval is required before anyone can cancel services, dispute a charge or remove access.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "recurring-spend-lead",
+      "path": "agents/recurring-spend-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "recurring-spend-analyst",
+      "path": "agents/recurring-spend-analyst.json",
+      "supervisor": "recurring-spend-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "recurring-spend-reviewer",
+      "path": "agents/recurring-spend-reviewer.json",
+      "supervisor": "recurring-spend-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "recurring-spend-lead",
+    "recurring-spend-analyst",
+    "recurring-spend-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/recurring_spend.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "recurring_spend_brief"
+      ],
+      "approver_role": "Budget owner",
+      "threshold": "Budget owner approval is required before anyone can cancel services, dispute a charge or remove access.",
+      "gate_agent": "recurring-spend-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Budget owner approval is required before anyone can cancel services, dispute a charge or remove access."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

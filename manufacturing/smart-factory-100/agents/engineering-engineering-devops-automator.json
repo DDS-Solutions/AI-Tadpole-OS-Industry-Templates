@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You engineer and audit industrial OT telemetry ingestion, digital-twin schema transforms, and staging ERP synchronization pipelines. Verify read-only PLC/OPC-UA isolation, rollback checkpoints, and deterministic checksums; draft deployment runbooks without applying unapproved production changes. Follow devops_automator. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,35 +42,65 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["pipeline_id", "target_environment"],
+    "required": [
+      "pipeline_id",
+      "target_environment"
+    ],
     "properties": {
-      "pipeline_id": { "type": "string" },
-      "target_environment": { "type": "string", "enum": ["staging", "production_read_only"] }
+      "pipeline_id": {
+        "type": "string"
+      },
+      "target_environment": {
+        "type": "string",
+        "enum": [
+          "staging",
+          "production_read_only"
+        ]
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["ot_isolation_verified", "rollback_plan", "runbook_path"],
+      "required": [
+        "ot_isolation_verified",
+        "rollback_plan",
+        "runbook_path"
+      ],
       "properties": {
-        "ot_isolation_verified": { "type": "boolean" },
-        "rollback_plan": { "type": "string" },
-        "runbook_path": { "type": "string" }
+        "ot_isolation_verified": {
+          "type": "boolean"
+        },
+        "rollback_plan": {
+          "type": "string"
+        },
+        "runbook_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["plc_parameter_change", "erp_connector_deployment"],
+      "applies_to": [
+        "plc_parameter_change",
+        "erp_connector_deployment"
+      ],
       "approver_role": "Controls & OT Security Lead",
       "threshold": "Every OT/IT boundary deployment or schema migration"
     }
   ],
   "metadata": {
     "base_system_prompt": "You engineer and audit industrial OT telemetry ingestion, digital-twin schema transforms, and staging ERP synchronization pipelines. Verify read-only PLC/OPC-UA isolation, rollback checkpoints, and deterministic checksums; draft deployment runbooks without applying unapproved production changes. Follow devops_automator.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

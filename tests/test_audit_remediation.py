@@ -247,7 +247,11 @@ class DocumentationConsistencyTests(unittest.TestCase):
     def test_web_builder_footer_and_docs_free_from_stale_counts(self):
         app_text = (ROOT / "web-builder" / "src" / "App.tsx").read_text(encoding="utf-8")
         self.assertNotIn("274 Persona Catalog", app_text, "App.tsx contains stale hardcoded persona count")
-        self.assertIn("{catalog.length || 342} Persona Catalog", app_text, "App.tsx should display dynamic or fallback persona count")
+        public = ROOT / "web-builder" / "public"
+        count = len(json.loads((public / "ai-tadpole-catalog.json").read_text(encoding="utf-8")))
+        templates = len(json.loads((ROOT / "index.json").read_text(encoding="utf-8")))
+        self.assertIn(f"{{catalog.length || {count}}} Persona Catalog", app_text)
+        self.assertIn(f"{{dynamicRegistry.length || {templates}}}", app_text)
 
 
 

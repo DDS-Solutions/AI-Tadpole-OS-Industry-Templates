@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "e-commerce-support-inbox",
+  "name": "Customer Support Inbox & Escalations",
+  "description": "Group repeat tickets, prioritize response deadlines and draft policy-backed answers for a shared customer inbox.",
+  "industry": "E-commerce",
+  "tags": [
+    "email",
+    "helpdesk",
+    "support",
+    "complaints",
+    "sla"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Group repeat tickets, prioritize response deadlines and draft policy-backed answers for a shared customer inbox. Support supervisor approval is required before anyone can send replies, close tickets or promise compensation.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "support-inbox-lead",
+      "path": "agents/support-inbox-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "support-inbox-analyst",
+      "path": "agents/support-inbox-analyst.json",
+      "supervisor": "support-inbox-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "support-inbox-reviewer",
+      "path": "agents/support-inbox-reviewer.json",
+      "supervisor": "support-inbox-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "support-inbox-lead",
+    "support-inbox-analyst",
+    "support-inbox-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/support_inbox.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "support_inbox_brief"
+      ],
+      "approver_role": "Support supervisor",
+      "threshold": "Support supervisor approval is required before anyone can send replies, close tickets or promise compensation.",
+      "gate_agent": "support-inbox-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Support supervisor approval is required before anyone can send replies, close tickets or promise compensation."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

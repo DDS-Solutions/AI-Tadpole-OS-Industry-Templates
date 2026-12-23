@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "digital-marketing-local-listings",
+  "name": "Local Listings & Store Hours Audit",
+  "description": "Reconcile public business listings with the approved location directory and prepare corrections for search and map profiles.",
+  "industry": "Digital Marketing",
+  "tags": [
+    "local",
+    "seo",
+    "listings",
+    "maps",
+    "business",
+    "hours"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Reconcile public business listings with the approved location directory and prepare corrections for search and map profiles. Location manager approval is required before anyone can edit listings, merge profiles or change public hours.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "local-listings-lead",
+      "path": "agents/local-listings-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "local-listings-analyst",
+      "path": "agents/local-listings-analyst.json",
+      "supervisor": "local-listings-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "local-listings-reviewer",
+      "path": "agents/local-listings-reviewer.json",
+      "supervisor": "local-listings-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "local-listings-lead",
+    "local-listings-analyst",
+    "local-listings-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/local_listings.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "local_listings_brief"
+      ],
+      "approver_role": "Location manager",
+      "threshold": "Location manager approval is required before anyone can edit listings, merge profiles or change public hours.",
+      "gate_agent": "local-listings-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Location manager approval is required before anyone can edit listings, merge profiles or change public hours."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

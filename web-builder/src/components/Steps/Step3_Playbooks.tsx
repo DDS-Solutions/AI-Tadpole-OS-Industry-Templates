@@ -29,7 +29,7 @@ export default function Step3_Playbooks({
       data-tooltip="Phase 3 Playbooks Setup: Define task execution procedures and ingest institutional knowledge structures."
       className="w-full sovereign-panel p-8 animate-fadeIn"
     >
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-wrap gap-4 justify-between items-center mb-5">
         <div className="flex items-center gap-3 text-cyber-green">
           <Workflow className="w-5 h-5 shrink-0" />
           <div>
@@ -48,6 +48,9 @@ export default function Step3_Playbooks({
         </button>
       </div>
 
+      {workflows.length > 0 && (
+        <p className="text-xs text-zinc-400 leading-relaxed mb-5">Assign workflows in Agents. Removing a workflow or converting it to knowledge also removes its assignments.</p>
+      )}
       <div className="space-y-4">
         {workflows.map(workflow => (
           <div key={workflow.id} className="bg-zinc-950/50 border border-zinc-800 p-6 rounded-xl relative group">
@@ -55,7 +58,7 @@ export default function Step3_Playbooks({
               type="button"
               onClick={() => onRemoveWorkflow(workflow.id)}
               aria-label={`Remove ${workflow.name || 'workflow'}`}
-              className="absolute top-6 right-6 text-zinc-500 hover:text-rose-500 transition-all opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 cursor-pointer"
+              className="focus-sovereign absolute top-3 right-3 size-11 grid place-items-center rounded-lg text-zinc-400 hover:bg-red-500/10 hover:text-red-300 cursor-pointer"
             >
               <Trash2 className="w-5 h-5" />
             </button>
@@ -65,7 +68,7 @@ export default function Step3_Playbooks({
                 <input
                   id={`workflow-name-${workflow.id}`}
                   name={`workflow-name-${workflow.id}`}
-                  className="bg-transparent border-b border-zinc-850 mb-2 w-full font-bold focus:border-cyber-green outline-none pb-1 text-zinc-100 text-sm"
+                  className="bg-transparent border-b border-zinc-800 mb-2 w-full pr-10 font-bold focus:border-cyber-green outline-none pb-1 text-zinc-100 text-sm"
                   value={workflow.name}
                   onChange={e => updateWorkflow(workflow.id, { name: e.target.value })}
                 />
@@ -172,7 +175,7 @@ export default function Step3_Playbooks({
         )}
       </div>
 
-      <div className="mt-12 flex justify-between">
+      <div className="mt-12 flex flex-wrap gap-4 justify-between">
         <button type="button" onClick={onPrevious} className="text-zinc-500 hover:text-white transition-colors cursor-pointer">Previous</button>
         <button
           type="button"

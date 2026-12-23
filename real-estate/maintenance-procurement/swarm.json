@@ -43,5 +43,34 @@
     "finance-ar-collections-specialist"
   ],
   "id": "realestate-maintenance-procurement",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Property Management: Tenant work-order dispatch, lease abstracting, and rent collection. Property manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/work_order_dispatch.md",
+    "workflows/lease_abstract.md",
+    "workflows/rent_collections.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "work_order_dispatch_review"
+      ],
+      "approver_role": "Property manager",
+      "threshold": "Property manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-tenant-work-order-dispatcher"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Property manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

@@ -1,11 +1,13 @@
-# Workflow: Cold-Chain Inbound Release SOP
+# Cold-Chain Shipment Documentation review
 
-## Step 1
+## Step 1: Identify source records
 
-Retrieve temperature tracking USB sensor from the shipping box.
-## Step 2
+Collect the dated reports from Shipment Records Lead, Receipt Document Reviewer, Custody Evidence Reviewer. Verify that record IDs and reporting periods agree.
 
-Check temperature history to ensure no cold-chain breaks occurred.
-## Step 3
+## Step 2: Reconcile evidence
 
-Output GMP conformity release and transfer products to warehouse freezers.
+Reconcile unresolved items against each source reference. Record the evidence still required and avoid drawing conclusions from incomplete records.
+
+## Step 3: Prepare the handoff
+
+Prepare a summary for the quality records manager. Quality records manager approval is required before releasing the draft or acting on the findings.

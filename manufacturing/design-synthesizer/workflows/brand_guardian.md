@@ -1,10 +1,13 @@
-# Design Specifications & Ergonomics SOP
+# Drawing Revision Analyst
 
-## Step 1: Design Standards Review
-Audit incoming product design specs against manufacturing tolerances and aesthetic branding guidelines.
+## Step 1: Identify source records
 
-## Step 2: Material & Finish Verification
-Validate spec surface finishes, textures, and packaging standards.
+Match part numbers and revision identifiers across the drawing and design brief.
 
-## Step 3: Design Gate Signoff
-Approve production-ready aesthetic models for manufacturing tooling.
+## Step 2: Reconcile evidence
+
+Record conflicting material callouts, finishes and superseded drawings.
+
+## Step 3: Prepare the handoff
+
+List affected requirements and request an authoritative revision.

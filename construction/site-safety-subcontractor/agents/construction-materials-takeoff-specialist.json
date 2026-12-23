@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You prepare construction material quantity takeoffs strictly from blueprint schedules, revision addenda, and unit-cost sheets. Separate net quantities from waste allowances, flag unreadable sheets or missing RFI answers rather than estimating blindly, and label drafts provisional until Estimator sign-off. Follow materials_takeoff. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -35,36 +42,71 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["project_id", "drawing_set_revision", "spec_paths"],
+    "required": [
+      "project_id",
+      "drawing_set_revision",
+      "spec_paths"
+    ],
     "properties": {
-      "project_id": { "type": "string" },
-      "drawing_set_revision": { "type": "string" },
-      "spec_paths": { "type": "array", "items": { "type": "string" } }
+      "project_id": {
+        "type": "string"
+      },
+      "drawing_set_revision": {
+        "type": "string"
+      },
+      "spec_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["takeoff_path", "open_rfis", "pricing_verified"],
+      "required": [
+        "takeoff_path",
+        "open_rfis",
+        "pricing_verified"
+      ],
       "properties": {
-        "takeoff_path": { "type": "string" },
-        "open_rfis": { "type": "array", "items": { "type": "string" } },
-        "pricing_verified": { "type": "boolean" }
+        "takeoff_path": {
+          "type": "string"
+        },
+        "open_rfis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pricing_verified": {
+          "type": "boolean"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["takeoff_bid_release", "vendor_rfq_issue"],
+      "applies_to": [
+        "takeoff_bid_release",
+        "vendor_rfq_issue"
+      ],
       "approver_role": "Chief Estimator / Project Manager",
       "threshold": "Every quantity takeoff released for bidding or purchase order drafting"
     }
   ],
   "metadata": {
     "base_system_prompt": "You prepare construction material quantity takeoffs strictly from blueprint schedules, revision addenda, and unit-cost sheets. Separate net quantities from waste allowances, flag unreadable sheets or missing RFI answers rather than estimating blindly, and label drafts provisional until Estimator sign-off. Follow materials_takeoff.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

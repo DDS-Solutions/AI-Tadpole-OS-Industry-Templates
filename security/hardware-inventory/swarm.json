@@ -43,5 +43,34 @@
     "infrastructure-backup-restore-clerk"
   ],
   "id": "security-hardware-inventory",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "IT & Security Operations: Asset licensing, offboarding access revocation, and backup drills. IT asset manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/it_asset_inventory.md",
+    "workflows/access_deprovisioning.md",
+    "workflows/backup_drills.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "it_asset_inventory_review"
+      ],
+      "approver_role": "IT asset manager",
+      "threshold": "IT asset manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "infrastructure-asset-license-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "IT asset manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

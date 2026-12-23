@@ -59,7 +59,7 @@ export default function Step4_Connectors({
       <p id="custom-connector-help" className="flex items-start gap-2 text-xs text-zinc-400 leading-relaxed mb-6">
         <Info aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5 text-busy" />
         <span>
-          The custom editor saves a connector's name, path, and description. Add its runtime configuration and tool manifest to the registry before selecting it. Package checks run again at export.
+          Add a remote endpoint and set the tool risk in the editor, or use a configured registry connector. Package checks run again at export.
         </span>
       </p>
 
@@ -98,9 +98,20 @@ export default function Step4_Connectors({
                       {isSelected && <span className="text-[10px] font-mono text-cyber-green">Selected</span>}
                     </span>
                   </span>
-                  <span className="block font-bold text-sm text-zinc-100">{connector.name}</span>
-                  <span className="block text-xs text-zinc-500 mt-2 leading-relaxed">{connector.description}</span>
+                  <span className="block font-bold text-sm text-zinc-100 wrap-anywhere">{connector.name}</span>
+                  <span className="block text-xs text-zinc-400 mt-2 leading-relaxed wrap-anywhere">{connector.description}</span>
                 </button>
+                {Boolean(connector.tools?.length) && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5 text-xs" aria-label={`Tool permissions for ${connector.name}`}>
+                    {connector.tools?.map(tool => (
+                      <li key={tool.id} className={`rounded-md border px-2 py-1 wrap-anywhere ${
+                        tool.risk === 'read' ? 'border-zinc-700 text-zinc-300' : 'border-amber-500/30 text-amber-200'
+                      }`}>
+                        {tool.name} · {tool.risk === 'unknown' ? 'Review required' : tool.risk}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {!hasRuntime && (
                   <div id={readinessId} className="mt-3 text-xs leading-relaxed">
@@ -108,13 +119,13 @@ export default function Step4_Connectors({
                     <p className="text-zinc-400 mt-1">
                       {isQuarantined
                         ? 'This connector is unavailable for new selections.'
-                        : 'This blueprint needs a server configuration and tool manifest in the registry. Editing its details does not add these assets.'}
+                        : 'Edit this blueprint to add a remote endpoint and tool, or choose a configured connector.'}
                       {isSelected && ' Deselect it before export.'}
                     </p>
                   </div>
                 )}
 
-                <div className="mt-4 pt-3 border-t border-zinc-850/50 flex justify-between items-center text-[10px] font-mono text-zinc-500" style={{ borderColor: 'color-mix(in srgb, var(--color-zinc-800) 25%, transparent)' }}>
+                <div className="mt-4 pt-3 border-t border-zinc-800 flex flex-wrap gap-2 justify-between items-center text-xs font-mono text-zinc-400">
                   <span className="truncate max-w-[150px]" title={connector.path}>{connector.path}</span>
                   <div className="flex gap-2.5">
                     <button
@@ -155,7 +166,7 @@ export default function Step4_Connectors({
         )}
       </div>
 
-      <div className="mt-12 flex justify-between">
+      <div className="mt-12 flex flex-wrap gap-4 justify-between">
         <button type="button" onClick={onPrevious} className="text-zinc-500 hover:text-white transition-colors cursor-pointer">Previous</button>
         <button
           type="button"

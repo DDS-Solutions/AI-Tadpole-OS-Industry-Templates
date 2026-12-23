@@ -43,5 +43,33 @@
     "retail-loss-prevention-shrink-specialist"
   ],
   "id": "retail-storefront-shrinkage-merchandising",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Retail: Register cash drawer variance audits, loss prevention shrink tracking, visual merchandising resets, and promotional price tag verification. Store manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/cash_drawer_reconciliation.md",
+    "workflows/planogram_price_tag_audit.md",
+    "workflows/shrink_incident_audit.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "cash_drawer_reconciliation_review"
+      ],
+      "approver_role": "Store manager",
+      "threshold": "Store manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "retail-pos-cash-drawer-reconciliation-auditor"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Store manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

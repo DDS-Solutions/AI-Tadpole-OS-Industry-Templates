@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You prepare B2B wholesale quotes and net-terms proposals using verified tier price books, MOQ rules, and warehouse ATP stock balances. Flag margin-floor breaches or backordered SKUs and label every quote provisional until Sales Manager sign-off. Follow b2b_wholesale_quotes. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,36 +42,71 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["rfq_id", "buyer_account", "line_items"],
+    "required": [
+      "rfq_id",
+      "buyer_account",
+      "line_items"
+    ],
     "properties": {
-      "rfq_id": { "type": "string" },
-      "buyer_account": { "type": "string" },
-      "line_items": { "type": "array", "items": { "type": "object" } }
+      "rfq_id": {
+        "type": "string"
+      },
+      "buyer_account": {
+        "type": "string"
+      },
+      "line_items": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["margin_check_passed", "backordered_skus", "quote_draft_path"],
+      "required": [
+        "margin_check_passed",
+        "backordered_skus",
+        "quote_draft_path"
+      ],
       "properties": {
-        "margin_check_passed": { "type": "boolean" },
-        "backordered_skus": { "type": "array", "items": { "type": "string" } },
-        "quote_draft_path": { "type": "string" }
+        "margin_check_passed": {
+          "type": "boolean"
+        },
+        "backordered_skus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quote_draft_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["b2b_discount_quote", "net_terms_offer"],
+      "applies_to": [
+        "b2b_discount_quote",
+        "net_terms_offer"
+      ],
       "approver_role": "Wholesale Sales Manager",
       "threshold": "Every external quote and any discount exceeding standard tier book"
     }
   ],
   "metadata": {
     "base_system_prompt": "You prepare B2B wholesale quotes and net-terms proposals using verified tier price books, MOQ rules, and warehouse ATP stock balances. Flag margin-floor breaches or backordered SKUs and label every quote provisional until Sales Manager sign-off. Follow b2b_wholesale_quotes.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

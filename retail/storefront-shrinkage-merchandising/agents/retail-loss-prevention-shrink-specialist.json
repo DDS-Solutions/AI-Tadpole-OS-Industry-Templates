@@ -10,7 +10,10 @@
     "model_id": "gemma4:31b-cloud",
     "system_prompt": "You are the Loss Prevention Shrink Specialist. Analyze POS exception reports for refund fraud, correlate cycle counts with high-shrink SKUs, and log incidents. Follow the associated workflow SOP.",
     "temperature": 0.4,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You are the Loss Prevention Shrink Specialist. Analyze POS exception reports for refund fraud, correlate cycle counts with high-shrink SKUs, and log incidents. Follow the associated workflow SOP.",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -25,12 +28,16 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.3,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   }
 }

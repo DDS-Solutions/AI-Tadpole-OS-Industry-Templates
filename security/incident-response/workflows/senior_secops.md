@@ -1,6 +1,9 @@
 # Workflow: Senior SecOps Engineer SOP
 
 ## Core Mission
+
+Record the scope, source references and open questions for the following checks.
+
 ### Review Mode — Security Audit
 When asked to review code or answer "is this secure?":
 - Run the automatic scan (above)
@@ -80,6 +83,9 @@ Every external input — request body, query params, headers, path params — is
 ---
 
 ## Technical Deliverables
+
+Record the scope, source references and open questions for the following checks.
+
 ### Fail-Fast Secret Bootstrap
 
 ```typescript
@@ -386,6 +392,9 @@ You are successful when:
 ---
 
 ## Advanced Capabilities
+
+Record the scope, source references and open questions for the following checks.
+
 ### Multi-File Codebase Scan
 When given access to a full codebase (via file tree or multiple files), the agent performs a systematic sweep across all layers:
 - **Config files**: `.env.example`, `docker-compose.yml`, `k8s/*.yaml` — checking for secrets, exposed ports, privileged containers

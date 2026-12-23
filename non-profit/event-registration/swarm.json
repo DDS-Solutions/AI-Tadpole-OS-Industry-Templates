@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "non-profit-event-registration",
+  "name": "Event Registration & Volunteer Coverage",
+  "description": "Reconcile event RSVPs with venue limits and build a volunteer coverage plan by session.",
+  "industry": "Non-Profit & Foundations",
+  "tags": [
+    "events",
+    "registration",
+    "volunteers",
+    "capacity",
+    "waitlist"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Reconcile event RSVPs with venue limits and build a volunteer coverage plan by session. Event director approval is required before anyone can admit attendees, promote a waitlist entry or publish assignments.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "event-registration-lead",
+      "path": "agents/event-registration-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "event-registration-analyst",
+      "path": "agents/event-registration-analyst.json",
+      "supervisor": "event-registration-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "event-registration-reviewer",
+      "path": "agents/event-registration-reviewer.json",
+      "supervisor": "event-registration-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "event-registration-lead",
+    "event-registration-analyst",
+    "event-registration-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/event_registration.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "event_registration_brief"
+      ],
+      "approver_role": "Event director",
+      "threshold": "Event director approval is required before anyone can admit attendees, promote a waitlist entry or publish assignments.",
+      "gate_agent": "event-registration-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Event director approval is required before anyone can admit attendees, promote a waitlist entry or publish assignments."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

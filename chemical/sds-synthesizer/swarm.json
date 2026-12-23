@@ -43,5 +43,34 @@
     "testing-quality-inspector-traveler"
   ],
   "id": "chemical-sds-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Chemical Sector: 16-section SDS authoring, EPA/OSHA compliance, and batch record packaging. Document control lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/sds_authoring.md",
+    "workflows/environmental_compliance.md",
+    "workflows/batch_coa_qa.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "sds_authoring_review"
+      ],
+      "approver_role": "Document control lead",
+      "threshold": "Document control lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "specialized-sds-authoring-assistant"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Document control lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

@@ -42,5 +42,34 @@
     "finance-finance-fpa-analyst"
   ],
   "id": "financial-policy-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Financial Operations: Tax packet collection, KYC onboarding checklists, and quarterly tax estimate prep. Tax preparer approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/tax_doc_intake.md",
+    "workflows/kyc_onboarding.md",
+    "workflows/quarterly_estimates.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "tax_doc_intake_review"
+      ],
+      "approver_role": "Tax preparer",
+      "threshold": "Tax preparer approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "support-client-document-coordinator"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Tax preparer approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

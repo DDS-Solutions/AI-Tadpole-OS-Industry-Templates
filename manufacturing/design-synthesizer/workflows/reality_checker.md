@@ -1,10 +1,13 @@
-# CAD Geometric & Stress Validation SOP
+# Inspection Evidence Reviewer
 
-## Step 1: Geometric Interference Checks
-Simulate multipart assembly clearances and dynamic kinetic constraints.
+## Step 1: Identify source records
 
-## Step 2: Thermal & Stress Simulation Review
-Validate finite-element analysis boundary conditions and yield margins.
+Index inspection reports by part number and drawing revision.
 
-## Step 3: Validation Report
-Publish peer-reviewed engineering validation report to production leads.
+## Step 2: Reconcile evidence
+
+Check whether measurement records identify units and the required inspection feature.
+
+## Step 3: Prepare the handoff
+
+Request missing evidence before the design authority considers acceptance.

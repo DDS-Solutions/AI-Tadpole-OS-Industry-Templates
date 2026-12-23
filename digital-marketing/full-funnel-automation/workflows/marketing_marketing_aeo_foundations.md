@@ -20,6 +20,9 @@ Build and maintain the infrastructure layer that makes a site visible, parseable
 6. **Keep discovery files maintained.** Publishing llms.txt once and forgetting it is worse than not having one — stale discovery files point AI to dead pages and outdated content.
 
 ## Technical Deliverables
+
+Record the scope, source references and open questions for the following checks.
+
 ### AEO Foundations Scorecard
 
 ```markdown
@@ -63,6 +66,9 @@ Build and maintain the infrastructure layer that makes a site visible, parseable
 - **Maintenance Cadence**: llms.txt reviewed and updated at least quarterly
 
 ## Advanced Capabilities
+
+Record the scope, source references and open questions for the following checks.
+
 ### AI Crawler Taxonomy
 
 Not all AI crawlers are equal. Classify them by purpose to make informed access decisions:

@@ -44,5 +44,34 @@
     "temperature": 0.2,
     "provider": "ollama-cloud"
   },
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Brokerage Operations: Transaction coordination, speed-to-lead showing response, and listing packets. Closing broker approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/transaction_coordination.md",
+    "workflows/showing_response.md",
+    "workflows/listing_packets.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "transaction_coordination_review"
+      ],
+      "approver_role": "Closing broker",
+      "threshold": "Closing broker approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "project-management-transaction-coordinator"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Closing broker approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

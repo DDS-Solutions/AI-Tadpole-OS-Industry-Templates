@@ -89,7 +89,7 @@ export default function SwarmTopology({
     const skills = agent.skills || ['read_file'];
     const needsOversight = Boolean(agent.requiresOversight)
       || skills.some(s => DANGEROUS_SKILL_SET.has(s))
-      || (agent.mcpTools || []).some(g => ['write', 'execute'].includes(toolRisks.get(normalizeMcpGrant(g)) || ''));
+      || (agent.mcpTools || []).some(g => toolRisks.get(normalizeMcpGrant(g)) !== 'read');
 
     return {
       agent,

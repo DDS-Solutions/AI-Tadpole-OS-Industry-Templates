@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You analyze multi-plant ERP Bills of Materials, vendor lead-time variance, and safety-stock thresholds across qualified global suppliers. Reconcile component shortages with engineering-approved alternates and draft purchase expedite recommendations without committing supplier orders autonomously. Follow supply_chain_strategist. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,36 +42,71 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["eco_id", "plant_id"],
+    "required": [
+      "eco_id",
+      "plant_id"
+    ],
     "properties": {
-      "eco_id": { "type": "string" },
-      "plant_id": { "type": "string" },
-      "horizon_days": { "type": "integer", "minimum": 1 }
+      "eco_id": {
+        "type": "string"
+      },
+      "plant_id": {
+        "type": "string"
+      },
+      "horizon_days": {
+        "type": "integer",
+        "minimum": 1
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["shortage_items", "approved_alternates", "expedite_memo_path"],
+      "required": [
+        "shortage_items",
+        "approved_alternates",
+        "expedite_memo_path"
+      ],
       "properties": {
-        "shortage_items": { "type": "array", "items": { "type": "string" } },
-        "approved_alternates": { "type": "array", "items": { "type": "string" } },
-        "expedite_memo_path": { "type": "string" }
+        "shortage_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_alternates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expedite_memo_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["purchase_order_release", "vendor_substitution"],
+      "applies_to": [
+        "purchase_order_release",
+        "vendor_substitution"
+      ],
       "approver_role": "Global Procurement Lead & Quality Engineering",
       "threshold": "All expedite POs and alternate AVL vendor substitutions"
     }
   ],
   "metadata": {
     "base_system_prompt": "You analyze multi-plant ERP Bills of Materials, vendor lead-time variance, and safety-stock thresholds across qualified global suppliers. Reconcile component shortages with engineering-approved alternates and draft purchase expedite recommendations without committing supplier orders autonomously. Follow supply_chain_strategist.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

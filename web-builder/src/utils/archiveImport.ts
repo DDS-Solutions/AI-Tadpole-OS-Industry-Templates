@@ -1,6 +1,7 @@
 import type JSZip from 'jszip';
-import type { Agent, CompanyInfo, MCPConfig, MCPConnector, WorkflowItem } from '../types';
+import type { Agent, CompanyInfo, MCPConfig, MCPConnector, MCPToolDescriptor, WorkflowItem } from '../types';
 import { normalizeMcpGrant } from './mcpGrants';
+import { parseAgent, parseLockedTools, parseMcpConfig, parseSwarm } from './archiveValidation';
 import { safeFileId } from './agentHelpers';
 import { resolveCanonicalIndustry } from './validation';
 import { computeTemplateDigestFromMap } from './archiveDigest';
@@ -23,6 +24,14 @@ export interface ImportedSwarmArchive {
   importedConnectors: MCPConnector[];
   integrityStatus: 'verified' | 'mismatch' | 'unsigned';
   warnings: string[];
+}
+
+function parseJson(text: string, path: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (cause) {
+    throw new Error(`${path} is not valid JSON.`, { cause });
+  }
 }
 
 export async function importSwarmArchive(
@@ -53,6 +62,7 @@ export async function importSwarmArchive(
   const workflowFiles = new Map<string, string>();
   let mcpConfig: MCPConfig | undefined;
   let knowledgeRaw: unknown;
+  let lockedTools = new Map<string, MCPToolDescriptor>();
   let integrityStatus: 'verified' | 'mismatch' | 'unsigned' = 'unsigned';
 
   if (!isZip) {
@@ -60,14 +70,7 @@ export async function importSwarmArchive(
     if (!rawText.startsWith('{')) {
       throw new Error('Unsupported file format. Choose an AI-Tadpole-OS .zip/.tadpole archive or swarm.json blueprint.');
     }
-    try {
-      swarmData = JSON.parse(rawText) as SwarmPayload;
-    } catch (err) {
-      throw new Error('Blueprint file is not valid JSON.', { cause: err });
-    }
-    if (!swarmData || typeof swarmData !== 'object' || Array.isArray(swarmData)) {
-      throw new Error('swarm.json must contain a JSON object.');
-    }
+    swarmData = parseSwarm(parseJson(rawText, 'Blueprint file'));
     warnings.push('Imported standalone swarm.json without bundled agents/ or workflows/ files.');
   } else {
     const { default: JSZip } = await import('jszip');
@@ -86,7 +89,7 @@ export async function importSwarmArchive(
     }
 
     // Detect optional single top-level wrapper folder (e.g. my-swarm/swarm.json)
-    let swarmKey = entryMap.has('swarm.json')
+    const swarmKey = entryMap.has('swarm.json')
       ? 'swarm.json'
       : Array.from(entryMap.keys()).find(k => /(?:^|\/)swarm\.json$/i.test(k));
 
@@ -101,12 +104,7 @@ export async function importSwarmArchive(
       if (rel) normalizedEntries.set(rel, entry);
     }
 
-    swarmKey = 'swarm.json';
-    try {
-      swarmData = JSON.parse(await normalizedEntries.get(swarmKey)!.async('string')) as SwarmPayload;
-    } catch (err) {
-      throw new Error('swarm.json inside the archive is not valid JSON.', { cause: err });
-    }
+    swarmData = parseSwarm(parseJson(await normalizedEntries.get('swarm.json')!.async('string'), 'swarm.json'));
 
     // Verify canonical content_sha256 digest when present
     if (typeof swarmData.content_sha256 === 'string' && swarmData.content_sha256.startsWith('sha256:')) {
@@ -125,19 +123,13 @@ export async function importSwarmArchive(
 
     for (const [rel, entry] of normalizedEntries.entries()) {
       if (/^agents\/[^/]+\.json$/i.test(rel)) {
-        try {
-          agentFiles.set(rel, JSON.parse(await entry.async('string')) as AgentPayload);
-        } catch {
-          warnings.push(`Skipped malformed agent file "${rel}".`);
-        }
+        agentFiles.set(rel, parseAgent(parseJson(await entry.async('string'), rel), rel));
       } else if (/^workflows\/[^/]+\.md$/i.test(rel)) {
         workflowFiles.set(rel, await entry.async('string'));
       } else if (/^mcps\.json$/i.test(rel)) {
-        try {
-          mcpConfig = JSON.parse(await entry.async('string')) as MCPConfig;
-        } catch {
-          warnings.push('Skipped malformed mcps.json.');
-        }
+        mcpConfig = parseMcpConfig(parseJson(await entry.async('string'), rel));
+      } else if (rel === 'connector-lock.json' && integrityStatus === 'verified') {
+        lockedTools = parseLockedTools(parseJson(await entry.async('string'), rel));
       } else if (/^knowledge\.json$/i.test(rel)) {
         try {
           knowledgeRaw = JSON.parse(await entry.async('string'));
@@ -189,17 +181,30 @@ export async function importSwarmArchive(
   if (serverEntries.length > 0) {
     for (const [serverName, serverCfg] of serverEntries) {
       const matched = mcpCatalog.find(
-        c => (c.config?.mcpServers && serverName in c.config.mcpServers)
-          || c.id === `mcp-${serverName}`
-          || c.id === serverName,
+        c => !c.isCustom && (Object.hasOwn(c.config?.mcpServers ?? {}, serverName)
+          || c.id === `mcp-${serverName}` || c.id === serverName),
       );
       if (matched) {
-        if (!selectedConnectors.includes(matched.id)) {
-          selectedConnectors.push(matched.id);
+        if (selectedConnectors.includes(matched.id)) continue;
+        selectedConnectors.push(matched.id);
+        // Keep the registry runtime and never downgrade a grant to read on a risk conflict.
+        const tools = matched.tools?.map(tool => {
+          const locked = lockedTools.get(normalizeMcpGrant(tool.id));
+          return locked && tool.risk === 'read' && locked.risk !== 'read'
+            ? { ...tool, risk: locked.risk }
+            : tool;
+        });
+        if (tools?.some((tool, i) => tool !== matched.tools?.[i])) {
+          importedConnectors.push({ ...matched, tools });
+          warnings.push(`Tool permissions differ for "${matched.name}". The stricter oversight requirement applies.`);
         }
       } else {
-        const customId = `imported-${safeFileId(serverName)}`;
-        const discoveredTools = new Set<string>();
+        const existing = mcpCatalog.find(c => c.isCustom && Object.hasOwn(c.config?.mcpServers ?? {}, serverName));
+        const customId = existing?.id ?? `imported-${safeFileId(serverName)}`;
+        if (selectedConnectors.includes(customId) || mcpCatalog.some(c => c.id === customId && c !== existing)) {
+          throw new Error(`Connector ID collision for "${serverName}". Review the MCP server names.`);
+        }
+        const discoveredTools = new Set([...lockedTools.keys()].filter(id => id.startsWith(`${serverName}:`)));
         for (const agent of agents) {
           for (const grant of agent.mcpTools || []) {
             const norm = normalizeMcpGrant(grant);
@@ -208,28 +213,33 @@ export async function importSwarmArchive(
             }
           }
         }
-        const tools = discoveredTools.size > 0
-          ? Array.from(discoveredTools).map(id => ({
-              id,
-              name: id.split(':')[1] || id,
-              description: `Imported MCP tool (${id})`,
-              risk: 'read' as const,
-            }))
-          : [{
-              id: `${serverName}:query`,
-              name: 'Query',
-              description: `Imported MCP server "${serverName}"`,
-              risk: 'read' as const,
-            }];
+        const tools = Array.from(discoveredTools, id => {
+          const declared = lockedTools.get(id);
+          const prior = existing?.tools?.find(tool => normalizeMcpGrant(tool.id) === id);
+          if (prior && prior.risk !== 'read' && (!declared || declared.risk === 'read')) {
+            warnings.push(`Kept the existing oversight requirement for "${id}".`);
+            return prior;
+          }
+          return declared ?? {
+            id,
+            name: id.split(':')[1] || id,
+            description: `Imported MCP tool (${id})`,
+            risk: 'unknown' as const,
+          };
+        });
+        const needsReview = !tools.length || tools.some(tool => tool.risk === 'unknown');
+        if (needsReview) {
+          warnings.push(`Review "${serverName}" in Connections. Unclassified tools require operator oversight.`);
+        }
 
         importedConnectors.push({
           id: customId,
           name: serverName,
           category: 'Imported MCP',
-          description: `Imported from archive mcps.json (${serverCfg.url || serverCfg.command || 'custom server'}).`,
+          description: 'Imported from mcps.json. Review the server and tool permissions before use.',
           version: '1.0.0',
           path: `mcp-blueprints/${safeFileId(serverName)}`,
-          status: 'reviewed',
+          status: needsReview ? 'experimental' : 'reviewed',
           isCustom: true,
           tools,
           config: { mcpServers: { [serverName]: serverCfg } },

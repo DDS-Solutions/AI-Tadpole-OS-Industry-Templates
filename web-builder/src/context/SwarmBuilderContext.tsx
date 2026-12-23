@@ -30,29 +30,14 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(swarmReducer, undefined, createInitialState);
   const swarmRequestController = useRef<AbortController | null>(null);
   const swarmRequestSequence = useRef(0);
-  const draftToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const confirmResolverRef = useRef<((confirmed: boolean) => void) | null>(null);
   const workspaceRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     return () => {
-      if (draftToastTimerRef.current !== null) {
-        clearTimeout(draftToastTimerRef.current);
-      }
       confirmResolverRef.current?.(false);
       confirmResolverRef.current = null;
     };
-  }, []);
-
-  const showToast = useCallback((message: string, durationMs = 3500) => {
-    dispatch({ type: 'SET_FIELD', key: 'draftToast', value: message });
-    if (draftToastTimerRef.current !== null) {
-      clearTimeout(draftToastTimerRef.current);
-    }
-    draftToastTimerRef.current = setTimeout(() => {
-      draftToastTimerRef.current = null;
-      dispatch({ type: 'SET_FIELD', key: 'draftToast', value: null });
-    }, durationMs);
   }, []);
 
   const requestConfirm = useCallback((options: ConfirmDialogOptions) => {
@@ -70,9 +55,27 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
     resolver?.(confirmed);
   }, []);
 
+  useEffect(() => {
+    if (!state.showTemplatesLibrary) return;
+    return () => {
+      swarmRequestController.current?.abort();
+      swarmRequestSequence.current += 1;
+    };
+  }, [state.showTemplatesLibrary]);
+
   const setField = useCallback(<K extends keyof SwarmBuilderState>(key: K, value: SwarmBuilderState[K]) => {
     dispatch({ type: 'SET_FIELD', key, value });
   }, []);
+
+  const notify = useCallback((message: string, tone: NonNullable<SwarmBuilderState['notice']>['tone'] = 'success') => {
+    setField('notice', { message, tone });
+  }, [setField]);
+
+  useEffect(() => {
+    if (state.notice?.tone !== 'success') return;
+    const timer = setTimeout(() => setField('notice', null), 5000);
+    return () => clearTimeout(timer);
+  }, [state.notice, setField]);
 
   const setCompanyInfo = useCallback((updater: StateUpdater<CompanyInfo>) => {
     dispatch({ type: 'UPDATE_COMPANY_INFO', updater });
@@ -174,10 +177,9 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
       requiresOversight: false,
       isCustom: true,
     };
-    setAgents(prev => [...prev, newAgent]);
     setField('editingAgent', newAgent);
     setField('isEditorModalOpen', true);
-  }, [setAgents, setField]);
+  }, [setField]);
 
   const handleAddCatalogAgent = useCallback((catalogAgent: CatalogAgent) => {
     const runtimeAgent = catalogAgentToRuntimeAgent(catalogAgent, {
@@ -189,7 +191,9 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
   }, [setAgents, setField]);
 
   const handleSaveAgent = useCallback((updatedAgent: Agent) => {
-    setAgents(prev => prev.map(a => a.id === updatedAgent.id ? updatedAgent : a));
+    setAgents(prev => prev.some(a => a.id === updatedAgent.id)
+      ? prev.map(a => a.id === updatedAgent.id ? updatedAgent : a)
+      : [...prev, updatedAgent]);
     setField('isEditorModalOpen', false);
     setField('editingAgent', null);
   }, [setAgents, setField]);
@@ -245,44 +249,51 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
 
   const handleAiAssist = useCallback(async () => {
     if (isCatalogLoading || state.catalogLoadError) return;
-    const { generateDefaultMission, generateGoalWorkflows, recommendTeam } = await import('../utils/catalogHelpers');
-    const recommended = recommendTeam(
-      state.companyInfo.goals || [],
-      state.companyInfo.industry,
-      state.companyInfo.size,
-      state.catalog,
-    );
+    try {
+      const { generateDefaultMission, generateGoalWorkflows, recommendTeam } = await import('../utils/catalogHelpers');
+      const recommended = recommendTeam(
+        state.companyInfo.goals || [],
+        state.companyInfo.industry,
+        state.companyInfo.size,
+        state.catalog,
+      );
 
-    if (recommended.length > 0) {
-      if (state.agents.length > 0) {
-        const confirmed = await requestConfirm({
-          title: 'Replace current team?',
-          message: 'Your custom agent settings and tool grants will be replaced with recommended specialists. Your mission and playbooks will be kept.',
-          confirmLabel: 'Replace Team',
-          cancelLabel: 'Keep Current Team',
-          tone: 'warning',
-        });
-        if (!confirmed) return;
+      if (recommended.length > 0) {
+        if (state.agents.length > 0) {
+          const confirmed = await requestConfirm({
+            title: 'Replace current team?',
+            message: 'Your custom agent settings and tool grants will be replaced with recommended specialists. Your mission and playbooks will be kept.',
+            confirmLabel: 'Replace Team',
+            cancelLabel: 'Keep Current Team',
+            tone: 'warning',
+          });
+          if (!confirmed) return;
+        }
+        const teamWorkflows = state.workflows.length > 0 ? state.workflows : generateGoalWorkflows(state.companyInfo.goals || []);
+        const readToolIds = state.mcpCatalog
+          .filter(connector => state.selectedConnectors.includes(connector.id))
+          .flatMap(connector => (connector.tools || []).filter(tool => tool.risk === 'read').map(tool => tool.id));
+        setWorkflows(teamWorkflows);
+        setAgents(recommended.map(recommendation => ({
+          ...recommendation.agent,
+          workflows: teamWorkflows.filter(workflow => !workflow.isOkfPlaybook).map(workflow => workflow.id),
+          mcpTools: [...new Set([...(recommendation.agent.mcpTools || []), ...readToolIds])],
+        })));
+        setCompanyInfo(prev => ({
+          ...prev,
+          mission: prev.mission.trim() || generateDefaultMission(prev.name, prev.industry, prev.goals || []),
+        }));
+        notify(`Suggested ${recommended.length} specialists. Review your team in Agents.`);
+      } else {
+        notify('No matching specialists found. Try another industry or add agents manually.', 'warning');
       }
-      const teamWorkflows = state.workflows.length > 0 ? state.workflows : generateGoalWorkflows(state.companyInfo.goals || []);
-      const readToolIds = state.mcpCatalog
-        .filter(connector => state.selectedConnectors.includes(connector.id))
-        .flatMap(connector => (connector.tools || []).filter(tool => tool.risk === 'read').map(tool => tool.id));
-      setWorkflows(teamWorkflows);
-      setAgents(recommended.map(recommendation => ({
-        ...recommendation.agent,
-        workflows: teamWorkflows.filter(workflow => !workflow.isOkfPlaybook).map(workflow => workflow.id),
-        mcpTools: [...new Set([...(recommendation.agent.mcpTools || []), ...readToolIds])],
-      })));
-      setCompanyInfo(prev => ({
-        ...prev,
-        mission: prev.mission.trim() || generateDefaultMission(prev.name, prev.industry, prev.goals || []),
-      }));
+    } catch (error) {
+      notify(`Team suggestion failed: ${error instanceof Error ? error.message : String(error)}`, 'error');
     }
-  }, [isCatalogLoading, state.catalogLoadError, state.companyInfo, state.catalog, state.agents.length, state.workflows, state.mcpCatalog, state.selectedConnectors, requestConfirm, setWorkflows, setAgents, setCompanyInfo]);
+  }, [notify, isCatalogLoading, state.catalogLoadError, state.companyInfo, state.catalog, state.agents.length, state.workflows, state.mcpCatalog, state.selectedConnectors, requestConfirm, setWorkflows, setAgents, setCompanyInfo]);
 
   const handleImportArchive = useCallback(async (file: File) => {
-    setField('exportError', null);
+    setField('notice', null);
     try {
       const { importSwarmArchive } = await import('../utils/archiveImport');
       const imported = await importSwarmArchive(file, state.mcpCatalog);
@@ -309,13 +320,14 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
         dispatch({
           type: 'UPDATE_MCP_CATALOG',
           updater: prev => {
-            const existingIds = new Set(prev.map(c => c.id));
-            return [...prev, ...imported.importedConnectors.filter(c => !existingIds.has(c.id))];
+            const incoming = new Set(imported.importedConnectors.map(c => c.id));
+            return [...prev.filter(c => !incoming.has(c.id)), ...imported.importedConnectors];
           },
         });
       }
 
       setAgents(imported.agents);
+      setField('selectedTemplateId', null);
       setWorkflows(imported.workflows);
       setSelectedConnectors(imported.selectedConnectors);
       setField('lastExportResult', null);
@@ -335,28 +347,25 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
         : imported.integrityStatus === 'mismatch'
         ? 'Warning: digest mismatch'
         : 'Unsigned archive';
-      showToast(
-        `Imported "${imported.companyInfo.name || file.name}" (${imported.agents.length} agents, ${imported.workflows.length} workflows · ${integrityNote})`,
-        5500,
-      );
-      if (imported.warnings.length > 0) {
-        setField('exportError', imported.warnings.join(' '));
+      const summary = `Imported "${imported.companyInfo.name || file.name}" (${imported.agents.length} agents, ${imported.workflows.length} workflows · ${integrityNote})`;
+      if (imported.warnings.length) {
+        notify(`${summary}. ${imported.warnings.join(' ')}`, 'warning');
+      } else {
+        notify(summary);
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      setField('exportError', `Import failed: ${message}`);
-      showToast(`Import failed: ${message}`, 5000);
+      notify(`Import failed: ${message}`, 'error');
     }
-  }, [state.mcpCatalog, state.dynamicIndustries, state.hasSelectedMode, state.experienceMode, setField, setCompanyInfo, setAgents, setWorkflows, setSelectedConnectors, showToast]);
+  }, [state.mcpCatalog, state.dynamicIndustries, state.hasSelectedMode, state.experienceMode, setField, setCompanyInfo, setAgents, setWorkflows, setSelectedConnectors, notify]);
 
   const handleExport = useCallback(async () => {
-    setField('exportError', null);
+    setField('notice', null);
     const blockingIssues = validationIssues.filter(issue => issue.severity === 'error');
     if (blockingIssues.length > 0) {
       const firstIssue = blockingIssues[0];
-      setField(
-        'exportError',
-        `Resolve ${blockingIssues.length} validation ${blockingIssues.length === 1 ? 'error' : 'errors'} before export. ${firstIssue.message}`,
+      notify(
+        `Export blocked. Resolve ${blockingIssues.length} validation ${blockingIssues.length === 1 ? 'error' : 'errors'} before export. ${firstIssue.message}`, 'error',
       );
       return;
     }
@@ -373,14 +382,14 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
         requiredEnvVars: disclosure.requiredEnvVars,
         hasBundledPythonSkills: disclosure.hasBundledPythonSkills,
       });
-      showToast(`Exported "${fileName}" — ready to import into AI-TadPole-OS.`, 5000);
+      notify(`Exported "${fileName}" — ready to import into AI-TadPole-OS.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      setField('exportError', message);
+      notify(`Export failed: ${message}`, 'error');
     } finally {
       setField('isExporting', false);
     }
-  }, [setField, validationIssues, state.companyInfo, state.agents, state.workflows, state.selectedConnectors, state.mcpCatalog, showToast]);
+  }, [setField, validationIssues, state.companyInfo, state.agents, state.workflows, state.selectedConnectors, state.mcpCatalog, notify]);
 
   const fetchSwarmDetails = useCallback(async (templatePath: string, applyToBuilder = false) => {
     swarmRequestController.current?.abort();
@@ -415,25 +424,14 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
   }, [setField, state.mcpCatalog, setAgents, setWorkflows, setSelectedConnectors]);
 
   const handleTemplateClick = useCallback((template: TemplateItem) => {
-    setField('selectedTemplateId', template.id);
     setField('selectedTemplate', template);
     void fetchSwarmDetails(template.path);
   }, [setField, fetchSwarmDetails]);
 
   const handleUpdateSelectedTemplate = useCallback(<K extends keyof TemplateItem>(key: K, value: TemplateItem[K]) => {
     if (!state.selectedTemplate) return;
-    const updated = { ...state.selectedTemplate, [key]: value };
-    setField('selectedTemplate', updated);
-    setField(
-      'dynamicRegistry',
-      state.dynamicRegistry.map(t => t.id === state.selectedTemplate?.id ? updated : t),
-    );
-    if (key === 'name' && typeof value === 'string') {
-      setCompanyInfo(prev => ({ ...prev, name: value }));
-    } else if (key === 'description' && typeof value === 'string') {
-      setCompanyInfo(prev => ({ ...prev, description: value }));
-    }
-  }, [state.selectedTemplate, state.dynamicRegistry, setField, setCompanyInfo]);
+    setField('selectedTemplate', { ...state.selectedTemplate, [key]: value });
+  }, [state.selectedTemplate, setField]);
 
   const handleLoadSwarmIntoBuilder = useCallback((jumpToReview = false) => {
     if (!state.selectedTemplate || !state.loadedSwarmDetails?.roster || state.loadedSwarmDetails.roster.length === 0) {
@@ -455,6 +453,7 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
       size: (state.selectedTemplate.company_size || 25).toString(),
       goals: state.selectedTemplate.tags || [],
     });
+    setField('selectedTemplateId', state.selectedTemplate.id);
     setAgents(loadedRoster);
     setWorkflows(loadedWorkflows);
     setSelectedConnectors(loadedConnectors);
@@ -464,11 +463,10 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
     setField('step', jumpToReview ? 5 : 1);
     setField('guidedStep', jumpToReview ? 4 : 1);
     scrollToWorkspace();
-    showToast(
+    notify(
       `Loaded "${state.selectedTemplate.name}" (${loadedRoster.length} agents, ${loadedWorkflows.length} playbooks, ${loadedConnectors.length} connectors)`,
-      4500,
     );
-  }, [state.selectedTemplate, state.loadedSwarmDetails, state.dynamicIndustries, setCompanyInfo, setAgents, setWorkflows, setSelectedConnectors, setField, showToast]);
+  }, [state.selectedTemplate, state.loadedSwarmDetails, state.dynamicIndustries, setCompanyInfo, setAgents, setWorkflows, setSelectedConnectors, setField, notify]);
 
   const handleManualSaveDraft = useCallback(() => {
     const saved = saveDraft(
@@ -479,12 +477,12 @@ export function SwarmBuilderProvider({ children }: { children: ReactNode }) {
       state.selectedConnectors,
       state.mcpCatalog,
     );
-    showToast(
+    notify(
       saved ? 'Draft saved locally!' : 'Draft could not be saved. Browser storage may be unavailable or full.',
-      3000,
+      saved ? 'success' : 'error',
     );
     return saved;
-  }, [state.experienceMode, state.companyInfo, state.agents, state.workflows, state.selectedConnectors, state.mcpCatalog, showToast]);
+  }, [state.experienceMode, state.companyInfo, state.agents, state.workflows, state.selectedConnectors, state.mcpCatalog, notify]);
 
   const handleStartOver = useCallback(() => {
     void requestConfirm({

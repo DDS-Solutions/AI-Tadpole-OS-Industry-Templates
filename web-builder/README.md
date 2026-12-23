@@ -16,6 +16,8 @@ Static React 19 + TypeScript + Vite 8 + Tailwind CSS v4 web application for desi
 
 ## Scripts
 
+Use Node.js 24 to match CI. Run `npm ci` in `web-builder/` to install the locked packages.
+
 ```bash
 npm run sync-catalog   # Copies registry/MCPs, builds slim ai-tadpole-catalog.min.json & per-template templates-cache/
 npm run dev            # Syncs catalog assets and starts Vite dev server

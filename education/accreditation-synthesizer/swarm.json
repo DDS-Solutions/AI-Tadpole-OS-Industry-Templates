@@ -42,5 +42,34 @@
     "support-parent-communications-drafter"
   ],
   "id": "education-accreditation-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Education Operations: Student registrar intake, accreditation audit binders, and parent notices. School registrar approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/registrar_intake.md",
+    "workflows/accreditation_audit.md",
+    "workflows/parent_notices.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "registrar_intake_review"
+      ],
+      "approver_role": "School registrar",
+      "threshold": "School registrar approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-enrollment-registrar-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "School registrar approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

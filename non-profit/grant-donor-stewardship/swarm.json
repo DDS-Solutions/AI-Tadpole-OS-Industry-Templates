@@ -43,5 +43,33 @@
     "nonprofit-volunteer-program-coordinator"
   ],
   "id": "non-profit-grant-donor-stewardship",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Non-Profit: Grant deadline tracking, restricted fund spend auditing, donor acknowledgment letter generation, and 501(c)(3) tax receipting. Grants officer approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/grant_compliance_reporting.md",
+    "workflows/donor_acknowledgement_receipting.md",
+    "workflows/volunteer_orientation_tracking.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "grant_compliance_reporting_review"
+      ],
+      "approver_role": "Grants officer",
+      "threshold": "Grants officer approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "nonprofit-grant-compliance-reporting-officer"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Grants officer approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

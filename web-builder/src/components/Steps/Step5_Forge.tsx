@@ -256,7 +256,7 @@ export default function Step5_Forge({
             />
           </div>
         )}
-        <div className="flex gap-8 items-center mt-4">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-8 items-center mt-4">
           <button
             type="button"
             onClick={onPrevious}

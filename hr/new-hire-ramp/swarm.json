@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "hr-new-hire-ramp",
+  "name": "New Hire First 30 Days",
+  "description": "Plan a role-specific first month with a mentor, learning milestones and evidence of readiness.",
+  "industry": "Human Resources",
+  "tags": [
+    "onboarding",
+    "training",
+    "new",
+    "hires",
+    "mentoring",
+    "retention"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Plan a role-specific first month with a mentor, learning milestones and evidence of readiness. Hiring manager approval is required before anyone can certify readiness, provision access or change employment status.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "new-hire-ramp-lead",
+      "path": "agents/new-hire-ramp-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "new-hire-ramp-analyst",
+      "path": "agents/new-hire-ramp-analyst.json",
+      "supervisor": "new-hire-ramp-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "new-hire-ramp-reviewer",
+      "path": "agents/new-hire-ramp-reviewer.json",
+      "supervisor": "new-hire-ramp-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "new-hire-ramp-lead",
+    "new-hire-ramp-analyst",
+    "new-hire-ramp-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/new_hire_ramp.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "new_hire_ramp_brief"
+      ],
+      "approver_role": "Hiring manager",
+      "threshold": "Hiring manager approval is required before anyone can certify readiness, provision access or change employment status.",
+      "gate_agent": "new-hire-ramp-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Hiring manager approval is required before anyone can certify readiness, provision access or change employment status."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

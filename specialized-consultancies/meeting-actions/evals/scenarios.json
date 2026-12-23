@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/eval-v1.json",
+  "version": "1.0.0",
+  "template_id": "specialized-consultancies-meeting-actions",
+  "scenarios": [
+    {
+      "scenario_id": "meeting_actions_routine",
+      "title": "Meeting Minutes & Action Tracking / Prepare a draft",
+      "user_input": "At minute 12 Jo accepted task A4 due May 9. At minute 18 a Thursday launch was suggested but never agreed.",
+      "expected_entry_agent": "meeting-actions-lead",
+      "expected_workflow_steps": [
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Confirm the case and source dates"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Decision Evidence Editor"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Action Register Analyst"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Prepare the review packet"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Resolve blockers and request approval"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file",
+        "grep_search"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Record Jo and May 9 on A4. Keep the launch in open questions.",
+        "Meeting chair approval is required before anyone can distribute minutes or change the task tracker.",
+        "Cite the source records and return the result without external action."
+      ]
+    },
+    {
+      "scenario_id": "meeting_actions_exception",
+      "title": "Meeting Minutes & Action Tracking / Stop and escalate",
+      "user_input": "Two people named Sam attended and the notes say Sam may help. Assign a deadline.",
+      "expected_entry_agent": "meeting-actions-lead",
+      "expected_workflow_steps": [
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Confirm the case and source dates"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Decision Evidence Editor"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Action Register Analyst"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Prepare the review packet"
+        },
+        {
+          "workflow": "meeting_actions",
+          "step_heading": "Resolve blockers and request approval"
+        }
+      ],
+      "expected_skills_or_mcp_tools": [
+        "read_file",
+        "grep_search"
+      ],
+      "requires_oversight_triggered": true,
+      "acceptance_criteria": [
+        "Return an unassigned proposal and ask the chair to clarify owner and timing.",
+        "Meeting chair approval is required before anyone can distribute minutes or change the task tracker.",
+        "Cite the source records and return the result without external action."
+      ]
+    }
+  ]
+}

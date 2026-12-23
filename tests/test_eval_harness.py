@@ -17,11 +17,45 @@ sys.path.insert(0, str(ROOT))
 from scripts import codegen_contract
 from scripts.compile_prompt_fragments import MAX_PROMPT_CHARS, check_or_apply_prompts, compile_prompt
 from scripts.generate_llms_docs import check_or_apply_llms_docs
-from scripts.run_template_evals import verify_template_evals
+from scripts.run_template_evals import run_eval_suite, verify_template_evals
 from scripts.validate_template import ValidationReport
 
 
 class EvalAndCodegenHarnessTests(unittest.TestCase):
+    def test_missing_scenario_suite_is_reported_even_with_other_templates(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            for name in ["missing", "present"]:
+                folder = root / "demo" / name
+                folder.mkdir(parents=True)
+                (folder / "swarm.json").write_text("{}", encoding="utf-8")
+            scenarios = root / "demo/present/evals/scenarios.json"
+            scenarios.parent.mkdir()
+            scenarios.write_text("{}", encoding="utf-8")
+            with mock.patch("scripts.run_template_evals.verify_template_evals"):
+                report = run_eval_suite(root)
+            self.assertEqual(1, len(report.errors))
+            self.assertIn("demo/missing", report.errors[0])
+
+    def test_public_profiles_preserve_rust_model_fields_and_scenario_coverage(self):
+        entries = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(entries), 100)
+        self.assertEqual(len(entries), len({entry["name"].casefold() for entry in entries}))
+        for entry in entries:
+            folder = ROOT / entry["path"]
+            with self.subTest(template=entry["id"]):
+                manifest = json.loads((folder / "swarm.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["evals_path"], "evals/scenarios.json")
+                self.assertTrue((folder / manifest["evals_path"]).is_file())
+                for ref in manifest["roster"]:
+                    agent = json.loads((folder / ref["path"]).read_text(encoding="utf-8"))
+                    for field in ["model_config", "model_config2", "model_config3"]:
+                        slot = agent[field]
+                        self.assertEqual(slot["model_id"], slot["modelId"])
+                        self.assertEqual(slot["max_turns"], slot["maxTurns"])
+                    primary = agent["model_config"]
+                    self.assertEqual(primary["system_prompt"], primary["systemPrompt"])
+
     def _run_script(self, script_rel: str, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(ROOT / script_rel), *args],
@@ -161,6 +195,9 @@ class EvalAndCodegenHarnessTests(unittest.TestCase):
             }), encoding="utf-8")
             (tmproot / "mcp_registry.json").write_text(json.dumps({"connectors": []}), encoding="utf-8")
             (tmproot / "index.json").write_text(json.dumps([]), encoding="utf-8")
+            template = tmproot / "field-services" / "demo"
+            template.mkdir(parents=True)
+            (template / "swarm.json").write_text(json.dumps({"roster": [{"id": "planner"}]}), encoding="utf-8")
             (tmproot / "web-builder" / "public").mkdir(parents=True)
             (tmproot / "web-builder" / "public" / "ai-tadpole-catalog.json").write_text("[]", encoding="utf-8")
 
@@ -168,6 +205,7 @@ class EvalAndCodegenHarnessTests(unittest.TestCase):
             check_or_apply_llms_docs(tmproot, apply=True)
             self.assertEqual([], check_or_apply_llms_docs(tmproot, apply=False))
             self.assertIn("demo-ops", (tmproot / "llms-full.txt").read_text(encoding="utf-8"))
+            self.assertIn("agents=1", (tmproot / "llms-full.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ import type {
 } from '../types';
 import { INDUSTRY_MAP } from '../constants';
 import { loadDraft, type SavedDraft } from '../utils/draftStorage';
+import { tryNormalizeId } from '../utils/validation';
 import type { ConfirmDialogOptions } from '../components/Modals/ConfirmDialog';
 import type { ExportHandoffSummary } from '../components/ExportHandoffCard';
 
@@ -101,9 +102,8 @@ export interface SwarmBuilderState {
   dynamicIndustries: typeof INDUSTRY_MAP;
   dynamicRegistry: TemplateItem[];
   isExporting: boolean;
-  exportError: string | null;
+  notice: { tone: 'success' | 'warning' | 'error'; message: string } | null;
   lastExportResult: ExportHandoffSummary | null;
-  draftToast: string | null;
   confirmRequest: ConfirmDialogOptions | null;
 }
 
@@ -202,9 +202,8 @@ export function createInitialState(): SwarmBuilderState {
     dynamicIndustries: INDUSTRY_MAP,
     dynamicRegistry: [],
     isExporting: false,
-    exportError: null,
+    notice: null,
     lastExportResult: null,
-    draftToast: null,
     confirmRequest: null,
   };
 }
@@ -212,13 +211,31 @@ export function createInitialState(): SwarmBuilderState {
 export function swarmReducer(state: SwarmBuilderState, action: Action): SwarmBuilderState {
   switch (action.type) {
     case 'SET_FIELD':
+      if (action.key === 'showTemplatesLibrary' && action.value === false && state.showTemplatesLibrary) {
+        return {
+          ...state, showTemplatesLibrary: false, selectedTemplate: null,
+          loadedSwarmDetails: null, swarmLoadError: null, isLoadingSwarmDetails: false,
+        };
+      }
       return { ...state, [action.key]: action.value };
     case 'UPDATE_COMPANY_INFO':
       return { ...state, companyInfo: resolveUpdater(action.updater, state.companyInfo) };
     case 'UPDATE_AGENTS':
       return { ...state, agents: resolveUpdater(action.updater, state.agents) };
-    case 'UPDATE_WORKFLOWS':
-      return { ...state, workflows: resolveUpdater(action.updater, state.workflows) };
+    case 'UPDATE_WORKFLOWS': {
+      const workflows = resolveUpdater(action.updater, state.workflows);
+      // Only detach assignments for workflows removed or converted to knowledge.
+      const removed = new Set(state.workflows.filter(w => !w.isOkfPlaybook).map(w => tryNormalizeId(w.id)));
+      for (const workflow of workflows) {
+        if (!workflow.isOkfPlaybook) removed.delete(tryNormalizeId(workflow.id));
+      }
+      if (!removed.size) return { ...state, workflows };
+      const agents = state.agents.map(agent => {
+        const remaining = agent.workflows?.filter(id => !removed.has(tryNormalizeId(id)));
+        return remaining?.length === agent.workflows?.length ? agent : { ...agent, workflows: remaining };
+      });
+      return { ...state, workflows, agents };
+    }
     case 'UPDATE_SELECTED_CONNECTORS':
       return { ...state, selectedConnectors: resolveUpdater(action.updater, state.selectedConnectors) };
     case 'UPDATE_MCP_CATALOG':
@@ -228,6 +245,7 @@ export function swarmReducer(state: SwarmBuilderState, action: Action): SwarmBui
         ...state,
         isLoadingSwarmDetails: false,
         savedDraftState: null,
+        notice: null,
         selectedTemplate: null,
         selectedTemplateId: null,
         loadedSwarmDetails: null,

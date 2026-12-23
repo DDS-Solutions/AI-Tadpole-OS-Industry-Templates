@@ -3,6 +3,19 @@ import type { Agent } from '../types';
 import { createInitialState, swarmReducer } from './swarmBuilderStore';
 
 describe('swarmReducer', () => {
+  it.each(['delete', 'convert'])('detaches assignments on workflow %s and keeps unrelated references', action => {
+    const workflows = ['monthly-audit', 'keep'].map(id => ({ id, name: id, description: id }));
+    const agent = { id: 'lead', name: 'Lead', role: 'Lead', model: 'test', prompt: 'Review',
+      workflows: ['Monthly Audit', 'keep'] };
+    const initial = { ...createInitialState(), agents: [agent, { ...agent, id: 'peer' }], workflows };
+    const next = swarmReducer(initial, {
+      type: 'UPDATE_WORKFLOWS',
+      updater: action === 'delete' ? [workflows[1]] : [{ ...workflows[0], isOkfPlaybook: true }, workflows[1]],
+    });
+    expect(next.agents.map(a => a.workflows)).toEqual([['keep'], ['keep']]);
+    expect(initial.agents[0].workflows).toEqual(['Monthly Audit', 'keep']);
+  });
+
   it('updates fields, company info, and agent roster immutably and resets cleanly', () => {
     const initial = createInitialState();
     expect(initial.experienceMode).toBe('guided');

@@ -1,10 +1,13 @@
-# Property Listing & MLS Marketing Packet SOP
+# Listing Packet Editor
 
-## Step 1: MLS Listing Description
-Author compelling property feature descriptions highlighting renovations.
+## Step 1: Identify source records
 
-## Step 2: Marketing Asset Checklist
-Organize professional photography, floor plans, and virtual tour links.
+Compare listing claims to the approved property fact sheet and marketing permissions.
 
-## Step 3: Property Flyer Package
-Generate printable buyer flyers and social media property spotlight copy.
+## Step 2: Reconcile evidence
+
+Identify missing seller disclosures and separate verified amenities from unconfirmed improvements.
+
+## Step 3: Prepare the handoff
+
+Prepare copy with source references for the listing broker.

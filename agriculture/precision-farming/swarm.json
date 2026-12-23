@@ -1,9 +1,9 @@
 {
   "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
-  "name": "Precision Agriculture Swarm",
+  "name": "Precision Farming & Field Records",
   "version": "1.0.0",
   "author": "AgriTech Labs",
-  "description": "Crop yield forecasting, soil health telemetry analysis, and irrigation optimization.",
+  "description": "Review crop yields, sensor data completeness and irrigation logs for farm manager review.",
   "industry": "Agriculture & AgTech",
   "tags": [
     "agriculture",
@@ -36,7 +36,34 @@
       "priority": "normal"
     }
   ],
-  "global_workflows": [],
+  "global_workflows": [
+    "workflows/financial_analyst.md",
+    "workflows/sales_sales_pipeline_analyst.md",
+    "workflows/corporate_training_designer.md"
+  ],
   "id": "agriculture-precision-farming",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Review crop yields, sensor data completeness and irrigation logs for farm manager review. Farm manager approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "financial_analyst_review"
+      ],
+      "approver_role": "Farm manager",
+      "threshold": "Farm manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "finance-finance-financial-analyst"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Farm manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

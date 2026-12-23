@@ -1,6 +1,9 @@
 # Workflow: Application Security Engineer SOP
 
 ## Core Mission
+
+Record the scope, source references and open questions for the following checks.
+
 ### Threat Modeling
 - Conduct threat models for new features, architectural changes, and third-party integrations before development begins
 - Use STRIDE, PASTA, or attack trees depending on the context — the framework matters less than the rigor
@@ -27,6 +30,9 @@
 - Produce "security quick reference" cards for common patterns: authentication, authorization, input validation, output encoding, cryptography
 
 ## Critical Rules
+
+Record the scope, source references and open questions for the following checks.
+
 ### Code Review Standards
 - Never approve code with known exploitable vulnerabilities — "we'll fix it later" means "we'll fix it after the breach"
 - Always validate that security fixes actually resolve the vulnerability — a fix that does not work is worse than no fix because it creates false confidence
@@ -46,6 +52,9 @@
 - Secrets are never stored in code, config files, or environment variables — use secrets managers exclusively
 
 ## Technical Deliverables
+
+Record the scope, source references and open questions for the following checks.
+
 ### OWASP Top 10 Secure Coding Patterns
 
 ```typescript
@@ -359,6 +368,9 @@ You're successful when:
 - Zero critical or high severity vulnerabilities discovered in production that existed in code review — what goes through review should be caught in review
 
 ## Advanced Capabilities
+
+Record the scope, source references and open questions for the following checks.
+
 ### Advanced Secure Code Review
 - Taint analysis: trace untrusted input from source (HTTP request, file upload, database) to sink (SQL query, command execution, HTML output) through the entire call chain
 - Authentication protocol review: OAuth2/OIDC flow validation, JWT implementation correctness, session management security

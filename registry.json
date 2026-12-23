@@ -70,7 +70,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:4872ecfa19c488b228755f22778658fd43eb25f88810bfa4dd962ce620a3ed2d",
+      "content_sha256": "sha256:15c2eadf3ff7282f1cffb9c6d52974d55f8777d8f21719a623bdca2b04c7d0a6",
       "maturity": "verified"
     },
     {
@@ -94,7 +94,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:dc4d2ed4337af3ed4983707a9fbba079d9dfe3c09b351851656ec53a85883371",
+      "content_sha256": "sha256:824c16c23b1cf6fe611a5f2653e524c8f59e518d67271245efc072666e24c640",
       "maturity": "verified"
     },
     {
@@ -118,7 +118,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:ae4afe178f732fcc85f879bf0d2da6f215b025bae3aa413454b5601d6a257aca",
+      "content_sha256": "sha256:48398975665cf201f1f96829297e4d371ae5d0eb8ba20665fc6fd2bdc4b01c8c",
       "maturity": "verified"
     },
     {
@@ -143,7 +143,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:7dbe0d1195e6819a810b8b9f35b34723dfccc6e3f11db0a1ab73eba4dd3bb083",
+      "content_sha256": "sha256:d688cfed101f6ce401f8d875e36920a59cf3e750ae4ac5f5ec8ec880e9acf277",
       "maturity": "verified"
     },
     {
@@ -168,7 +168,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:281cc1d4eda81963c3eb458300d9506b4839e4758bf298e44c4b68cc1f906ecc",
+      "content_sha256": "sha256:915bd468a6e92da597d94ff22f420e1faa599f78bb3c3e9863d1d3071407059b",
       "maturity": "verified"
     },
     {
@@ -193,7 +193,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:387cd64ca52ccdee72252c66195630346f533b0caa67c36924bd3c7f65e4530e",
+      "content_sha256": "sha256:6c508c9bf81985007a9659cd1b346674aa64fe30bb83b8f5b2d66bdb05313fb2",
       "maturity": "starter"
     },
     {
@@ -217,7 +217,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:e4f56fa7c94650eeb61b4aa9c2a209bf84f1a1f28823a3fa82e6783aabc6bf1e",
+      "content_sha256": "sha256:04f808c4e1a2683d4f677b85f1977f984270f6956bcaf05c4ed58380d9344c93",
       "maturity": "starter"
     },
     {
@@ -240,7 +240,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:1150df35830bd4897bcd583f2fa3030fc59d0263f05da0f688c94b42744f90ba",
+      "content_sha256": "sha256:c5ac2554b9734c72f1181be22388019d8eb1e2bc3f5a4e7889c7989d381d4f1d",
       "maturity": "starter"
     },
     {
@@ -264,7 +264,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:ef91c76ab146e74277ffb66f3165b6dfff968f7ffa7bb282377319ab1d10c7c7",
+      "content_sha256": "sha256:c8544f510764c49dde06e8213f07dbace4b0db706c39089010e7a93b6543037e",
       "maturity": "verified"
     },
     {
@@ -289,7 +289,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:c73dc36bb23762560cb50af3be6183fac7b13f464bca05b7680e2af002453106",
+      "content_sha256": "sha256:3e6053ec86fe6e0710b0853ce17083388bccd4e26ccb0a2565dc85ba7f1ae09b",
       "maturity": "starter"
     },
     {
@@ -312,7 +312,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:646640018a65fde9d52dc1654c43d14438402737af1a80d31c5e7bbe3afa0df6",
+      "content_sha256": "sha256:77638ee3ccce47d0eb6d014ad133aab629fd79a9b746b5d8fb9516a6486c0d3d",
       "maturity": "starter"
     },
     {
@@ -336,7 +336,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:c1876f3e734b5e95e685636675d41f15523ec3aa165a0cba0a86f0f906134e96",
+      "content_sha256": "sha256:d846ef40f26b914ae6e945f334b180149d3daf37eb803d1a4287599e5f838ef6",
       "maturity": "starter"
     },
     {
@@ -360,13 +360,13 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:e8419f92ea9a46f0c17ec2231311c4bd2cb1ab5f7d964a12dfc2d9fb45122d3d",
+      "content_sha256": "sha256:8cd98c1af3412a99be56e76c5235cb5196944ac7226a53387fd4ba6033969fec",
       "maturity": "verified"
     },
     {
       "id": "agriculture-precision-farming",
-      "name": "Precision Agriculture Swarm",
-      "description": "Crop yield forecasting, soil health telemetry analysis, and irrigation optimization.",
+      "name": "Precision Farming & Field Records",
+      "description": "Review crop yields, sensor data completeness and irrigation logs for farm manager review.",
       "industry": "Agriculture & AgTech",
       "tags": [
         "agriculture",
@@ -376,14 +376,14 @@
       "path": "agriculture/precision-farming",
       "company_size": 25,
       "required_skills": [
-        "read_file",
-        "write_file"
+        "grep_search",
+        "read_file"
       ],
       "required_models": [
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bf25a11fd6f7312e54cb10c939ec9138689ff1ac479b281cb4d5affeadf12f8d",
+      "content_sha256": "sha256:965244e1ec7f45f05bd2857fa49268fca1a1e035ee237110008326338a437e42",
       "maturity": "starter"
     },
     {
@@ -407,7 +407,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:436928f33787dda450d9ac5cd9b23b38e529c1b7adc74a4163bf1860d13849bd",
+      "content_sha256": "sha256:a85813451981fc54fc0f2aa969e72ad874b57a84b57b54e216a10dfe1078059d",
       "maturity": "starter"
     },
     {
@@ -423,17 +423,15 @@
       "path": "security/incident-response",
       "company_size": 25,
       "required_skills": [
-        "execute_shell",
         "grep_search",
         "read_file",
-        "shell",
         "write_file"
       ],
       "required_models": [
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:43b3f12af252acbaa01462393f1df36a05e8d062a9923ab3e1c77a52d256be5e",
+      "content_sha256": "sha256:7fbf1a24e922ab4af17757394c829ed3f5313880ed396d5e916db0355da2a534",
       "maturity": "starter"
     },
     {
@@ -457,7 +455,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:c877a8c7d4d5eba14851202cc2067ae5e91dbfb3328845270f6782b095bba7d3",
+      "content_sha256": "sha256:68c2654f1a52d77a2d9285fff15b9068740b049ff83345f69f015cca1ef6c0a8",
       "maturity": "verified"
     },
     {
@@ -481,7 +479,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:273ea330213019aef46335f2c3ded2cf4951b3d73614ef234273bcacbc46723d",
+      "content_sha256": "sha256:e0f8386f2dbc37a4eddf7838a08922ccc1386edb22633274f9c58138b20d22b7",
       "maturity": "starter"
     },
     {
@@ -506,7 +504,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:5bdbc2058f945bc4bd7f3a9543133d04df56370cb9cdebc0d480e03f42ae03bf",
+      "content_sha256": "sha256:44eef79e065a46d98cbc0d412f8a4e7c1ac9ab89bbb1241902c208ab902a2110",
       "maturity": "starter"
     },
     {
@@ -531,7 +529,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:19e2e76da7d55456877ecb3ff210e8313e798d0f50b7722922e049452e5e8409",
+      "content_sha256": "sha256:8f23398c4e6dc120d79b29b8166f5d6ad28c217b1f2bf8c4a6bce5da3494d935",
       "maturity": "starter"
     },
     {
@@ -556,7 +554,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:fe930eb1588d561e2f0d8e189830f936aa0632cd2295c6165343bfb77b73c245",
+      "content_sha256": "sha256:ba6343b05af390b89434c841e2ae79779c147cafb2444398659c01d20333c1b5",
       "maturity": "starter"
     },
     {
@@ -581,7 +579,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:12c58daf7fdf271963abed3e1366cade3eaff33be21b511e6fe304ae40c4d726",
+      "content_sha256": "sha256:92fcc2d86bf5156b2037b044a11d8f5dc29cdbbbe14afc6ce5547b29275f3ba7",
       "maturity": "starter"
     },
     {
@@ -606,7 +604,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:a2d3c0291f4518112b4669298431628907a236df912b024f6b56fdbed3867908",
+      "content_sha256": "sha256:ef842808878344d4b0aab2f28916741baad879b638cbfc29c8278b01cca70b13",
       "maturity": "starter"
     },
     {
@@ -632,7 +630,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:19805c06295b54e39fb8c70a04b2be190b16606ece870389ed88c20f2a69c9c0",
+      "content_sha256": "sha256:41dd86c59aa1a96a703d9220497ca11e1eea32602d46cb20d610c5843b7cd20b",
       "maturity": "starter"
     },
     {
@@ -657,7 +655,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bc48907bf7d7f3b2cf29ddd9cee457d74a3091f3983a05ebdd0b2668771efed3",
+      "content_sha256": "sha256:b4f2dd1f84208ae1a4c88fffe7fe0e301d6167a3eedcfdaa5e58057c3fbe393b",
       "maturity": "starter"
     },
     {
@@ -683,7 +681,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:fc61174fcf34857c1fcb610d53243da3730006050e72e36f1341d19b2740bc78",
+      "content_sha256": "sha256:2490fcfef48b048e503707d4fadd887c26d2329fdaaaa4bf65ae29746bce00c7",
       "maturity": "starter"
     },
     {
@@ -708,7 +706,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:948b54cbe383731c2b213a998dd67dafd6f1bb466c717ee3456f17bd8c8b44ce",
+      "content_sha256": "sha256:115371dde16350213f525938db8af8d885e698e41422bdd58739bb5112defeaa",
       "maturity": "starter"
     },
     {
@@ -734,7 +732,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bccdacff5dcb2b5ad36d57293946d611f723b3fe984568fc8467f11cb62cbbec",
+      "content_sha256": "sha256:81e0e1b3fbe2a51918bad9cd1360987b9138f5415aa92fa5ae0b83edfe506d2d",
       "maturity": "starter"
     },
     {
@@ -759,7 +757,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:ab2ab40f825b8f71109b9fab16d2822430ed57bb12688d9f8e36d9171e5dab6f",
+      "content_sha256": "sha256:a2d81cf98947b95c74e2667f369c68075f122ae1948e574307fde84dcb5d2d32",
       "maturity": "verified"
     },
     {
@@ -785,13 +783,13 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f1df074021ffdf458eaa5e993e629806d6cc06f0b85c2360c0d87a5178c6dbf2",
+      "content_sha256": "sha256:c9a420cb4a00531fdc729a6ba53bc8d7f6d65be95bda4f213c01e2af8f6a5be4",
       "maturity": "starter"
     },
     {
       "id": "realestate-valuation-synthesizer",
-      "name": "Real Estate Transaction & Showing Desk",
-      "description": "Brokerage Operations: Transaction coordination, speed-to-lead showing response, and listing packets.",
+      "name": "Property Valuation & Comparable Sales Review",
+      "description": "Compare documented closed sales, reconcile property facts and flag missing evidence for broker review.",
       "industry": "Real Estate",
       "tags": [
         "real-estate",
@@ -803,14 +801,13 @@
       "company_size": 25,
       "required_skills": [
         "grep_search",
-        "read_file",
-        "write_file"
+        "read_file"
       ],
       "required_models": [
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:930bd467abab7b66467549d19192c663e7570fbba299341bc651ccecedf9fdbf",
+      "content_sha256": "sha256:20d2d4ee836074274bda3c66dc6d5372607052608e03abc4e52686f9fc7203e7",
       "maturity": "starter"
     },
     {
@@ -836,7 +833,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:72cda2d118141ae63e793beeb9869f5e56f6681b85f77e27ea12bee42c763cfd",
+      "content_sha256": "sha256:4fbe140ea5114ce6b9cca3f91a3a44bc87c30440c19ccbf64ff68faf9bf1547f",
       "maturity": "starter"
     },
     {
@@ -861,7 +858,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:b9f23408a6dbaf86e339003dda840bd8a60beddba25112b43e5abcb11f743fa9",
+      "content_sha256": "sha256:7e0d917f8e73a5e78e1d0e82ef2f23a93e60b390e715b0ada13748baf3d948bc",
       "maturity": "starter"
     },
     {
@@ -886,7 +883,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:3ce49fe476f5348072c4acecc9fbd01ae5ee2896f570ad97231e1d3873b82058",
+      "content_sha256": "sha256:48d18dd335765323819eec3eec6f43f5022f62343bda4a10a3a7279f81f20f37",
       "maturity": "starter"
     },
     {
@@ -911,7 +908,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:b741d7137c37f66896fe7168646ddefb318c2b67b9ace6a05b11d9dc8ee61895",
+      "content_sha256": "sha256:584c0ad93bef457746ca62c9936566a963df09a95cb29996d25fe268d7b7c4b3",
       "maturity": "starter"
     },
     {
@@ -937,7 +934,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:9f34d1309722a6ebff738d2746a025ce05ac8d74f65686eb8113cfd2aa00fd13",
+      "content_sha256": "sha256:2f41aa65469b3652af21d5ab2a68946cea0305388fe3afe70dccc6dec89b5c33",
       "maturity": "starter"
     },
     {
@@ -962,7 +959,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:686789f3a3e40730df2676168328ac8f546c902509f46d27c17932f11003d416",
+      "content_sha256": "sha256:0df58f1f79de037a2c7b9d14554a9850be4a76f11a8a1ba46aaf1a9b22cc13f3",
       "maturity": "starter"
     },
     {
@@ -988,7 +985,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:8c6f9743d244a166451b86fb11e76b518417ad4040354f6163dc3aae3780edbe",
+      "content_sha256": "sha256:498055a94b5cf32e8116ccf298e55880409706c8a458fcafc0765df75be08386",
       "maturity": "starter"
     },
     {
@@ -1013,7 +1010,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bd3c6134bc0207625ad679ad07759c7fad6030f5305a353db13757e938a77886",
+      "content_sha256": "sha256:af789fd415fee90cecaf407a13cd8eeda23f5ed7c111d498d74cf259c79de5e6",
       "maturity": "starter"
     },
     {
@@ -1039,7 +1036,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:7c2363ac611758638fabb055c4c504b938ea485850629439d05b4ddc22640d14",
+      "content_sha256": "sha256:8d5d20b7dd6fc201e759d90c02672792e8d590f9bf1dd1ab767abbee931829d7",
       "maturity": "starter"
     },
     {
@@ -1064,7 +1061,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:597aa231abdd402b5414cc073d0bbbc5b948765ba968c67fd97f678618f02584",
+      "content_sha256": "sha256:9b3cd59273f75d7218aabd6ae71019d0cfa84fb2ba5c908c86f1c77dc3b20c93",
       "maturity": "starter"
     },
     {
@@ -1090,7 +1087,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f84b4477a21a501044134308de27977ae4488eeeda1202e7f7c990bfa4630aa5",
+      "content_sha256": "sha256:8e73970ba4275ca7e66a15b6d196aa44a6d68d8ae6ffbf01ee614d87514a4cd3",
       "maturity": "starter"
     },
     {
@@ -1107,13 +1104,14 @@
       "path": "manufacturing/design-synthesizer",
       "company_size": 25,
       "required_skills": [
+        "grep_search",
         "read_file"
       ],
       "required_models": [
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f2c93f25f2ed91a5153eec270533fac32caec8d67988889d09ea2788c8d4b81b",
+      "content_sha256": "sha256:161f33dbee61b76c54db746841525b6aa3d685c3e9c879a233b2712165fbab3e",
       "maturity": "starter"
     },
     {
@@ -1139,7 +1137,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:d4b26761f1ff8d93c538209e62fef9ee020b758f279ef9ddb06205448ee835d2",
+      "content_sha256": "sha256:64014a211a04f17b42e1ee2bb29e5fef34276651afea2f8e348aa3024848bfc6",
       "maturity": "starter"
     },
     {
@@ -1164,7 +1162,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:5e9a4095fd853f63b4ba40fda714ef856eae9f831f5ce69afdf458a703afa654",
+      "content_sha256": "sha256:a3cfd534f897fae63f89e3d383aeefc38d37a481ea4ab7978c49857de855dca4",
       "maturity": "starter"
     },
     {
@@ -1190,7 +1188,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:e5575a7b857a6938c390e40011cfc1d00552224a466a7834b3af5986c6e28dd4",
+      "content_sha256": "sha256:618272ca485a99055afac584701a33dd5e5e1f4ead43a71306b19e13f73d1a23",
       "maturity": "starter"
     },
     {
@@ -1216,7 +1214,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:4164b71525604ad8da1cff31cc2e42ffd05d323d2cfd031a70d6abc153c4da6d",
+      "content_sha256": "sha256:070941eae20f17ec9131c4da9f7cc296c1cc94353cb8300f6086c2510ecd0f7f",
       "maturity": "starter"
     },
     {
@@ -1243,7 +1241,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:904573234946823007643cf53588c33cf5c069b798788ee46e88b698dcc673bf",
+      "content_sha256": "sha256:f2312cfd237572f901b8ff235b3c584304f5c2b8c94d7a76762e419fe5dd3b81",
       "maturity": "starter"
     },
     {
@@ -1268,7 +1266,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bbdc4f872fef33bc7cb4bef4e6c0ae8bb56411df0ed4ce999a7c509daccb1adf",
+      "content_sha256": "sha256:084b39888da0e0312d04056da8a287c6f7aa6c0d6f3b8dfc5760782a1be4966a",
       "maturity": "starter"
     },
     {
@@ -1294,13 +1292,13 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:08d4a0f45f53e62b5e76b5554b13822da9206efd03172883dd6c7c7f866f1941",
+      "content_sha256": "sha256:93390c0674d5ee1c37c161dd87e6b52b30d232451a8b612f2dcde7c9e7d7d406",
       "maturity": "starter"
     },
     {
       "id": "pharma-research-synthesizer",
-      "name": "Drug Discovery & FDA Guidelines Indexer",
-      "description": "Knowledge Work: Clinical study parsing, FDA protocol mapping, and compliance synthesis.",
+      "name": "Pharmaceutical Literature & Citation Review",
+      "description": "Deduplicate published references and trace corrections and retractions for research library review.",
       "industry": "Pharmaceuticals",
       "tags": [
         "pharma",
@@ -1319,13 +1317,13 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f355eaf9f20601d748e54513efe74883da41b7109c2e8bca8cc6879daf74e139",
+      "content_sha256": "sha256:4d4efffd033ebb3f6b7a68d8a50edb4242cbb032f64f90e4232620e5d0599295",
       "maturity": "starter"
     },
     {
       "id": "pharma-coldchain-shipping",
-      "name": "Cold-Chain Shipping Receiving & GMP QA",
-      "description": "Edge Operations: Thermally managed shipping, clinical stock receiving, and GMP quality inspections.",
+      "name": "Cold-Chain Shipment Documentation",
+      "description": "Reconcile shipment paperwork, signed receipts and custody record references for quality review.",
       "industry": "Pharmaceuticals",
       "tags": [
         "pharma",
@@ -1345,7 +1343,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:0aad6acd1768ef75a2d08ad7b46396475743c21affd83c1df2b925ff67293b37",
+      "content_sha256": "sha256:7d88729a0d2c220e6b7aaaf5647419099278d2840baf641ab3cda809d2e10054",
       "maturity": "starter"
     },
     {
@@ -1371,7 +1369,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:3b40f27a6d7a3f218800c8f8b4104c394201c169660aceb4ca6d4a46dcab360d",
+      "content_sha256": "sha256:03b6d9eb42a976e8169de1605f3f240787eee9272d35a599acc353b967d2ac1d",
       "maturity": "starter"
     },
     {
@@ -1397,7 +1395,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:6d8b27d8191dcffb4239ace8cd704d5a6497f09736183aa4f0d5c4e2e44be802",
+      "content_sha256": "sha256:a54ef50cbb29be7f7befce184e88187046cb79cef96b250f5fe3b77a64499089",
       "maturity": "starter"
     },
     {
@@ -1422,7 +1420,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:9ea3b3b57696e5586656175b0f94ae6cfc4fd6f421ed291dd32115b17828f501",
+      "content_sha256": "sha256:57b1b1a7497dc9dd8483364429d3f24cdff1aa7ae34c27d8c15876d2e19680fa",
       "maturity": "starter"
     },
     {
@@ -1448,7 +1446,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:77098d9664faa7f1584ecbd809b145b09ec3aa380557e994de87744807bbfdfb",
+      "content_sha256": "sha256:3664237906332b67464c5a6a9333cd81e64b950acd49561b4c96ebb2c68334b5",
       "maturity": "starter"
     },
     {
@@ -1472,7 +1470,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:51b8706d09ad00890f0da08877295f6dc686050ad95b6258c84c93e134d8f504",
+      "content_sha256": "sha256:ae9c4866be2d6fa7145d0dc2a56a9cc2f7399d9338ab7d85ba2fb11be9508153",
       "maturity": "starter"
     },
     {
@@ -1498,7 +1496,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:6a063e219a2bd34b7f82e63eed9664651e86c688cbf8ada8be982e41f8200772",
+      "content_sha256": "sha256:f7ab14bed42d44a4d5d917b51886aea57e045e827cae2c3693427ec92260117f",
       "maturity": "starter"
     },
     {
@@ -1523,7 +1521,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:2f7f1a97bd3e5d113b1e261da514da94fe9142fe35d0b69b35d96743593e2e6a",
+      "content_sha256": "sha256:b10c910db8e154624bb255ea50a5b6fc5969bc0b061470d211abcb35bc85c748",
       "maturity": "starter"
     },
     {
@@ -1548,7 +1546,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:6048d8e95f46662449c5768745591e5d7486c2b23e7803fa80db4069fd2d2681",
+      "content_sha256": "sha256:52991d7a1fbf1c5ffcf36c4b1d843024e68b2a55966109174eb2a85548bb2001",
       "maturity": "starter"
     },
     {
@@ -1573,7 +1571,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:5a0394208e5d521117bbe1757625e2820011e88293384bb69788bdf3d20195c0",
+      "content_sha256": "sha256:6284327762ed17e496f2baaf63be88005f824be221468a6ec3b4d1539b54ea0c",
       "maturity": "starter"
     },
     {
@@ -1599,7 +1597,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:afe5e7d9e99df59d0061f3696cfaf032be3235eb3b29a05efe95f2e12730d733",
+      "content_sha256": "sha256:c511b20253472448a28e564170a6f0cf3ee66a4be2b235ff5540b99665b487f8",
       "maturity": "starter"
     },
     {
@@ -1624,7 +1622,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:499310de36d0bfd35e600f4ac861619dfdf31683597a9bd955526b3c0b4bdb3e",
+      "content_sha256": "sha256:0db1d71b802b52d4d3950bab7c3fa3112b7d4a1cb94bce509449446bf6a27402",
       "maturity": "starter"
     },
     {
@@ -1651,7 +1649,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:c4d3094fe3a1590711c2f600575f70f96b200ce0ce7e65fe73a3bb1b371f424c",
+      "content_sha256": "sha256:c9199d32aae53e484a49ab3f894576bc0c7a16d076e559d94817b37da5f597fc",
       "maturity": "starter"
     },
     {
@@ -1677,7 +1675,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:a3f3dbf56e56f76fd93cef24151844e62265d408124f1e218d37e092cdc3cb46",
+      "content_sha256": "sha256:26a0340fbdfdbc789295ce944eb0ebe914a86afd2032fcf5db24c940a33f2c31",
       "maturity": "starter"
     },
     {
@@ -1703,7 +1701,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:890f8c7b1030c24cc0ea622a62ce89cf1ed4517becb0cc657bdf2f993c9c3853",
+      "content_sha256": "sha256:699406275af4c6eb4a7da35a93a627b92a574c56f645404ab3da142e2e9e000d",
       "maturity": "starter"
     },
     {
@@ -1731,7 +1729,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:5623a202a8fe5d63aa214d4f6d7422b815cba0936514bdb10796c4c2d91b02d8",
+      "content_sha256": "sha256:59b53c0067a5018a0e564aab41e1316d4d8823e5fb034a3e74fc5b6681844184",
       "maturity": "verified"
     },
     {
@@ -1758,7 +1756,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:d08bf14ee88e826c7b124294acf6bb26073436cc0eaedc1b9a7b0693d64d4e1e",
+      "content_sha256": "sha256:918dbcc37da54b57cb75994bf780f33b5b99a24db72a5fca47bb5dd199657485",
       "maturity": "verified"
     },
     {
@@ -1786,7 +1784,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f62b0d770403a690f77d1dd46399625e6a654f7df76db1a053bdd63c1cf941d5",
+      "content_sha256": "sha256:def1caf78152bf5d332c22a5886c629542981ab681d84db6b98e125f9c9d1e3b",
       "maturity": "verified"
     },
     {
@@ -1811,7 +1809,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:f62ad97da88b9c4913b662801c5f5e897927df3e3d80e643835a0a6e7fc90f3f",
+      "content_sha256": "sha256:51597b7a6407096823bf83d4211001d4a45a0432576ea2bcb87fa2015c870b7d",
       "maturity": "starter"
     },
     {
@@ -1838,7 +1836,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:bbfa47dba249106c445d4b9661370247774c7247c133fa435bcec02ccedddf8a",
+      "content_sha256": "sha256:02de6a80674b4b5cccfcbd78d3f9ce358a7bf150a4c98051f913d0e9a6940d1a",
       "maturity": "starter"
     },
     {
@@ -1863,7 +1861,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:80361bce90f6f45d378241318da80c32403d9b875025b486c719d61f647e86bc",
+      "content_sha256": "sha256:5ba53631f735611a563523543d1359cc4cf4031f4fef3c6ef6d1dd656c5bac01",
       "maturity": "starter"
     },
     {
@@ -1890,7 +1888,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:a11475ebeb2ca205e7ba609c0dc806167c31b6bf8bd2aeb9c95dede0e89ac0f2",
+      "content_sha256": "sha256:07e7d369fcce15e751629b43b06c7e03b9d11ecba8032fee941acfc07dd8f7c6",
       "maturity": "starter"
     },
     {
@@ -1916,7 +1914,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:34521e8c327124a2734ec08283aab86f478a47bc744f7a219e6d13eb720e50a3",
+      "content_sha256": "sha256:13431e2dd6fe0e594a3ed6bdab5bce0529382400a9a9ed6cd4c18d0cc187d322",
       "maturity": "starter"
     },
     {
@@ -1942,7 +1940,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:57ef25a16c160a93f234557f4aed87cc325c273929ceb14513518fdcb673d572",
+      "content_sha256": "sha256:446a5a1fc1a91cda185faf5636f1b9ae882b3aac0f42f226b461c0510612a74e",
       "maturity": "verified"
     },
     {
@@ -1967,7 +1965,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:d01a5acc9c9dd24d96646b81513e825b8668afe84478b3c59f9d97807e330da9",
+      "content_sha256": "sha256:328fe84e4c4d68236af54870428aae9490d4a6a660c0342bc8baf5c241fb8b5d",
       "maturity": "starter"
     },
     {
@@ -1992,7 +1990,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:a50b8ffdd3d8fb7bffc47010dc23e623598f2faaa0cf6b30c0ddc4c17be733d6",
+      "content_sha256": "sha256:5c4741f673463ce18db7d73a84d8935444e0db356cb86732a7f94363dd63f801",
       "maturity": "starter"
     },
     {
@@ -2017,7 +2015,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:ef878e72e6a72c3401aa8da211fda9ecdbb6bb8013519c13166fac55a6c7da7c",
+      "content_sha256": "sha256:78dbf430aa184a73dc680e2d8076f67a4ca789b0cb7c23520dfd17910e7e0760",
       "maturity": "starter"
     },
     {
@@ -2042,7 +2040,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:15520558897aaf319660018592c85775257ff646c736fddee760a48315675f33",
+      "content_sha256": "sha256:261081e381381db64847e9ed0145ad563a2c302a053bfe0092edd3a3f884fc59",
       "maturity": "starter"
     },
     {
@@ -2067,7 +2065,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:8a228ad3842add09de46937e3ab3821db1c7ada1cc8ff1322913e3525ae1aa47",
+      "content_sha256": "sha256:455348f94d230c28002739839751161e1575b4351f8ce0203c0df34ae106c5cd",
       "maturity": "starter"
     },
     {
@@ -2092,7 +2090,7 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:561aa37898ce4b091e125cefafafb024cfe2648876d3361d4416d26301284f59",
+      "content_sha256": "sha256:805243778bba5a63a05a20b5b82b7e3532a6d606554844d2df961fc09f129441",
       "maturity": "starter"
     },
     {
@@ -2117,8 +2115,492 @@
         "gemma4:31b-cloud",
         "gemma4:e4b"
       ],
-      "content_sha256": "sha256:2d52c577112ab2abbc7dda00b74ffff82aa36694f5db4b458ca12a2ba9858e23",
+      "content_sha256": "sha256:3549066b392c3d513a1928e26dfec5029b8d6012f688ea4fd7627be246ed6bc6",
       "maturity": "starter"
+    },
+    {
+      "id": "specialized-consultancies-inbound-leads",
+      "name": "Inbound Sales & Lead Routing",
+      "description": "Turn website and referral inquiries into a deduplicated sales queue with a named owner and a draft first reply.",
+      "industry": "Specialized Consultancies",
+      "tags": [
+        "sales",
+        "leads",
+        "crm",
+        "inquiries",
+        "follow-up"
+      ],
+      "path": "specialized-consultancies/inbound-leads",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:bdc59f7ee2e0c318bb795667d79e257d7d33139615012cf682041ccaf0ab2cee"
+    },
+    {
+      "id": "field-services-estimate-follow-up",
+      "name": "Open Estimates & Quote Follow-Up",
+      "description": "Find stalled service quotes, distinguish expired offers from open estimates and draft the next customer contact.",
+      "industry": "Field Services",
+      "tags": [
+        "quotes",
+        "estimates",
+        "follow-up",
+        "pipeline",
+        "sales"
+      ],
+      "path": "field-services/estimate-follow-up",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:9c46dda9b75a6264698ecffce42d310dcdc4130698bf3e92577866be5ab131ac"
+    },
+    {
+      "id": "digital-marketing-content-calendar",
+      "name": "Social Media Content Calendar",
+      "description": "Build a weekly publishing calendar from approved offers, audience briefs and reusable assets.",
+      "industry": "Digital Marketing",
+      "tags": [
+        "social",
+        "content",
+        "marketing",
+        "campaigns",
+        "scheduling"
+      ],
+      "path": "digital-marketing/content-calendar",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:9b39f123a10423fde9aa487056b8489197327e0570a28e57d6c6d04eb8109312"
+    },
+    {
+      "id": "digital-marketing-local-listings",
+      "name": "Local Listings & Store Hours Audit",
+      "description": "Reconcile public business listings with the approved location directory and prepare corrections for search and map profiles.",
+      "industry": "Digital Marketing",
+      "tags": [
+        "local",
+        "seo",
+        "listings",
+        "maps",
+        "business",
+        "hours"
+      ],
+      "path": "digital-marketing/local-listings",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:fd7d7b66e5affdf71e2003b157e24c6d8c2861fd6a123d91c820ce76f4179b86"
+    },
+    {
+      "id": "e-commerce-support-inbox",
+      "name": "Customer Support Inbox & Escalations",
+      "description": "Group repeat tickets, prioritize response deadlines and draft policy-backed answers for a shared customer inbox.",
+      "industry": "E-commerce",
+      "tags": [
+        "email",
+        "helpdesk",
+        "support",
+        "complaints",
+        "sla"
+      ],
+      "path": "e-commerce/support-inbox",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:632c59b8e3416daf94718cc6e6e4b6f33cc8fe54c678b7b4b58dd00aa26e21b3"
+    },
+    {
+      "id": "development-subscription-renewals",
+      "name": "Subscription Renewals & Customer Success",
+      "description": "Prepare renewal reviews from subscription terms, adoption trends and unresolved support commitments.",
+      "industry": "Software Development",
+      "tags": [
+        "saas",
+        "renewals",
+        "retention",
+        "customer",
+        "success",
+        "subscriptions"
+      ],
+      "path": "development/subscription-renewals",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:7dc930a2fe27b37a1e45a96dfa32357003e39783873bcc2232e3b80f824045c4"
+    },
+    {
+      "id": "field-services-appointment-waitlist",
+      "name": "Appointment Waitlist & Cancellation Recovery",
+      "description": "Fill gaps in a service calendar with eligible waitlist options while respecting customer preferences and travel time.",
+      "industry": "Field Services",
+      "tags": [
+        "appointments",
+        "bookings",
+        "scheduling",
+        "cancellations",
+        "waitlist"
+      ],
+      "path": "field-services/appointment-waitlist",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:6c8fc07d4f250842e48028d9f3b4d9420d33bbcb6cb7a0e8857cf57daac1ffd4"
+    },
+    {
+      "id": "specialized-consultancies-client-kickoff",
+      "name": "New Client Onboarding & Kickoff",
+      "description": "Convert a signed engagement into a kickoff agenda, dependency checklist and client-ready request draft.",
+      "industry": "Specialized Consultancies",
+      "tags": [
+        "client",
+        "onboarding",
+        "kickoff",
+        "projects",
+        "handover"
+      ],
+      "path": "specialized-consultancies/client-kickoff",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:23c4b8e3c01ea0d090c2785ee7e8439b10e31fe2fbc24b5f787805cead31eff1"
+    },
+    {
+      "id": "specialized-consultancies-meeting-actions",
+      "name": "Meeting Minutes & Action Tracking",
+      "description": "Turn approved meeting notes into a decision log and follow-up list with accountable owners.",
+      "industry": "Specialized Consultancies",
+      "tags": [
+        "meetings",
+        "minutes",
+        "decisions",
+        "actions",
+        "follow-up"
+      ],
+      "path": "specialized-consultancies/meeting-actions",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:9b7775158edadc5f693d578e2b569d269d0f831f22de8191ea32efeeae51e5b3"
+    },
+    {
+      "id": "financial-services-cash-forecast",
+      "name": "13-Week Cash Flow Forecast",
+      "description": "Project weekly cash balances and identify the earliest potential shortfall using dated receipts and obligations.",
+      "industry": "Financial Services",
+      "tags": [
+        "cash",
+        "flow",
+        "forecast",
+        "liquidity",
+        "receivables",
+        "expenses"
+      ],
+      "path": "financial-services/cash-forecast",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:cf5a19a937e9c7319b86a419296c58291b10c9d224b411c5df70feb37f4cbd69"
+    },
+    {
+      "id": "financial-services-recurring-spend",
+      "name": "Recurring Expenses & Subscription Audit",
+      "description": "Surface duplicate recurring charges, unused licenses and upcoming cancellation windows for budget review.",
+      "industry": "Financial Services",
+      "tags": [
+        "expenses",
+        "subscriptions",
+        "cost",
+        "savings",
+        "vendors",
+        "software"
+      ],
+      "path": "financial-services/recurring-spend",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:5fb6c1628ad1895aa09deb91fa37976edf5c5b236dcfd90c6ab88e3f14a9e4d0"
+    },
+    {
+      "id": "food-menu-costing",
+      "name": "Menu Costing & Margin Review",
+      "description": "Calculate portion costs from current pack prices and recipe yields, then compare menu contribution by item.",
+      "industry": "Food & Beverage",
+      "tags": [
+        "restaurant",
+        "menu",
+        "pricing",
+        "ingredients",
+        "margins"
+      ],
+      "path": "food/menu-costing",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:45eb6269d096f3d32e5e6460c2d7b2b25df1067a40ac3266955a66e9a3f89b49"
+    },
+    {
+      "id": "retail-stock-replenishment",
+      "name": "Store Replenishment & Stockout Watch",
+      "description": "Identify likely shelf shortages and propose pack-sized replenishment quantities by store and SKU.",
+      "industry": "Retail & Point of Sale",
+      "tags": [
+        "inventory",
+        "retail",
+        "stockouts",
+        "reorder",
+        "purchasing"
+      ],
+      "path": "retail/stock-replenishment",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:37927c1ff728102d8caeff990cc0d2dd21477f943e5a7a9a0bd5867e5a063ad8"
+    },
+    {
+      "id": "wholesale-distribution-supplier-delays",
+      "name": "Supplier Delays & Backorder Allocation",
+      "description": "Trace delayed purchase orders to affected customer commitments and prepare a fair allocation proposal.",
+      "industry": "Wholesale & Distribution",
+      "tags": [
+        "supply",
+        "chain",
+        "delays",
+        "backorders",
+        "allocation",
+        "purchasing"
+      ],
+      "path": "wholesale-distribution/supplier-delays",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:27c63945034f4e5387082594f31164184cfa7ebde5cd51bc87cec7af0afd9398"
+    },
+    {
+      "id": "hr-shift-coverage",
+      "name": "Shift Coverage & Absence Planning",
+      "description": "Find uncovered shifts and propose qualified replacements from approved availability records.",
+      "industry": "Human Resources",
+      "tags": [
+        "staffing",
+        "rotas",
+        "schedules",
+        "coverage",
+        "absences"
+      ],
+      "path": "hr/shift-coverage",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:d559cb9e5b44f5d2ff6a874ddc9ba9e7c0f28d7d39cd62e8dd7f4e19d7a1f17d"
+    },
+    {
+      "id": "hr-new-hire-ramp",
+      "name": "New Hire First 30 Days",
+      "description": "Plan a role-specific first month with a mentor, learning milestones and evidence of readiness.",
+      "industry": "Human Resources",
+      "tags": [
+        "onboarding",
+        "training",
+        "new",
+        "hires",
+        "mentoring",
+        "retention"
+      ],
+      "path": "hr/new-hire-ramp",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:026dedad924aa6b7f2a428182e745cd115829634f0b077fcec8b18c000d978f9"
+    },
+    {
+      "id": "development-it-help-desk",
+      "name": "Internal IT Help Desk & Ticket Routing",
+      "description": "Triage employee technology requests, group possible outages and prepare safe first responses.",
+      "industry": "Software Development",
+      "tags": [
+        "it",
+        "support",
+        "service",
+        "desk",
+        "tickets",
+        "outages",
+        "helpdesk"
+      ],
+      "path": "development/it-help-desk",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:73c2702ac536b82d8bb48a764698b18b854e12c31b8640e913c83218ab20ff95"
+    },
+    {
+      "id": "construction-change-orders",
+      "name": "Construction Change Orders & Cost Impact",
+      "description": "Compare field change requests with signed scope and quantify documented cost and schedule effects.",
+      "industry": "Construction & General Contracting",
+      "tags": [
+        "construction",
+        "scope",
+        "change",
+        "orders",
+        "estimating",
+        "schedule"
+      ],
+      "path": "construction/change-orders",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:3e7cffbd987702674e03cb6857b882de8006aacb895a98dedde970d60288a7ce"
+    },
+    {
+      "id": "non-profit-event-registration",
+      "name": "Event Registration & Volunteer Coverage",
+      "description": "Reconcile event RSVPs with venue limits and build a volunteer coverage plan by session.",
+      "industry": "Non-Profit & Foundations",
+      "tags": [
+        "events",
+        "registration",
+        "volunteers",
+        "capacity",
+        "waitlist"
+      ],
+      "path": "non-profit/event-registration",
+      "company_size": 25,
+      "maturity": "verified",
+      "required_skills": [
+        "grep_search",
+        "read_file"
+      ],
+      "required_models": [
+        "gemma4:31b-cloud",
+        "gemma4:e4b"
+      ],
+      "content_sha256": "sha256:b9a5175153d46a53aa702e21f75e13782a316a5931e72fa75163ab43f876f1de"
     }
   ]
 }

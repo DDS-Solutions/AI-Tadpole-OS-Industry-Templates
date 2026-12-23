@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "digital-marketing-content-calendar",
+  "name": "Social Media Content Calendar",
+  "description": "Build a weekly publishing calendar from approved offers, audience briefs and reusable assets.",
+  "industry": "Digital Marketing",
+  "tags": [
+    "social",
+    "content",
+    "marketing",
+    "campaigns",
+    "scheduling"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Build a weekly publishing calendar from approved offers, audience briefs and reusable assets. Marketing editor approval is required before anyone can publish a post or commit campaign spend.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "content-calendar-lead",
+      "path": "agents/content-calendar-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "content-calendar-analyst",
+      "path": "agents/content-calendar-analyst.json",
+      "supervisor": "content-calendar-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "content-calendar-reviewer",
+      "path": "agents/content-calendar-reviewer.json",
+      "supervisor": "content-calendar-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "content-calendar-lead",
+    "content-calendar-analyst",
+    "content-calendar-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/content_calendar.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "content_calendar_brief"
+      ],
+      "approver_role": "Marketing editor",
+      "threshold": "Marketing editor approval is required before anyone can publish a post or commit campaign spend.",
+      "gate_agent": "content-calendar-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Marketing editor approval is required before anyone can publish a post or commit campaign spend."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

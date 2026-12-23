@@ -43,5 +43,34 @@
     "finance-ar-collections-specialist"
   ],
   "id": "ecommerce-dispatch-qa",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "E-Commerce: Warehouse packing verification, return order logistics, and wholesale AR aging. Returns supervisor approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/warehouse_returns.md",
+    "workflows/packaging_qa.md",
+    "workflows/wholesale_collections.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "warehouse_returns_review"
+      ],
+      "approver_role": "Returns supervisor",
+      "threshold": "Returns supervisor approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "support-returns-wismo-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Returns supervisor approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

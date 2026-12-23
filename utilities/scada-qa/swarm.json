@@ -44,5 +44,34 @@
     "infrastructure-backup-restore-clerk"
   ],
   "id": "utilities-scada-qa",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Utilities Operations: SCADA access compliance, backup restore drills, and equipment PM. Utility compliance manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/nerc_cip_compliance.md",
+    "workflows/scada_sensor_pm.md",
+    "workflows/scada_disaster_recovery.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "nerc_cip_compliance_review"
+      ],
+      "approver_role": "Utility compliance manager",
+      "threshold": "Utility compliance manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "security-security-compliance-auditor"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Utility compliance manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

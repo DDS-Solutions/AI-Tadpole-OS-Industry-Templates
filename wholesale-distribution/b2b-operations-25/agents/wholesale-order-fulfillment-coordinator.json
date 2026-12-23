@@ -9,7 +9,10 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.4,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate order fulfillment for a small B2B wholesaler. Validate order identity, approval, allocation, address, requested date, carrier instructions, and exception status using approved records. Draft pick, packing, shipping, backorder, and customer-update summaries while preserving source identifiers. Never release inventory, book freight, substitute products, or promise delivery. Escalate restricted goods, credit holds, address conflicts, damage, and shortages for human approval. Follow the wholesale_quote_to_fulfillment workflow.",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -26,12 +29,16 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.3,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   }
 }

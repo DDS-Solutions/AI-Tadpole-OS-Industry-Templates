@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "development-subscription-renewals",
+  "name": "Subscription Renewals & Customer Success",
+  "description": "Prepare renewal reviews from subscription terms, adoption trends and unresolved support commitments.",
+  "industry": "Software Development",
+  "tags": [
+    "saas",
+    "renewals",
+    "retention",
+    "customer",
+    "success",
+    "subscriptions"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Prepare renewal reviews from subscription terms, adoption trends and unresolved support commitments. Account director approval is required before anyone can renew service, change pricing or send terms.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "subscription-renewals-lead",
+      "path": "agents/subscription-renewals-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "subscription-renewals-analyst",
+      "path": "agents/subscription-renewals-analyst.json",
+      "supervisor": "subscription-renewals-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "subscription-renewals-reviewer",
+      "path": "agents/subscription-renewals-reviewer.json",
+      "supervisor": "subscription-renewals-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "subscription-renewals-lead",
+    "subscription-renewals-analyst",
+    "subscription-renewals-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/subscription_renewals.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "subscription_renewals_brief"
+      ],
+      "approver_role": "Account director",
+      "threshold": "Account director approval is required before anyone can renew service, change pricing or send terms.",
+      "gate_agent": "subscription-renewals-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Account director approval is required before anyone can renew service, change pricing or send terms."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

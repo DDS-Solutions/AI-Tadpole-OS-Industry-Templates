@@ -43,5 +43,33 @@
     "veterinary-surgery-recovery-coordinator"
   ],
   "id": "veterinary-clinic-patient-triage",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Veterinary Practice: Patient check-in triage, rabies vaccination records verification, prescription refill prep, and surgical prep checklists. Veterinary clinician approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/patient_checkin_triage.md",
+    "workflows/prescription_vaccine_audit.md",
+    "workflows/surgical_prep_discharge.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "patient_checkin_triage_review"
+      ],
+      "approver_role": "Veterinary clinician",
+      "threshold": "Veterinary clinician approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "veterinary-patient-intake-triage-assistant"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Veterinary clinician approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate clinical trial protocol screening, study visit tracking, and adverse event documentation under ICH-GCP E6(R2). Never make unverified medical eligibility determinations, omit safety timestamps, or submit AE/SAE logs without Principal Investigator sign-off. Follow clinical_trial_protocol. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,38 +42,79 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["study_id", "protocol_version", "action_type"],
+    "required": [
+      "study_id",
+      "protocol_version",
+      "action_type"
+    ],
     "properties": {
-      "study_id": { "type": "string" },
-      "protocol_version": { "type": "string" },
-      "action_type": { "type": "string", "enum": ["eligibility_map", "visit_schedule", "adverse_event_intake"] },
-      "subject_code": { "type": "string" }
+      "study_id": {
+        "type": "string"
+      },
+      "protocol_version": {
+        "type": "string"
+      },
+      "action_type": {
+        "type": "string",
+        "enum": [
+          "eligibility_map",
+          "visit_schedule",
+          "adverse_event_intake"
+        ]
+      },
+      "subject_code": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["protocol_refs", "safety_escalations", "packet_path"],
+      "required": [
+        "protocol_refs",
+        "safety_escalations",
+        "packet_path"
+      ],
       "properties": {
-        "protocol_refs": { "type": "array", "items": { "type": "string" } },
-        "safety_escalations": { "type": "array", "items": { "type": "string" } },
-        "packet_path": { "type": "string" }
+        "protocol_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "safety_escalations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packet_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["adverse_event_report", "eligibility_determination"],
+      "applies_to": [
+        "adverse_event_report",
+        "eligibility_determination"
+      ],
       "approver_role": "Principal Investigator",
       "threshold": "Every SAE/SUSAR flag and subject enrollment checklist"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate clinical trial protocol screening, study visit tracking, and adverse event documentation under ICH-GCP E6(R2). Never make unverified medical eligibility determinations, omit safety timestamps, or submit AE/SAE logs without Principal Investigator sign-off. Follow clinical_trial_protocol.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }
-

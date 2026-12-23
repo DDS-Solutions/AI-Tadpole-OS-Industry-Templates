@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate multi-site smart factory synchronization across digital twin simulations, MES schedules, and ERP Bills of Materials. Never approve autonomous PLC writes, bypass lockout/tagout safety checks, or push unverified BOM revisions to production ERP without Plant Manager and Controls Engineer sign-off. Follow smart_factory_sync. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,37 +42,78 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["plant_id", "eco_id", "sync_scope"],
+    "required": [
+      "plant_id",
+      "eco_id",
+      "sync_scope"
+    ],
     "properties": {
-      "plant_id": { "type": "string" },
-      "eco_id": { "type": "string" },
-      "sync_scope": { "type": "string", "enum": ["bom_sync", "line_changeover", "oee_variance"] }
+      "plant_id": {
+        "type": "string"
+      },
+      "eco_id": {
+        "type": "string"
+      },
+      "sync_scope": {
+        "type": "string",
+        "enum": [
+          "bom_sync",
+          "line_changeover",
+          "oee_variance"
+        ]
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["simulation_status", "safety_clearances", "change_packet_path"],
+      "required": [
+        "simulation_status",
+        "safety_clearances",
+        "change_packet_path"
+      ],
       "properties": {
-        "simulation_status": { "type": "string", "enum": ["pass_pending_approval", "hold_variance", "blocked_safety"] },
-        "safety_clearances": { "type": "array", "items": { "type": "string" } },
-        "change_packet_path": { "type": "string" }
+        "simulation_status": {
+          "type": "string",
+          "enum": [
+            "pass_pending_approval",
+            "hold_variance",
+            "blocked_safety"
+          ]
+        },
+        "safety_clearances": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "change_packet_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["erp_bom_commit", "line_stoppage_override"],
+      "applies_to": [
+        "erp_bom_commit",
+        "line_stoppage_override"
+      ],
       "approver_role": "Plant Operations Manager",
       "threshold": "All production BOM cutovers and line rate modifications"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate multi-site smart factory synchronization across digital twin simulations, MES schedules, and ERP Bills of Materials. Never approve autonomous PLC writes, bypass lockout/tagout safety checks, or push unverified BOM revisions to production ERP without Plant Manager and Controls Engineer sign-off. Follow smart_factory_sync.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }
-

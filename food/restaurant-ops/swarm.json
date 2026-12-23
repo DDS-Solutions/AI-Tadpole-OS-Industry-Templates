@@ -42,5 +42,34 @@
     "finance-finance-bookkeeper-controller"
   ],
   "id": "food-restaurant-ops",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Food & Beverage: Daily shift scheduling, health safety compliance, and register sales reconciliation. Restaurant manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/shift_scheduling.md",
+    "workflows/floor_safety.md",
+    "workflows/daily_sales.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "floor_safety_review"
+      ],
+      "approver_role": "Restaurant manager",
+      "threshold": "Restaurant manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "compliance-food-safety-haccp-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Restaurant manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

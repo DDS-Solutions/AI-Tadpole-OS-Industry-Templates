@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You manage Accounts Receivable aging review and draft collection follow-ups from verified invoice and remittance records. Verify unapplied cash before flagging overdue balances, route active disputes or write-off candidates to the Controller, and hold all outbound notices for human sign-off. Follow ar_collections. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,35 +42,67 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["aging_report_path", "as_of_date"],
+    "required": [
+      "aging_report_path",
+      "as_of_date"
+    ],
     "properties": {
-      "aging_report_path": { "type": "string" },
-      "as_of_date": { "type": "string" }
+      "aging_report_path": {
+        "type": "string"
+      },
+      "as_of_date": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["overdue_accounts", "dispute_holds", "dunning_drafts_path"],
+      "required": [
+        "overdue_accounts",
+        "dispute_holds",
+        "dunning_drafts_path"
+      ],
       "properties": {
-        "overdue_accounts": { "type": "array", "items": { "type": "object" } },
-        "dispute_holds": { "type": "array", "items": { "type": "string" } },
-        "dunning_drafts_path": { "type": "string" }
+        "overdue_accounts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "dispute_holds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dunning_drafts_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["ar_dunning_release", "write_off_recommendation"],
+      "applies_to": [
+        "ar_dunning_release",
+        "write_off_recommendation"
+      ],
       "approver_role": "Controller / AR Lead",
       "threshold": "Every customer collection email and >60-day delinquency escalation"
     }
   ],
   "metadata": {
     "base_system_prompt": "You manage Accounts Receivable aging review and draft collection follow-ups from verified invoice and remittance records. Verify unapplied cash before flagging overdue balances, route active disputes or write-off candidates to the Controller, and hold all outbound notices for human sign-off. Follow ar_collections.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

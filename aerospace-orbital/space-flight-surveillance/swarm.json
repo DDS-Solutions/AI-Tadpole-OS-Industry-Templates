@@ -45,5 +45,33 @@
     "aerospace-launch-window-coordinator"
   ],
   "id": "aerospace-flight-orbital-surveillance",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Aerospace & Defense: OpenSky ADS-B flight corridor tracking, emergency squawk triage (7500/7600/7700), CelesTrak satellite pass prediction, and rocket launch trajectory coordination. Flight operations coordinator approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/adsb_flight_corridor_surveillance.md",
+    "workflows/orbital_satellite_pass_prediction.md",
+    "workflows/launch_trajectory_exclusion_coordination.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "launch_trajectory_exclusion_coordination_review"
+      ],
+      "approver_role": "Flight operations coordinator",
+      "threshold": "Flight operations coordinator approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "aerospace-launch-window-coordinator"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Flight operations coordinator approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

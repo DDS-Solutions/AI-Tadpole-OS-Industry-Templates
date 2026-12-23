@@ -43,5 +43,33 @@
     "insurance-loss-adjuster-reserve-analyst"
   ],
   "id": "insurance-claims-triage-policy",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Insurance: FNOL incident intake, policy coverage limits verification, loss adjuster triage, and claims reserve estimation. Claims supervisor approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/fnol_claim_intake.md",
+    "workflows/policy_coverage_verification.md",
+    "workflows/loss_reserve_estimation.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "fnol_claim_intake_review"
+      ],
+      "approver_role": "Claims supervisor",
+      "threshold": "Claims supervisor approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "insurance-fnol-claims-intake-specialist"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Claims supervisor approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

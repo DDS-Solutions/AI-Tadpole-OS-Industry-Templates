@@ -41,5 +41,34 @@
     "support-parent-communications-drafter"
   ],
   "id": "education-curriculum-planner",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Education Operations: Registrar admissions, curriculum mapping, and parent communications. Registrar approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/admissions_registrar.md",
+    "workflows/standards_mapping.md",
+    "workflows/school_notices.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "admissions_registrar_review"
+      ],
+      "approver_role": "Registrar",
+      "threshold": "Registrar approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-enrollment-registrar-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Registrar approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

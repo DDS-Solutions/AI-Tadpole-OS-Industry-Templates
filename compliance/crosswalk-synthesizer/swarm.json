@@ -43,5 +43,33 @@
     "testing-qa-evidence-collector"
   ],
   "id": "compliance-crosswalk-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Compliance Operations: Security control audits, access verification, and QA evidence aggregation. Control owner approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/control_framework_crosswalk.md",
+    "workflows/access_control_governance.md",
+    "workflows/automated_evidence_logging.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "control_framework_crosswalk_review"
+      ],
+      "approver_role": "Control owner",
+      "threshold": "Control owner approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "support-support-legal-compliance-checker"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Control owner approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

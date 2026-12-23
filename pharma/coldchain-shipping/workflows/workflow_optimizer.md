@@ -1,13 +1,13 @@
-# Pharma Coldchain Shipping SOP
+# Receipt Document Reviewer
 
-## Step 1: Initial Audit
+## Step 1: Identify source records
 
-Review incoming documentation and operational logs for pharma coldchain shipping.
+Index dated receipt references and signatory roles by package ID.
 
-## Step 2: Verification & Traceability
+## Step 2: Reconcile evidence
 
-Cross-examine records against quality standards and compliance thresholds.
+Compare receipt numbers with the administrative manifest and flag conflicting references.
 
-## Step 3: Summary & Approval
+## Step 3: Prepare the handoff
 
-Draft compliance reports and submit exception flags for operator authorization.
+List absent signatures and request corrected documentation from the records owner.

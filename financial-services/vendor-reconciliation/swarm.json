@@ -43,5 +43,34 @@
     "purchasing-vendor-purchasing-clerk"
   ],
   "id": "financial-vendor-reconciliation",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Financial Operations: Accounts payable 3-way matching, invoice disbursement approval, and vendor inquiries. Accounts payable manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/ap_controller.md",
+    "workflows/vendor_credits.md",
+    "workflows/vendor_terms.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "ap_controller_review"
+      ],
+      "approver_role": "Accounts payable manager",
+      "threshold": "Accounts payable manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "finance-finance-bookkeeper-controller"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Accounts payable manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

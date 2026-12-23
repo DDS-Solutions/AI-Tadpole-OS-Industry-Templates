@@ -43,5 +43,33 @@
     "renewable-field-installation-safety-coordinator"
   ],
   "id": "renewable-solar-installation-interconnect",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Renewable Energy: PV installation milestone tracking, utility interconnect permitting, net metering telemetry, and preventative inverter maintenance. Interconnection manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/utility_interconnect_permitting.md",
+    "workflows/pv_inverter_performance.md",
+    "workflows/rooftop_commissioning_safety.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "utility_interconnect_permitting_review"
+      ],
+      "approver_role": "Interconnection manager",
+      "threshold": "Interconnection manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "renewable-solar-project-interconnect-planner"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Interconnection manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

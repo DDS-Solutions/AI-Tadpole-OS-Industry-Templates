@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "financial-services-cash-forecast",
+  "name": "13-Week Cash Flow Forecast",
+  "description": "Project weekly cash balances and identify the earliest potential shortfall using dated receipts and obligations.",
+  "industry": "Financial Services",
+  "tags": [
+    "cash",
+    "flow",
+    "forecast",
+    "liquidity",
+    "receivables",
+    "expenses"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Project weekly cash balances and identify the earliest potential shortfall using dated receipts and obligations. Finance controller approval is required before anyone can release a forecast, move funds or change payment timing.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "cash-forecast-lead",
+      "path": "agents/cash-forecast-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "cash-forecast-analyst",
+      "path": "agents/cash-forecast-analyst.json",
+      "supervisor": "cash-forecast-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "cash-forecast-reviewer",
+      "path": "agents/cash-forecast-reviewer.json",
+      "supervisor": "cash-forecast-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "cash-forecast-lead",
+    "cash-forecast-analyst",
+    "cash-forecast-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/cash_forecast.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "cash_forecast_brief"
+      ],
+      "approver_role": "Finance controller",
+      "threshold": "Finance controller approval is required before anyone can release a forecast, move funds or change payment timing.",
+      "gate_agent": "cash-forecast-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Finance controller approval is required before anyone can release a forecast, move funds or change payment timing."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

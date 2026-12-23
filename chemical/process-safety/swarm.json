@@ -36,7 +36,34 @@
       "priority": "normal"
     }
   ],
-  "global_workflows": [],
+  "global_workflows": [
+    "workflows/gis_gis_qa_engineer.md",
+    "workflows/compliance_auditor.md",
+    "workflows/data_privacy_officer.md"
+  ],
   "id": "chemical-process-safety",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Automate chemical inventory, Safety Data Sheet (SDS) compliance auditing, and safety checklists. Site safety officer approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "gis_gis_qa_engineer_review"
+      ],
+      "approver_role": "Site safety officer",
+      "threshold": "Site safety officer approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "gis-gis-qa-engineer"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Site safety officer approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

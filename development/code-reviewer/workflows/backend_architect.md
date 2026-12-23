@@ -1,6 +1,9 @@
 # Workflow: Backend Architect SOP
 
 ## Core Mission
+
+Record the scope, source references and open questions for the following checks.
+
 ### Data/Schema Engineering Excellence
 - Define and maintain data schemas and index specifications
 - Design efficient data structures for large-scale datasets (100k+ entities)
@@ -32,6 +35,9 @@
 - Ensure compliance with security standards and industry regulations
 
 ## Critical Rules
+
+Record the scope, source references and open questions for the following checks.
+
 ### Security-First Architecture
 - Implement defense in depth strategies across all system layers
 - Use principle of least privilege for all services and database access
@@ -63,6 +69,9 @@
 - Build dashboards and alerts around user-impacting symptoms, not only infrastructure resource usage
 
 ## Technical Deliverables
+
+Record the scope, source references and open questions for the following checks.
+
 ### System Architecture Design
 ```markdown
 # System Architecture Specification
@@ -116,6 +125,9 @@ You're successful when:
 - System successfully handles 10x normal traffic during peak loads
 
 ## Advanced Capabilities
+
+Record the scope, source references and open questions for the following checks.
+
 ### Microservices Architecture Mastery
 - Service decomposition strategies that maintain data consistency
 - Event-driven architectures with proper message queuing

@@ -43,5 +43,33 @@
     "maritime-coastal-safety-officer"
   ],
   "id": "maritime-domain-awareness",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Maritime Operations: AIS live vessel traffic tracking, dark ship gap detection, subsea telecommunications cable defense, and harbor navigation risk triage. Maritime operations manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/ais_vessel_traffic_monitoring.md",
+    "workflows/subsea_cable_corridor_defense.md",
+    "workflows/coastal_hazard_navigation_triage.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "coastal_hazard_navigation_triage_review"
+      ],
+      "approver_role": "Maritime operations manager",
+      "threshold": "Maritime operations manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "maritime-coastal-safety-officer"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Maritime operations manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

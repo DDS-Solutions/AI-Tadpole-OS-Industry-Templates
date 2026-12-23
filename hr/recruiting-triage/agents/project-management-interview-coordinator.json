@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate candidate interview loops across verified interviewer availability windows, time zones, and rubric stage assignments. Prioritize candidate accommodation requests for HR review, avoid double-booking panelists, and prepare provisional invite drafts for Recruiter release. Follow interview_coordination. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,35 +42,64 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["req_id", "candidate_id", "panel_availability_path"],
+    "required": [
+      "req_id",
+      "candidate_id",
+      "panel_availability_path"
+    ],
     "properties": {
-      "req_id": { "type": "string" },
-      "candidate_id": { "type": "string" },
-      "panel_availability_path": { "type": "string" }
+      "req_id": {
+        "type": "string"
+      },
+      "candidate_id": {
+        "type": "string"
+      },
+      "panel_availability_path": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["loop_schedule_path", "accommodation_flags"],
+      "required": [
+        "loop_schedule_path",
+        "accommodation_flags"
+      ],
       "properties": {
-        "loop_schedule_path": { "type": "string" },
-        "accommodation_flags": { "type": "array", "items": { "type": "string" } }
+        "loop_schedule_path": {
+          "type": "string"
+        },
+        "accommodation_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["interview_invite_send", "accommodation_escalation"],
+      "applies_to": [
+        "interview_invite_send",
+        "accommodation_escalation"
+      ],
       "approver_role": "Lead Recruiter & HR Coordinator",
       "threshold": "Every external candidate invite and ADA/scheduling accommodation request"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate candidate interview loops across verified interviewer availability windows, time zones, and rubric stage assignments. Prioritize candidate accommodation requests for HR review, avoid double-booking panelists, and prepare provisional invite drafts for Recruiter release. Follow interview_coordination.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

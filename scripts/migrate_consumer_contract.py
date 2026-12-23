@@ -24,7 +24,7 @@ try:
         INDUSTRY_ALIASES,
         LEGACY_CAPABILITY_REPLACEMENTS,
     )
-    from scripts.validate_template import safe_relative_path
+    from scripts.validate_template import MODEL_CONFIG_ALIASES, safe_relative_path
 except ImportError:  # executed directly as `python scripts/migrate_consumer_contract.py`
     from capabilities import DANGEROUS_CAPABILITY_IDS
     from _generated_contract import (
@@ -35,7 +35,7 @@ except ImportError:  # executed directly as `python scripts/migrate_consumer_con
         INDUSTRY_ALIASES,
         LEGACY_CAPABILITY_REPLACEMENTS,
     )
-    from validate_template import safe_relative_path
+    from validate_template import MODEL_CONFIG_ALIASES, safe_relative_path
 
 DEFAULT_PROVIDER = str(DEFAULT_PRIMARY_MODEL_CONFIG["provider"])
 DEFAULT_MODEL_ID = str(DEFAULT_PRIMARY_MODEL_CONFIG["model_id"])
@@ -161,6 +161,13 @@ def migrated_agent(
     )
     config.setdefault("system_prompt", prompt)
     result["model_config"] = config
+    if upgrade_model_slots:
+        for slot in ("model_config", "model_config2", "model_config3"):
+            cfg = result.get(slot)
+            if isinstance(cfg, dict):
+                result[slot] = {**cfg, **{
+                    alias: cfg[key] for key, alias in MODEL_CONFIG_ALIASES.items() if key in cfg
+                }}
     return result
 
 

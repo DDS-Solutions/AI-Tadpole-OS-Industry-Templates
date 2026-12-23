@@ -9,6 +9,11 @@ import { computeArchiveDigest, sha256Hex } from './archiveDigest';
 import { safeRepoPath, type SwarmCompanyInfo } from './archiveShared';
 
 const CONNECTOR_ASSET_BASE = '.';
+
+// The registry reads snake_case. Rust ModelConfig deserializes camelCase inside each slot.
+function wireSlot<T extends { model_id: string; max_turns: number; system_prompt?: string }>(slot: T) {
+  return { ...slot, modelId: slot.model_id, maxTurns: slot.max_turns, systemPrompt: slot.system_prompt };
+}
 const LEGACY_SKILLS = new Set<string>(LEGACY_SKILL_LIST);
 
 const validatedSkills = (skills: string[] | undefined): string[] => {
@@ -196,9 +201,9 @@ export const buildSwarmZip = async (
       provider: DEFAULT_MODEL_SLOTS.primary.provider,
       model: DEFAULT_MODEL_SLOTS.primary.model_id,
       temperature: DEFAULT_MODEL_SLOTS.primary.temperature,
-      model_config: { ...DEFAULT_MODEL_SLOTS.primary },
-      model_config2: { ...DEFAULT_MODEL_SLOTS.planning },
-      model_config3: { ...DEFAULT_MODEL_SLOTS.execution },
+      model_config: wireSlot(DEFAULT_MODEL_SLOTS.primary),
+      model_config2: wireSlot(DEFAULT_MODEL_SLOTS.planning),
+      model_config3: wireSlot(DEFAULT_MODEL_SLOTS.execution),
     },
     roster,
     global_workflows: standardWorkflows.map(workflow => `workflows/${safeFileId(workflow.id)}.md`),
@@ -211,8 +216,9 @@ export const buildSwarmZip = async (
 
   const toolRiskMap = new Map<string, string>();
   for (const connector of mcpCatalog) {
+    if (!selectedConnectors.includes(connector.id)) continue;
     for (const tool of connector.tools || []) {
-      toolRiskMap.set(tool.id, tool.risk);
+      toolRiskMap.set(normalizeMcpGrant(tool.id), tool.risk);
     }
   }
 
@@ -251,10 +257,7 @@ export const buildSwarmZip = async (
       canonicalGrants.push(normalizeMcpGrant(grant));
     }
 
-    const hasMutatingToolGrant = canonicalGrants.some(grant => {
-      const risk = toolRiskMap.get(grant);
-      return risk === 'write' || risk === 'execute';
-    });
+    const hasMutatingToolGrant = canonicalGrants.some(grant => toolRiskMap.has(grant) && toolRiskMap.get(grant) !== 'read');
 
     const payload = {
       id,
@@ -263,15 +266,15 @@ export const buildSwarmZip = async (
       department: (agent.department || 'Operations').trim(),
       description: (agent.description || `${agent.role} agent`).trim(),
       status: 'idle',
-      model_config: {
+      model_config: wireSlot({
         provider: agent.provider || inferProvider(modelId),
         model_id: modelId,
         system_prompt: agent.prompt.trim(),
         temperature: DEFAULT_MODEL_SLOTS.primary.temperature,
         max_turns: DEFAULT_MODEL_SLOTS.primary.max_turns,
-      },
-      model_config2: { ...DEFAULT_MODEL_SLOTS.planning },
-      model_config3: { ...DEFAULT_MODEL_SLOTS.execution },
+      }),
+      model_config2: wireSlot(DEFAULT_MODEL_SLOTS.planning),
+      model_config3: wireSlot(DEFAULT_MODEL_SLOTS.execution),
       skills,
       workflows: agentWorkflows,
       mcp_tools: Array.from(new Set(canonicalGrants)),
@@ -314,6 +317,7 @@ export const buildSwarmZip = async (
       version: connector.version || '1.0.0',
       integrity_hash: connector.integrity_hash || null,
       dependency_provenance: connector.dependency_provenance || [],
+      tools: connector.tools?.map(({ id, name, risk }) => ({ id, name, risk })),
     });
   }
   zip.file('mcps.json', JSON.stringify(mergedMcpConfig, null, 2));

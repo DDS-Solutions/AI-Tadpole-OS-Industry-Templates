@@ -35,7 +35,35 @@
       "priority": "normal"
     }
   ],
-  "global_workflows": [],
+  "global_workflows": [
+    "workflows/incident_responder.md",
+    "workflows/incident_response_commander.md",
+    "workflows/senior_secops.md"
+  ],
   "id": "security-incident-response",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Designed for security log auditing, incident triage, and automated mitigation recommendation. Incident commander approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "incident_responder_review"
+      ],
+      "approver_role": "Incident commander",
+      "threshold": "Incident commander approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "security-security-incident-responder"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Incident commander approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

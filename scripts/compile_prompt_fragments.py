@@ -57,6 +57,8 @@ def check_or_apply_prompts(root: Path, apply: bool = False) -> list[str]:
             drifted.append(rel)
             if apply:
                 data["model_config"]["system_prompt"] = compiled
+                if "systemPrompt" in data["model_config"]:
+                    data["model_config"]["systemPrompt"] = compiled
                 agent_path.write_bytes((json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     return drifted
 

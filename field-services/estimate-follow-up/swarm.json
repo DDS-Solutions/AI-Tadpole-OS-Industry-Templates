@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "field-services-estimate-follow-up",
+  "name": "Open Estimates & Quote Follow-Up",
+  "description": "Find stalled service quotes, distinguish expired offers from open estimates and draft the next customer contact.",
+  "industry": "Field Services",
+  "tags": [
+    "quotes",
+    "estimates",
+    "follow-up",
+    "pipeline",
+    "sales"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Find stalled service quotes, distinguish expired offers from open estimates and draft the next customer contact. Service sales lead approval is required before anyone can reissue terms, reserve a crew or contact a customer.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "estimate-follow-up-lead",
+      "path": "agents/estimate-follow-up-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "estimate-follow-up-analyst",
+      "path": "agents/estimate-follow-up-analyst.json",
+      "supervisor": "estimate-follow-up-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "estimate-follow-up-reviewer",
+      "path": "agents/estimate-follow-up-reviewer.json",
+      "supervisor": "estimate-follow-up-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "estimate-follow-up-lead",
+    "estimate-follow-up-analyst",
+    "estimate-follow-up-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/estimate_follow_up.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "estimate_follow_up_brief"
+      ],
+      "approver_role": "Service sales lead",
+      "threshold": "Service sales lead approval is required before anyone can reissue terms, reserve a crew or contact a customer.",
+      "gate_agent": "estimate-follow-up-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Service sales lead approval is required before anyone can reissue terms, reserve a crew or contact a customer."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

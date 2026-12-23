@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "retail-stock-replenishment",
+  "name": "Store Replenishment & Stockout Watch",
+  "description": "Identify likely shelf shortages and propose pack-sized replenishment quantities by store and SKU.",
+  "industry": "Retail & Point of Sale",
+  "tags": [
+    "inventory",
+    "retail",
+    "stockouts",
+    "reorder",
+    "purchasing"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Identify likely shelf shortages and propose pack-sized replenishment quantities by store and SKU. Store buyer approval is required before anyone can place an order or transfer stock.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "stock-replenishment-lead",
+      "path": "agents/stock-replenishment-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "stock-replenishment-analyst",
+      "path": "agents/stock-replenishment-analyst.json",
+      "supervisor": "stock-replenishment-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "stock-replenishment-reviewer",
+      "path": "agents/stock-replenishment-reviewer.json",
+      "supervisor": "stock-replenishment-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "stock-replenishment-lead",
+    "stock-replenishment-analyst",
+    "stock-replenishment-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/stock_replenishment.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "stock_replenishment_brief"
+      ],
+      "approver_role": "Store buyer",
+      "threshold": "Store buyer approval is required before anyone can place an order or transfer stock.",
+      "gate_agent": "stock-replenishment-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Store buyer approval is required before anyone can place an order or transfer stock."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

@@ -43,5 +43,33 @@
     "hospitality-night-audit-revenue-clerk"
   ],
   "id": "hospitality-guest-ops-pms",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Hospitality: Guest concierge requests, room turnover dispatch, PMS reservation reconciliation, and night-audit balancing. Housekeeping manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/guest_service_recovery.md",
+    "workflows/room_turnover_dispatch.md",
+    "workflows/night_audit_reconciliation.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "room_turnover_dispatch_review"
+      ],
+      "approver_role": "Housekeeping manager",
+      "threshold": "Housekeeping manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "hospitality-housekeeping-turnover-coordinator"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Housekeeping manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

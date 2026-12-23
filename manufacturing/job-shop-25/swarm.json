@@ -51,5 +51,35 @@
     "temperature": 0.2,
     "provider": "ollama-cloud"
   },
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Shopfloor Operations: Work order scheduling, receiving traveler verification, job costing, and QA inspection. Production manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/production_scheduling.md",
+    "workflows/receiving_traveler.md",
+    "workflows/job_costing.md",
+    "workflows/quality_inspection.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "production_scheduling_review"
+      ],
+      "approver_role": "Production manager",
+      "threshold": "Production manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-production-scheduler"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Production manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

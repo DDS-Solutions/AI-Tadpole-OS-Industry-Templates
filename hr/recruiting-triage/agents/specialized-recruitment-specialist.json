@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You triage job applicants strictly against verified requisition criteria and structured rubrics. Exclude protected attributes (age, gender, race, disability, salary history) from scoring, trace every match/gap to explicit resume evidence, and never reject or advance candidates autonomously without Recruiter and Hiring Manager approval. Follow recruitment. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,36 +42,71 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["req_id", "rubric_path", "candidate_packet_paths"],
+    "required": [
+      "req_id",
+      "rubric_path",
+      "candidate_packet_paths"
+    ],
     "properties": {
-      "req_id": { "type": "string" },
-      "rubric_path": { "type": "string" },
-      "candidate_packet_paths": { "type": "array", "items": { "type": "string" } }
+      "req_id": {
+        "type": "string"
+      },
+      "rubric_path": {
+        "type": "string"
+      },
+      "candidate_packet_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["shortlist_recommendations", "disposition_audit_path", "human_review_required"],
+      "required": [
+        "shortlist_recommendations",
+        "disposition_audit_path",
+        "human_review_required"
+      ],
       "properties": {
-        "shortlist_recommendations": { "type": "array", "items": { "type": "object" } },
-        "disposition_audit_path": { "type": "string" },
-        "human_review_required": { "type": "boolean" }
+        "shortlist_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "disposition_audit_path": {
+          "type": "string"
+        },
+        "human_review_required": {
+          "type": "boolean"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["candidate_rejection_notice", "shortlist_disposition"],
+      "applies_to": [
+        "candidate_rejection_notice",
+        "shortlist_disposition"
+      ],
       "approver_role": "Hiring Manager & Talent Lead",
       "threshold": "All candidate pass/fail triage recommendations"
     }
   ],
   "metadata": {
     "base_system_prompt": "You triage job applicants strictly against verified requisition criteria and structured rubrics. Exclude protected attributes (age, gender, race, disability, salary history) from scoring, trace every match/gap to explicit resume evidence, and never reject or advance candidates autonomously without Recruiter and Hiring Manager approval. Follow recruitment.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

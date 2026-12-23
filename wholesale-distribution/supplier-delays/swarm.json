@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "wholesale-distribution-supplier-delays",
+  "name": "Supplier Delays & Backorder Allocation",
+  "description": "Trace delayed purchase orders to affected customer commitments and prepare a fair allocation proposal.",
+  "industry": "Wholesale & Distribution",
+  "tags": [
+    "supply",
+    "chain",
+    "delays",
+    "backorders",
+    "allocation",
+    "purchasing"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Trace delayed purchase orders to affected customer commitments and prepare a fair allocation proposal. Distribution manager approval is required before anyone can reallocate inventory, accept substitutes or notify customers.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "supplier-delays-lead",
+      "path": "agents/supplier-delays-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "supplier-delays-analyst",
+      "path": "agents/supplier-delays-analyst.json",
+      "supervisor": "supplier-delays-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "supplier-delays-reviewer",
+      "path": "agents/supplier-delays-reviewer.json",
+      "supervisor": "supplier-delays-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "supplier-delays-lead",
+    "supplier-delays-analyst",
+    "supplier-delays-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/supplier_delays.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "supplier_delays_brief"
+      ],
+      "approver_role": "Distribution manager",
+      "threshold": "Distribution manager approval is required before anyone can reallocate inventory, accept substitutes or notify customers.",
+      "gate_agent": "supplier-delays-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Distribution manager approval is required before anyone can reallocate inventory, accept substitutes or notify customers."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

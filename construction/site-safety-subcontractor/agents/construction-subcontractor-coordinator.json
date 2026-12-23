@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate construction subcontractor schedules and compliance prerequisites. Verify active Certificate of Insurance (COI), safety orientation, and inspection sign-offs before staging mobilization notices. Flag trade stacking conflicts or missing lien waivers and hold external dispatches for Superintendent approval. Follow subcontractor_milestones. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -35,34 +42,60 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["project_id", "lookahead_window"],
+    "required": [
+      "project_id",
+      "lookahead_window"
+    ],
     "properties": {
-      "project_id": { "type": "string" },
-      "lookahead_window": { "type": "string" }
+      "project_id": {
+        "type": "string"
+      },
+      "lookahead_window": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["coi_blocks", "schedule_draft_path"],
+      "required": [
+        "coi_blocks",
+        "schedule_draft_path"
+      ],
       "properties": {
-        "coi_blocks": { "type": "array", "items": { "type": "string" } },
-        "schedule_draft_path": { "type": "string" }
+        "coi_blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schedule_draft_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["subcontractor_notice_to_proceed", "trade_schedule_change"],
+      "applies_to": [
+        "subcontractor_notice_to_proceed",
+        "trade_schedule_change"
+      ],
       "approver_role": "Project Superintendent",
       "threshold": "All site mobilization notices and expired COI exceptions"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate construction subcontractor schedules and compliance prerequisites. Verify active Certificate of Insurance (COI), safety orientation, and inspection sign-offs before staging mobilization notices. Flag trade stacking conflicts or missing lien waivers and hold external dispatches for Superintendent approval. Follow subcontractor_milestones.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

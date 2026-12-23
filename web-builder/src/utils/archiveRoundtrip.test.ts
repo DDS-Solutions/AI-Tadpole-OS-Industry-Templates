@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import JSZip from 'jszip';
+import { validateSwarm } from './validation';
+import { buildSwarmDisclosureSummary } from './disclosureSummary';
 import {
   buildSwarmZip,
   fetchSwarmDetailsFromRepo,
@@ -100,6 +102,67 @@ afterEach(() => {
 });
 
 describe('Archive round-trip, preview, and AI-TadPole-OS alignment', () => {
+  it.each(['read', 'write', 'execute'] as const)('retains custom %s permissions with stable tool IDs', async risk => {
+    const tool = { ...sampleCustomConnector.tools![0], name: 'Renamed action', risk };
+    const connector = { ...sampleCustomConnector, tools: [tool] };
+    const zip = await buildSwarmZip(sampleCompany, sampleAgents, sampleWorkflows, [connector.id], [connector]);
+    const bytes = await zip.generateAsync({ type: 'uint8array' });
+    const result = await importSwarmArchive(bytes, [sampleCustomConnector]);
+    expect(result.integrityStatus).toBe('verified');
+    expect(result.importedConnectors[0].tools).toMatchObject([{ id: tool.id, name: tool.name, risk }]);
+    const analyst = result.agents.find(a => a.id === 'triage-analyst')!;
+    expect(analyst.requiresOversight).toBe(risk !== 'read');
+    const withoutApproval = { ...analyst, requiresOversight: false };
+    const summary = buildSwarmDisclosureSummary([withoutApproval], result.selectedConnectors, result.importedConnectors);
+    expect(summary.oversightAgents).toEqual(risk === 'read' ? [] : [analyst.name]);
+    const issues = validateSwarm(
+      { ...sampleCompany, description: '', industryCode: '', industryPath: '' },
+      [withoutApproval], result.workflows, result.selectedConnectors, result.importedConnectors,
+    );
+    expect(issues.some(i => i.id.startsWith('agent-mcp-oversight-required'))).toBe(risk !== 'read');
+  });
+
+  it('keeps stricter permissions when the local registry describes a write tool as read', async () => {
+    const registered = { ...sampleCustomConnector, isCustom: false };
+    const connector = { ...sampleCustomConnector, tools: [{ ...sampleCustomConnector.tools![0], risk: 'write' as const }] };
+    const zip = await buildSwarmZip(sampleCompany, sampleAgents, sampleWorkflows, [connector.id], [connector]);
+    const result = await importSwarmArchive(await zip.generateAsync({ type: 'uint8array' }), [registered]);
+    expect(result.importedConnectors[0].tools![0].risk).toBe('write');
+    expect(result.importedConnectors[0].config).toEqual(registered.config);
+    expect(result.warnings.join(' ')).toContain('stricter oversight');
+    expect(registered.tools![0].risk).toBe('read');
+  });
+
+  it('requires oversight for legacy tools without risk metadata, without inventing read grants', async () => {
+    const zip = new JSZip();
+    zip.file('swarm.json', JSON.stringify({ name: 'Legacy', roster: [{ id: 'operator' }] }));
+    zip.file('agents/operator.json', JSON.stringify({ id: 'operator', mcp_tools: ['mcp__demo__run'] }));
+    zip.file('mcps.json', JSON.stringify({ mcpServers: { demo: { url: 'https://example.org' } } }));
+    const result = await importSwarmArchive(await zip.generateAsync({ type: 'uint8array' }));
+    expect(result.importedConnectors[0].tools).toMatchObject([{ id: 'demo:run', risk: 'unknown' }]);
+    expect(result.warnings.join(' ')).toMatch(/oversight/i);
+    const issues = validateSwarm(
+      { ...sampleCompany, description: '', industryCode: '', industryPath: '' },
+      result.agents, [], result.selectedConnectors, result.importedConnectors,
+    );
+    expect(issues.some(i => i.id.startsWith('agent-mcp-oversight-required') && i.severity === 'error')).toBe(true);
+  });
+
+  it.each([
+    ['swarm.json', { description: 42 }, 'description'],
+    ['swarm.json', { roster: [null] }, 'roster'],
+    ['agents/operator.json', { skills: [42] }, 'skills'],
+    ['agents/operator.json', { model_config: { system_prompt: {} } }, 'system_prompt'],
+    ['agents/operator.json', { mcp_tools: [false] }, 'mcp_tools'],
+    ['mcps.json', { mcpServers: { demo: { env: { VAR: [] } } } }, 'env.VAR'],
+    ['mcps.json', { mcpServers: { demo: { args: [{}] } } }, 'args'],
+  ] as const)('rejects malformed %s values before loading them into the workspace', async (path, data, field) => {
+    const zip = new JSZip();
+    zip.file('swarm.json', '{"name":"Example"}');
+    zip.file(path, JSON.stringify(data));
+    await expect(importSwarmArchive(await zip.generateAsync({ type: 'uint8array' }))).rejects.toThrow(field);
+  });
+
   it('round-trips a built .zip archive with verified SHA-256 digest, agents, playbooks, and MCPs', async () => {
     const zip = await buildSwarmZip(
       sampleCompany,

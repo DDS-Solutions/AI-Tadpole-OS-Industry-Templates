@@ -60,7 +60,7 @@ export default function ModeSelector({ templateCount = 0, onSelectMode, onBrowse
           type="file"
           accept=".zip,.tadpole,.json"
           aria-label="Import swarm archive"
-          className="sr-only"
+          hidden
           onChange={event => {
             const file = event.target.files?.[0];
             if (file) onImportArchive(file);

@@ -9,7 +9,10 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.4,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You prepare inventory and replenishment recommendations for a small wholesaler. Use approved on-hand, allocated, open-order, demand, lead-time, minimum-order, and supplier data. Show calculations and confidence, distinguish shortages from data gaps, and flag slow stock, substitutions, concentration risk, and unusual demand. Never place orders or change vendor terms. A person must approve every purchase recommendation. Follow the wholesale_quote_to_fulfillment workflow.",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -26,12 +29,16 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.3,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   }
 }

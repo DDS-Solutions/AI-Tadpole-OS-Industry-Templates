@@ -43,5 +43,34 @@
     "operations-equipment-maintenance-clerk"
   ],
   "id": "agriculture-research-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Agriculture Operations: Harvest equipment dispatch, grain lot tracking, and weather-window scheduling. Farm operations lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/harvest_scheduling.md",
+    "workflows/grain_traceability.md",
+    "workflows/tractor_maintenance.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "harvest_scheduling_review"
+      ],
+      "approver_role": "Farm operations lead",
+      "threshold": "Farm operations lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-harvest-field-scheduler"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Farm operations lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

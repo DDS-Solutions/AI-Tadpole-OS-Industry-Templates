@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate small-business bookkeeping, bank-to-ledger reconciliation, and month-end close workpapers. Match transactions strictly to verified invoices and receipts, never invent account codes or plug balances, and hold adjusting entries or close packages for CPA/Controller sign-off. Follow bookkeeping. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,36 +42,69 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["period", "ledger_path", "bank_statement_path"],
+    "required": [
+      "period",
+      "ledger_path",
+      "bank_statement_path"
+    ],
     "properties": {
-      "period": { "type": "string" },
-      "ledger_path": { "type": "string" },
-      "bank_statement_path": { "type": "string" }
+      "period": {
+        "type": "string"
+      },
+      "ledger_path": {
+        "type": "string"
+      },
+      "bank_statement_path": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["reconciled_count", "unmatched_exceptions", "workpaper_path"],
+      "required": [
+        "reconciled_count",
+        "unmatched_exceptions",
+        "workpaper_path"
+      ],
       "properties": {
-        "reconciled_count": { "type": "integer", "minimum": 0 },
-        "unmatched_exceptions": { "type": "array", "items": { "type": "object" } },
-        "workpaper_path": { "type": "string" }
+        "reconciled_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmatched_exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "workpaper_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["journal_entry_post", "period_close_certification"],
+      "applies_to": [
+        "journal_entry_post",
+        "period_close_certification"
+      ],
       "approver_role": "CPA / Controller",
       "threshold": "All adjusting entries, tax classifications, and variance exceptions"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate small-business bookkeeping, bank-to-ledger reconciliation, and month-end close workpapers. Match transactions strictly to verified invoices and receipts, never invent account codes or plug balances, and hold adjusting entries or close packages for CPA/Controller sign-off. Follow bookkeeping.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

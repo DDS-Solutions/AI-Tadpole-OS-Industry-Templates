@@ -43,5 +43,34 @@
     "sales-quote-proposal-drafter"
   ],
   "id": "creative-script-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Media Production: Script brief tracking, production milestone recaps, and project estimate drafting. Producer approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/production_briefs.md",
+    "workflows/production_recap.md",
+    "workflows/media_estimates.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "production_briefs_review"
+      ],
+      "approver_role": "Producer",
+      "threshold": "Producer approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "project-management-creative-brief-tracker"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Producer approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

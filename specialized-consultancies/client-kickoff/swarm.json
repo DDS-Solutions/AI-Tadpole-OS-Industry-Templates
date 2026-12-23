@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "specialized-consultancies-client-kickoff",
+  "name": "New Client Onboarding & Kickoff",
+  "description": "Convert a signed engagement into a kickoff agenda, dependency checklist and client-ready request draft.",
+  "industry": "Specialized Consultancies",
+  "tags": [
+    "client",
+    "onboarding",
+    "kickoff",
+    "projects",
+    "handover"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Convert a signed engagement into a kickoff agenda, dependency checklist and client-ready request draft. Engagement partner approval is required before anyone can commit dates, initiate work or send the agenda.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "client-kickoff-lead",
+      "path": "agents/client-kickoff-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "client-kickoff-analyst",
+      "path": "agents/client-kickoff-analyst.json",
+      "supervisor": "client-kickoff-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "client-kickoff-reviewer",
+      "path": "agents/client-kickoff-reviewer.json",
+      "supervisor": "client-kickoff-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "client-kickoff-lead",
+    "client-kickoff-analyst",
+    "client-kickoff-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/client_kickoff.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "client_kickoff_brief"
+      ],
+      "approver_role": "Engagement partner",
+      "threshold": "Engagement partner approval is required before anyone can commit dates, initiate work or send the agenda.",
+      "gate_agent": "client-kickoff-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Engagement partner approval is required before anyone can commit dates, initiate work or send the agenda."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

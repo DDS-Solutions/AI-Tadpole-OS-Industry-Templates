@@ -44,5 +44,33 @@
     "economic-asset-risk-quantifier"
   ],
   "id": "commercial-spatial-analytics",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Economic Intelligence: Demographic market footprint analysis (Census ACS, CBP/ZBP), corporate supply chain disruption modeling, and facility hazard risk quantification for SMB digital twins. Market research lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/market_footprint_catchment_analysis.md",
+    "workflows/supply_chain_disruption_costing.md",
+    "workflows/facility_hazard_exposure_quantification.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "market_footprint_catchment_analysis_review"
+      ],
+      "approver_role": "Market research lead",
+      "threshold": "Market research lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "economic-market-footprint-analyst"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Market research lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

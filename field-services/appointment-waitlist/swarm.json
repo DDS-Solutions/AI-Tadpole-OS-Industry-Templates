@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "field-services-appointment-waitlist",
+  "name": "Appointment Waitlist & Cancellation Recovery",
+  "description": "Fill gaps in a service calendar with eligible waitlist options while respecting customer preferences and travel time.",
+  "industry": "Field Services",
+  "tags": [
+    "appointments",
+    "bookings",
+    "scheduling",
+    "cancellations",
+    "waitlist"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Fill gaps in a service calendar with eligible waitlist options while respecting customer preferences and travel time. Booking manager approval is required before anyone can offer, cancel or confirm a booking.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "appointment-waitlist-lead",
+      "path": "agents/appointment-waitlist-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "appointment-waitlist-analyst",
+      "path": "agents/appointment-waitlist-analyst.json",
+      "supervisor": "appointment-waitlist-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "appointment-waitlist-reviewer",
+      "path": "agents/appointment-waitlist-reviewer.json",
+      "supervisor": "appointment-waitlist-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "appointment-waitlist-lead",
+    "appointment-waitlist-analyst",
+    "appointment-waitlist-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/appointment_waitlist.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "appointment_waitlist_brief"
+      ],
+      "approver_role": "Booking manager",
+      "threshold": "Booking manager approval is required before anyone can offer, cancel or confirm a booking.",
+      "gate_agent": "appointment-waitlist-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Booking manager approval is required before anyone can offer, cancel or confirm a booking."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

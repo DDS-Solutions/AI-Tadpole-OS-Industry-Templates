@@ -43,5 +43,33 @@
     "automotive-parts-inventory-counter-specialist"
   ],
   "id": "automotive-service-bay-parts",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Automotive: Repair order (RO) dispatch, OEM warranty claim submissions, parts inventory reorders, and customer service updates. Service manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/repair_order_triage.md",
+    "workflows/warranty_claim_audit.md",
+    "workflows/parts_counter_replenishment.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "repair_order_triage_review"
+      ],
+      "approver_role": "Service manager",
+      "threshold": "Service manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "automotive-service-advisor-ro-dispatcher"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Service manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

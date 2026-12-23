@@ -1,10 +1,13 @@
-# Property Feature Sheet & Disclosure SOP
+# Property Evidence Reviewer
 
-## Step 1: MLS Listing Description
-Author compelling property feature descriptions highlighting renovations.
+## Step 1: Identify source records
 
-## Step 2: Marketing Asset Checklist
-Organize professional photography, floor plans, and virtual tour links.
+Match floor area, condition and improvements to approved source documents.
 
-## Step 3: Property Flyer Package
-Generate printable buyer flyers and seller disclosure packets.
+## Step 2: Reconcile evidence
+
+List conflicting dimensions and unsupported renovation claims. Keep asking prices distinct from settled transfers.
+
+## Step 3: Prepare the handoff
+
+Return an evidence checklist with unresolved questions to the supervising broker.

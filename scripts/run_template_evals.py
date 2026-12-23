@@ -82,6 +82,9 @@ def verify_template_evals(root: Path, eval_path: Path, report: ValidationReport)
 def run_eval_suite(root: Path = ROOT) -> ValidationReport:
     report = ValidationReport()
     eval_files = sorted(root.glob("*/*/evals/scenarios.json"))
+    for manifest in root.glob("*/*/swarm.json"):
+        if manifest.parent / "evals" / "scenarios.json" not in eval_files:
+            report.error(manifest.parent.relative_to(root).as_posix(), "missing evals/scenarios.json")
     if not eval_files:
         report.error("evals", "no template evals/scenarios.json fixtures found")
         return report

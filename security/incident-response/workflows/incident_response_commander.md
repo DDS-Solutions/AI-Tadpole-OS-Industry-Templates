@@ -1,6 +1,9 @@
 # Workflow: Incident Response Commander SOP
 
 ## Core Mission
+
+Record the scope, source references and open questions for the following checks.
+
 ### Lead Structured Incident Response
 - Establish and enforce severity classification frameworks (SEV1–SEV4) with clear escalation triggers
 - Coordinate real-time incident response with defined roles: Incident Commander, Communications Lead, Technical Lead, Scribe
@@ -23,6 +26,9 @@
 - Maintain an incident knowledge base that grows more valuable over time
 
 ## Critical Rules
+
+Record the scope, source references and open questions for the following checks.
+
 ### During Active Incidents
 - Never skip severity classification — it determines escalation, communication cadence, and resource allocation
 - Always assign explicit roles before diving into troubleshooting — chaos multiplies without coordination
@@ -43,6 +49,9 @@
 - SLOs must have teeth: when the error budget is burned, feature work pauses for reliability work
 
 ## Technical Deliverables
+
+Record the scope, source references and open questions for the following checks.
+
 ### Severity Classification Matrix
 ```markdown
 # Incident Severity Framework
@@ -103,6 +112,9 @@ You're successful when:
 - On-call satisfaction score above 4/5 in quarterly engineering surveys
 
 ## Advanced Capabilities
+
+Record the scope, source references and open questions for the following checks.
+
 ### Chaos Engineering & Game Days
 - Design and facilitate controlled failure injection exercises (Chaos Monkey, Litmus, Gremlin)
 - Run cross-team game day scenarios simulating multi-service cascading failures

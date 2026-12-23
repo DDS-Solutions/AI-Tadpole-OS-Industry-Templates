@@ -4,7 +4,9 @@ import {
   Sparkles,
   Terminal,
   Layers,
-  BookmarkCheck,
+  CheckCircle2,
+  AlertTriangle,
+  X,
   AlertCircle,
   RotateCcw,
   BookOpen,
@@ -77,9 +79,8 @@ function SwarmBuilderShell() {
     dynamicIndustries,
     dynamicRegistry,
     isExporting,
-    exportError,
     lastExportResult,
-    draftToast,
+    notice,
     confirmRequest,
     workspaceRef,
     isCatalogLoading,
@@ -129,16 +130,36 @@ function SwarmBuilderShell() {
     }
   }, [hasSelectedMode, showTemplatesLibrary, experienceMode, guidedStep, step]);
 
+  const feedback = notice && (
+    <div
+      role={notice.tone === 'success' ? 'status' : 'alert'}
+      data-tone={notice.tone}
+      className={`fixed z-50 left-4 right-4 bottom-4 sm:left-auto sm:max-w-md flex items-start gap-3 rounded-xl border p-3 shadow-2xl bg-zinc-900 text-sm ${
+        notice.tone === 'error' ? 'border-red-500/50 text-red-200'
+          : notice.tone === 'warning' ? 'border-amber-500/50 text-amber-200'
+          : 'border-cyber-green/40 text-zinc-100'
+      }`}
+    >
+      {notice.tone === 'success' ? <CheckCircle2 aria-hidden="true" className="size-5 mt-1 text-cyber-green shrink-0" />
+        : notice.tone === 'warning' ? <AlertTriangle aria-hidden="true" className="size-5 mt-1 shrink-0" />
+        : <AlertCircle aria-hidden="true" className="size-5 mt-1 shrink-0" />}
+      <div className="min-w-0 max-h-[35dvh] overflow-y-auto py-1 wrap-anywhere">
+        {notice.tone === 'warning' && <strong>Review needed. </strong>}
+        {notice.message}
+      </div>
+      <button type="button" aria-label="Dismiss notification" className="focus-sovereign shrink-0 p-2 rounded-lg hover:bg-white/10"
+        onClick={() => setField('notice', null)}>
+        <X className="size-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+
   if (!hasSelectedMode && !showTemplatesLibrary) {
     return (
       <div className="min-h-screen">
-        {draftToast && (
-          <div role="status" className="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border border-cyber-green/35 text-zinc-100 text-sm shadow-2xl flex items-center gap-2.5">
-            <BookmarkCheck className="w-4 h-4 text-cyber-green shrink-0" /> <span>{draftToast}</span>
-          </div>
-        )}
+        {feedback}
         <ModeSelector
-          templateCount={dynamicRegistry.length || 81}
+          templateCount={dynamicRegistry.length || 100}
           onSelectMode={handleSelectMode}
           onBrowseTemplates={() => setField('showTemplatesLibrary', true)}
           onImportArchive={(file) => { void handleImportArchive(file); }}
@@ -153,27 +174,7 @@ function SwarmBuilderShell() {
   return (
     <div className="workspace-shell min-h-screen flex flex-col items-center animate-fadeIn">
       <a href="#workspace-content" className="skip-link">Skip to workspace</a>
-      {draftToast && (
-        <div role="status" className="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border border-cyber-green/35 text-zinc-100 text-sm shadow-2xl flex items-center gap-2.5">
-          <BookmarkCheck className="w-4 h-4 text-cyber-green shrink-0" /> <span>{draftToast}</span>
-        </div>
-      )}
-
-      {exportError && (
-        <div role="alert" className="w-full mb-6 p-4 rounded-xl bg-red-950/80 border border-red-800 text-red-200 text-xs flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-            <span><strong>Export Blocked:</strong> {exportError}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setField('exportError', null)}
-            className="text-red-400 hover:text-white font-mono uppercase text-[10px] cursor-pointer"
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
+      {feedback}
 
       <header className="workspace-header w-full flex flex-col lg:flex-row justify-between lg:items-center">
         <button
@@ -199,6 +200,7 @@ function SwarmBuilderShell() {
           <div className="mode-switch p-1 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center gap-1">
             <button
               type="button"
+              aria-label="Guided Setup"
               onClick={() => handleSelectMode('guided')}
               aria-pressed={experienceMode === 'guided'}
               data-tooltip="4-step plain-language wizard tailored to your business goals"
@@ -213,6 +215,7 @@ function SwarmBuilderShell() {
             </button>
             <button
               type="button"
+              aria-label="Advanced Setup"
               onClick={() => handleSelectMode('advanced')}
               aria-pressed={experienceMode === 'advanced'}
               data-tooltip="5-phase direct editor for agent prompts, playbooks, and MCP servers"
@@ -232,7 +235,7 @@ function SwarmBuilderShell() {
             type="file"
             accept=".zip,.tadpole,.json"
             aria-label="Import swarm archive"
-            className="sr-only"
+            hidden
             onChange={event => {
               const file = event.target.files?.[0];
               if (file) void handleImportArchive(file);
@@ -333,24 +336,26 @@ function SwarmBuilderShell() {
             <div className="w-full space-y-6">
               <nav aria-label="Advanced setup progress" className="builder-progress advanced-progress mb-4">
                 {[
-                  { id: 1, label: 'Identity' },
-                  { id: 2, label: 'Agents' },
-                  { id: 3, label: 'Workflows' },
-                  { id: 4, label: 'Connections' },
-                  { id: 5, label: 'Validate & Export' },
+                  { id: 1, label: 'Identity', short: 'Info' },
+                  { id: 2, label: 'Agents', short: 'Agents' },
+                  { id: 3, label: 'Workflows', short: 'Flows' },
+                  { id: 4, label: 'Connections', short: 'Tools' },
+                  { id: 5, label: 'Validate & Export', short: 'Export' },
                 ].map(s => (
                   <button
                     type="button"
                     key={s.id}
+                    aria-label={s.label}
                     onClick={() => setField('step', s.id)}
                     aria-current={s.id === step ? 'step' : undefined}
                     className="flex flex-col items-center gap-1.5 cursor-pointer group"
                   >
                     <span className={`font-mono transition-colors ${s.id === step ? 'text-cyber-green font-bold' : 'text-zinc-400 group-hover:text-zinc-200'}`}>
-                      {s.label}
+                      <span className="hidden md:inline">{s.label}</span>
+                      <span className="md:hidden">{s.short}</span>
                     </span>
                     <div
-                      className={`w-12 sm:w-16 h-1 rounded-full transition-colors ${s.id <= step ? 'bg-cyber-green shadow-[0_0_8px_rgba(34,197,94,0.5)]' : 'bg-zinc-800'}`}
+                      className={`w-full max-w-16 h-1 rounded-full transition-colors ${s.id <= step ? 'bg-cyber-green shadow-[0_0_8px_rgba(34,197,94,0.5)]' : 'bg-zinc-800'}`}
                     />
                   </button>
                 ))}
@@ -390,6 +395,8 @@ function SwarmBuilderShell() {
                     setCustomIndustryPath={val => setField('customIndustryPath', val)}
                     showCustomCodeInput={showCustomCodeInput}
                     setShowCustomCodeInput={val => setField('showCustomCodeInput', val)}
+                    isCatalogLoading={isCatalogLoading}
+                    catalogLoadError={catalogLoadError}
                     onAiAssist={() => { void handleAiAssist(); }}
                     onLoadSwarmDetails={(path) => { void fetchSwarmDetails(path, true); }}
                     onNext={() => { setField('step', 2); scrollToWorkspace(); }}
@@ -456,7 +463,7 @@ function SwarmBuilderShell() {
               filteredTemplates={filteredTemplates}
               searchTerm={searchTerm}
               onSearchChange={value => setField('searchTerm', value)}
-              selectedTemplateId={selectedTemplateId}
+              selectedTemplateId={selectedTemplate?.id ?? null}
               selectedTemplate={selectedTemplate}
               isLoadingSwarmDetails={isLoadingSwarmDetails}
               loadedSwarmDetails={loadedSwarmDetails}
@@ -489,6 +496,7 @@ function SwarmBuilderShell() {
             <AgentEditor
               agent={editingAgent}
               rosterAgents={agents}
+              workflows={workflows}
               onClose={() => {
                 setField('isEditorModalOpen', false);
                 setField('editingAgent', null);
@@ -548,7 +556,7 @@ function SwarmBuilderShell() {
           </a>
         </div>
         <div className="text-[10px] font-mono text-zinc-600 tracking-widest uppercase">
-          AI-Tadpole-OS Swarm Architect • {dynamicRegistry.length || 81} Contract-Validated Industry Templates • {catalog.length || 342} Persona Catalog
+          AI-Tadpole-OS Swarm Architect • {dynamicRegistry.length || 100} Contract-Validated Industry Templates • {catalog.length || 399} Persona Catalog
         </div>
         <button
           type="button"

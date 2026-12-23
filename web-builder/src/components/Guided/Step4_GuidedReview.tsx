@@ -54,7 +54,7 @@ export default function Step4_GuidedReview({
     || (agent.mcpTools || []).some(grant => ['write', 'execute'].includes(activeTools.get(normalizeMcpGrant(grant)) || '')));
   const hasUnknownPermissions = agents.some(agent =>
     (agent.skills || ['read_file']).some(skill => !VALID_RUNTIME_CAPABILITIES.has(skill))
-    || (agent.mcpTools || []).some(grant => !activeTools.has(normalizeMcpGrant(grant))));
+    || (agent.mcpTools || []).some(grant => (activeTools.get(normalizeMcpGrant(grant)) ?? 'unknown') === 'unknown'));
   const disclosure = buildSwarmDisclosureSummary(agents, selectedConnectors, mcpCatalog);
 
   return (
@@ -150,7 +150,7 @@ export default function Step4_GuidedReview({
                   type="button"
                   onClick={() => {
                     if (issue.section === 'identity') onJumpToStep(1);
-                    else if (issue.section === 'agents') onJumpToStep(2);
+                    else if (issue.section === 'agents' || issue.id.startsWith('agent-mcp-oversight-required-')) onJumpToStep(2);
                     else if (issue.section === 'connectors') onJumpToStep(3);
                     else if (issue.section === 'workflows') onSwitchToAdvanced();
                     else onJumpToStep(1);

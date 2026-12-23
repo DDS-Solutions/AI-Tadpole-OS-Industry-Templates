@@ -82,7 +82,7 @@ export interface MCPToolDescriptor {
   id: string;
   name: string;
   description: string;
-  risk: 'read' | 'write' | 'execute';
+  risk: 'read' | 'write' | 'execute' | 'unknown';
   recommendedGoalIds?: string[];
 }
 

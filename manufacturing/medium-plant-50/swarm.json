@@ -19,6 +19,9 @@
     "support-support-infrastructure-maintainer"
   ],
   "global_workflows": [
+    "workflows/supply_chain_strategist.md",
+    "workflows/it_service_manager.md",
+    "workflows/infrastructure_maintainer.md",
     "workflows/maintenance_cycle.md"
   ],
   "version": "1.0.0",
@@ -47,5 +50,28 @@
     "model": "gemma4:31b-cloud",
     "provider": "ollama-cloud",
     "temperature": 0.4
+  },
+  "mission": "Predictive maintenance and supply chain orchestration for medium-sized facilities. Plant manager approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "supply_chain_strategist_review"
+      ],
+      "approver_role": "Plant manager",
+      "threshold": "Plant manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "specialized-supply-chain-strategist"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Plant manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
   }
 }

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
+  "id": "development-it-help-desk",
+  "name": "Internal IT Help Desk & Ticket Routing",
+  "description": "Triage employee technology requests, group possible outages and prepare safe first responses.",
+  "industry": "Software Development",
+  "tags": [
+    "it",
+    "support",
+    "service",
+    "desk",
+    "tickets",
+    "outages",
+    "helpdesk"
+  ],
+  "company_size": 25,
+  "version": "1.0.0",
+  "maturity": "verified",
+  "mission": "Triage employee technology requests, group possible outages and prepare safe first responses. IT service owner approval is required before anyone can change accounts, close incidents or issue a status notice.",
+  "defaults": {
+    "provider": "ollama-cloud",
+    "model": "gemma4:31b-cloud",
+    "temperature": 0.1,
+    "model_config": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 24
+    },
+    "model_config2": {
+      "provider": "ollama-cloud",
+      "model_id": "gemma4:31b-cloud",
+      "temperature": 0.1,
+      "max_turns": 16
+    },
+    "model_config3": {
+      "provider": "ollama",
+      "model_id": "gemma4:e4b",
+      "temperature": 0.1,
+      "max_turns": 24
+    }
+  },
+  "roster": [
+    {
+      "id": "it-help-desk-lead",
+      "path": "agents/it-help-desk-lead.json",
+      "supervisor": null,
+      "priority": "critical"
+    },
+    {
+      "id": "it-help-desk-analyst",
+      "path": "agents/it-help-desk-analyst.json",
+      "supervisor": "it-help-desk-lead",
+      "priority": "normal"
+    },
+    {
+      "id": "it-help-desk-reviewer",
+      "path": "agents/it-help-desk-reviewer.json",
+      "supervisor": "it-help-desk-lead",
+      "priority": "normal"
+    }
+  ],
+  "agents": [
+    "it-help-desk-lead",
+    "it-help-desk-analyst",
+    "it-help-desk-reviewer"
+  ],
+  "required_mcps": "mcps.json",
+  "global_workflows": [
+    "workflows/it_help_desk.md"
+  ],
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "it_help_desk_brief"
+      ],
+      "approver_role": "IT service owner",
+      "threshold": "IT service owner approval is required before anyone can change accounts, close incidents or issue a status notice.",
+      "gate_agent": "it-help-desk-lead"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "read_file",
+      "grep_search"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "IT service owner approval is required before anyone can change accounts, close incidents or issue a status notice."
+    ],
+    "egress_origins": []
+  },
+  "prompt_includes": [
+    "oversight-gate.md"
+  ],
+  "evals_path": "evals/scenarios.json"
+}

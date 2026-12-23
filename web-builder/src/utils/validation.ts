@@ -1,4 +1,4 @@
-import type { Agent, CompanyInfo, MCPConnector, ValidationIssue, WorkflowItem } from '../types';
+import type { Agent, CompanyInfo, MCPConnector, MCPToolDescriptor, ValidationIssue, WorkflowItem } from '../types';
 import { VALID_RUNTIME_CAPABILITIES, DANGEROUS_SKILL_SET } from '../constants/capabilities';
 import { extractMcpServerName, isValidMcpGrant, normalizeMcpGrant } from './mcpGrants';
 import {
@@ -150,7 +150,7 @@ export function inferProvider(modelId: string): string {
   throw new Error(`Choose an explicit provider for unrecognized model "${modelId}".`);
 }
 
-function tryNormalizeId(value: string | undefined): string | null {
+export function tryNormalizeId(value: string | undefined): string | null {
   if (!value) return null;
   const normalized = value.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
   return normalized || null;
@@ -501,7 +501,7 @@ export function validateSwarm(
 
   // 4. Connectors & MCP Tools Cross-Validation
   const activeServers = new Map<string, MCPConnector>();
-  const connectorToolsMap = new Map<string, { risk: 'read' | 'write' | 'execute'; connector: MCPConnector; name: string }>();
+  const connectorToolsMap = new Map<string, { risk: MCPToolDescriptor['risk']; connector: MCPConnector }>();
 
   for (const connectorId of selectedConnectors) {
     const conn = mcpCatalog.find(c => c.id === connectorId);
@@ -580,7 +580,7 @@ export function validateSwarm(
         if (sName && !serverNames.includes(sName)) {
           serverNames.push(sName);
         }
-        connectorToolsMap.set(t.id, { risk: t.risk, connector: conn, name: t.name });
+        connectorToolsMap.set(normalizeMcpGrant(t.id), { risk: t.risk, connector: conn });
       }
     }
     if (serverNames.length === 0) {
@@ -686,18 +686,16 @@ export function validateSwarm(
       } else {
         connectorGrantsCount.set(conn.id, (connectorGrantsCount.get(conn.id) || 0) + 1);
 
-        const toolDesc = connectorToolsMap.get(normalizedGrant);
-        if (toolDesc) {
-          if ((toolDesc.risk === 'write' || toolDesc.risk === 'execute') && !agent.requiresOversight) {
-            issues.push({
-              id: `agent-mcp-oversight-required-${cleanId}-${grant}`,
-              severity: 'error',
-              section: 'connectors',
-              itemId: agent.id,
-              message: `Agent "${agent.name}" has mutating MCP tool grant "${grant}". Human oversight must be enabled.`,
-              suggestedAction: 'Enable requires oversight for this agent in Roster.',
-            });
-          }
+        const risk = connectorToolsMap.get(normalizedGrant)?.risk ?? 'unknown';
+        if (risk !== 'read' && !agent.requiresOversight) {
+          issues.push({
+            id: `agent-mcp-oversight-required-${cleanId}-${grant}`,
+            severity: 'error',
+            section: 'connectors',
+            itemId: agent.id,
+            message: `Agent "${agent.name}" has ${risk === 'unknown' ? 'an unclassified' : 'a mutating'} MCP tool grant "${grant}". Human oversight must be enabled.`,
+            suggestedAction: 'In Agents, edit this specialist and enable Require operator oversight.',
+          });
         }
       }
     }

@@ -42,5 +42,34 @@
     "sales-quote-proposal-drafter"
   ],
   "id": "development-docs-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Software Studio: Client ticket triage, changelog release writing, and scope change-order drafting. Delivery manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/ticket_triage.md",
+    "workflows/release_notes.md",
+    "workflows/change_orders.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "ticket_triage_review"
+      ],
+      "approver_role": "Delivery manager",
+      "threshold": "Delivery manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "project-management-ticket-triage-pm"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Delivery manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

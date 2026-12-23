@@ -19,7 +19,7 @@ interface Step2TeamRecommendationsProps {
 
 export default function Step2_TeamRecommendations({
   agents,
-  catalogCount = 342,
+  catalogCount = 399,
   recommendedSpecialists,
   mcpCatalog = [],
   onRegenerateTeam,
@@ -84,7 +84,7 @@ export default function Step2_TeamRecommendations({
           <div className="space-y-1">
             <h3 className="text-base font-semibold text-white">No specialists currently selected</h3>
             <p className="text-xs text-zinc-400 max-w-md mx-auto">
-              Add a specialist from the {catalogCount || 342}-agent catalog or return to the business brief to regenerate recommendations.
+              Add a specialist from the {catalogCount || 399}-agent catalog or return to the business brief to regenerate recommendations.
             </p>
           </div>
           <button
@@ -108,7 +108,7 @@ export default function Step2_TeamRecommendations({
               || skills.some(skill => DANGEROUS_SKILL_SET.has(skill))
               || (agent.mcpTools || []).some(grant => ['write', 'execute'].includes(toolRisks.get(normalizeMcpGrant(grant)) || ''));
             const hasUnknownPermissions = skills.some(skill => !VALID_RUNTIME_CAPABILITIES.has(skill))
-              || (agent.mcpTools || []).some(grant => !toolRisks.has(normalizeMcpGrant(grant)));
+              || (agent.mcpTools || []).some(grant => (toolRisks.get(normalizeMcpGrant(grant)) ?? 'unknown') === 'unknown');
 
             return (
               <div

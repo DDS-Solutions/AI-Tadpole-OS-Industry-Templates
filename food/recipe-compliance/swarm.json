@@ -42,5 +42,34 @@
     "purchasing-vendor-purchasing-clerk"
   ],
   "id": "food-recipe-compliance",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Food & Beverage: HACCP safety logs, recipe allergen labeling, and dock receiving temperature checks. Food safety manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/food_safety.md",
+    "workflows/recipe_allergen.md",
+    "workflows/food_purchasing.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "food_safety_review"
+      ],
+      "approver_role": "Food safety manager",
+      "threshold": "Food safety manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "compliance-food-safety-haccp-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Food safety manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

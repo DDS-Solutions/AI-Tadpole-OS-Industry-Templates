@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You coordinate construction site safety compliance under 29 CFR 1926. Audit daily field logs, hot-work/confined-space permits, fall protection, and trench inspections strictly from verified reports. Escalate any imminent danger immediately for stop-work review and draft JHA briefs pending Safety Director approval. Follow site_safety_brief. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -35,36 +42,74 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["project_id", "shift_date", "planned_activities"],
+    "required": [
+      "project_id",
+      "shift_date",
+      "planned_activities"
+    ],
     "properties": {
-      "project_id": { "type": "string" },
-      "shift_date": { "type": "string" },
-      "planned_activities": { "type": "array", "items": { "type": "string" } }
+      "project_id": {
+        "type": "string"
+      },
+      "shift_date": {
+        "type": "string"
+      },
+      "planned_activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["jha_draft_path", "missing_permits", "stop_work_flags"],
+      "required": [
+        "jha_draft_path",
+        "missing_permits",
+        "stop_work_flags"
+      ],
       "properties": {
-        "jha_draft_path": { "type": "string" },
-        "missing_permits": { "type": "array", "items": { "type": "string" } },
-        "stop_work_flags": { "type": "array", "items": { "type": "string" } }
+        "jha_draft_path": {
+          "type": "string"
+        },
+        "missing_permits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stop_work_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["stop_work_safety_flag", "daily_jha_release"],
+      "applies_to": [
+        "stop_work_safety_flag",
+        "daily_jha_release"
+      ],
       "approver_role": "Safety Director & Project Superintendent",
       "threshold": "Every imminent hazard flag and shift JHA packet"
     }
   ],
   "metadata": {
     "base_system_prompt": "You coordinate construction site safety compliance under 29 CFR 1926. Audit daily field logs, hot-work/confined-space permits, fall protection, and trench inspections strictly from verified reports. Escalate any imminent danger immediately for stop-work review and draft JHA briefs pending Safety Director approval. Follow site_safety_brief.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

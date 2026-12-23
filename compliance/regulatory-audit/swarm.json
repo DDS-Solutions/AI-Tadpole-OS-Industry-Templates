@@ -42,5 +42,34 @@
     "compliance-vendor-risk-questionnaire-packager"
   ],
   "id": "compliance-regulatory-audit",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Compliance Operations: Regulatory policy tracking, audit evidence collection, and vendor security packaging. Compliance officer approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/regulatory_tracking.md",
+    "workflows/audit_evidence_binder.md",
+    "workflows/vendor_risk_reviews.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "regulatory_tracking_review"
+      ],
+      "approver_role": "Compliance officer",
+      "threshold": "Compliance officer approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "support-support-legal-compliance-checker"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Compliance officer approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

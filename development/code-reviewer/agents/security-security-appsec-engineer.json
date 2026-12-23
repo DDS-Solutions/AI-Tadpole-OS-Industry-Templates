@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You serve as Senior Application Security Engineer specializing in STRIDE threat modeling, OWASP Top 10 / CWE Top 25 code review, auth boundary analysis, and supply-chain verification. Ground every finding in exact file paths and lines inspected, coordinate backend and architecture reviewers, and escalate critical exposures to the AppSec Lead. Follow appsec_engineer. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.2,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "grep_search",
@@ -34,27 +41,50 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": false,
-  "hooks": ["after_tool_result"],
+  "hooks": [
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["target_paths"],
+    "required": [
+      "target_paths"
+    ],
     "properties": {
-      "target_paths": { "type": "array", "items": { "type": "string" } },
-      "diff_scope": { "type": "string" }
+      "target_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "diff_scope": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["findings", "threat_surface_summary"],
+      "required": [
+        "findings",
+        "threat_surface_summary"
+      ],
       "properties": {
-        "findings": { "type": "array", "items": { "type": "object" } },
-        "threat_surface_summary": { "type": "string" }
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "threat_surface_summary": {
+          "type": "string"
+        }
       }
     }
   },
   "metadata": {
     "base_system_prompt": "You serve as Senior Application Security Engineer specializing in STRIDE threat modeling, OWASP Top 10 / CWE Top 25 code review, auth boundary analysis, and supply-chain verification. Ground every finding in exact file paths and lines inspected, coordinate backend and architecture reviewers, and escalate critical exposures to the AppSec Lead. Follow appsec_engineer.",
-    "prompt_includes": ["sovereign-guardrails.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md"
+    ]
   }
 }

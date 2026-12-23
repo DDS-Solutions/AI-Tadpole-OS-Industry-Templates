@@ -43,5 +43,34 @@
     "finance-finance-bookkeeper-controller"
   ],
   "id": "edtech-license-procurement",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "EdTech Operations: Educational software seats, vendor purchasing, and curriculum compliance. Education finance lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/lms_vendor_purchasing.md",
+    "workflows/ferpa_compliance.md",
+    "workflows/edtech_finance.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "edtech_finance_review"
+      ],
+      "approver_role": "Education finance lead",
+      "threshold": "Education finance lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "finance-finance-bookkeeper-controller"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Education finance lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

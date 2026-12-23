@@ -43,5 +43,34 @@
     "finance-finance-bookkeeper-controller"
   ],
   "id": "transportation-fleet-purchasing",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Transportation: Bulk diesel fuel contracts, fleet replacement leasing, and carrier AP. Fleet maintenance lead approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/bulk_fuel_purchasing.md",
+    "workflows/trailer_maintenance.md",
+    "workflows/freight_ap.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "trailer_maintenance_review"
+      ],
+      "approver_role": "Fleet maintenance lead",
+      "threshold": "Fleet maintenance lead approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "operations-fleet-maintenance-scheduler"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Fleet maintenance lead approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

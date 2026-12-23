@@ -43,5 +43,34 @@
     "finance-job-costing-estimator"
   ],
   "id": "engineering-parts-procurement",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Engineering & Architecture: Subcontractor bid leveling, procurement, and materials purchasing. Procurement manager approval is required before releasing the draft or acting on the findings.",
+  "global_workflows": [
+    "workflows/construction_purchasing.md",
+    "workflows/bid_leveling.md",
+    "workflows/jobsite_ap.md"
+  ],
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "construction_purchasing_review"
+      ],
+      "approver_role": "Procurement manager",
+      "threshold": "Procurement manager approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "purchasing-vendor-purchasing-clerk"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file",
+      "write_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Procurement manager approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

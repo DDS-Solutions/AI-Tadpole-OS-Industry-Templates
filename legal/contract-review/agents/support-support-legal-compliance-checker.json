@@ -10,19 +10,26 @@
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:31b-cloud",
+    "systemPrompt": "You maintain legal docket and contractual notice calendars. Extract notice periods, renewal windows, filing deadlines, and jurisdiction holiday rules strictly from source records, calculate conservative reminder buffers, and write verification logs for supervising counsel. Follow docket_compliance. Operate strictly within verified inputs, approved SOPs, and local workspace records. Separate confirmed facts from assumptions and escalate ambiguity or policy conflicts instead of guessing. Require explicit human approval before writing external deliverables, altering production state, committing binding terms, or handling regulated records.",
+    "maxTurns": 24
   },
   "model_config2": {
     "provider": "ollama-cloud",
     "model_id": "gemma4:31b-cloud",
     "temperature": 0.1,
-    "max_turns": 16
+    "max_turns": 16,
+    "modelId": "gemma4:31b-cloud",
+    "maxTurns": 16
   },
   "model_config3": {
     "provider": "ollama",
     "model_id": "gemma4:e4b",
     "temperature": 0.1,
-    "max_turns": 24
+    "max_turns": 24,
+    "modelId": "gemma4:e4b",
+    "maxTurns": 24
   },
   "skills": [
     "read_file",
@@ -35,36 +42,73 @@
   "status": "idle",
   "mcp_tools": [],
   "requires_oversight": true,
-  "hooks": ["before_file_write", "after_tool_result"],
+  "hooks": [
+    "before_file_write",
+    "after_tool_result"
+  ],
   "input_schema": {
     "type": "object",
-    "required": ["matter_id", "source_documents"],
+    "required": [
+      "matter_id",
+      "source_documents"
+    ],
     "properties": {
-      "matter_id": { "type": "string" },
-      "source_documents": { "type": "array", "items": { "type": "string" } },
-      "jurisdiction": { "type": "string" }
+      "matter_id": {
+        "type": "string"
+      },
+      "source_documents": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "jurisdiction": {
+        "type": "string"
+      }
     }
   },
   "output_contract": {
     "schema": {
       "type": "object",
-      "required": ["deadlines", "unresolved_dates", "calendar_draft_path"],
+      "required": [
+        "deadlines",
+        "unresolved_dates",
+        "calendar_draft_path"
+      ],
       "properties": {
-        "deadlines": { "type": "array", "items": { "type": "object" } },
-        "unresolved_dates": { "type": "array", "items": { "type": "string" } },
-        "calendar_draft_path": { "type": "string" }
+        "deadlines": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "unresolved_dates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calendar_draft_path": {
+          "type": "string"
+        }
       }
     }
   },
   "oversight_policies": [
     {
-      "applies_to": ["docket_filing_schedule", "statutory_deadline_entry"],
+      "applies_to": [
+        "docket_filing_schedule",
+        "statutory_deadline_entry"
+      ],
       "approver_role": "Supervising Attorney or Senior Paralegal",
       "threshold": "All court deadlines and contract notice opt-out dates"
     }
   ],
   "metadata": {
     "base_system_prompt": "You maintain legal docket and contractual notice calendars. Extract notice periods, renewal windows, filing deadlines, and jurisdiction holiday rules strictly from source records, calculate conservative reminder buffers, and write verification logs for supervising counsel. Follow docket_compliance.",
-    "prompt_includes": ["sovereign-guardrails.md", "oversight-gate.md"]
+    "prompt_includes": [
+      "sovereign-guardrails.md",
+      "oversight-gate.md"
+    ]
   }
 }

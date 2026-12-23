@@ -1,8 +1,8 @@
 {
   "$schema": "https://tadpoleos.dev/schemas/swarm-v1.json",
-  "name": "Drug Discovery & FDA Guidelines Indexer",
+  "name": "Pharmaceutical Literature & Citation Review",
   "version": "1.0.0",
-  "description": "Knowledge Work: Clinical study parsing, FDA protocol mapping, and compliance synthesis.",
+  "description": "Deduplicate published references and trace corrections and retractions for research library review.",
   "industry": "Pharmaceuticals",
   "tags": [
     "pharma",
@@ -38,8 +38,34 @@
   ],
   "required_mcps": "mcps.json",
   "global_workflows": [
+    "workflows/healthcare_marketing_compliance.md",
+    "workflows/marketing_marketing_baidu_seo_specialist.md",
+    "workflows/sales_sales_discovery_coach.md",
     "workflows/fda_review_sop.md"
   ],
   "id": "pharma-research-synthesizer",
-  "maturity": "starter"
+  "maturity": "starter",
+  "mission": "Deduplicate published references and trace corrections and retractions for research library review. Research librarian approval is required before releasing the draft or acting on the findings.",
+  "evals_path": "evals/scenarios.json",
+  "oversight_policies": [
+    {
+      "applies_to": [
+        "healthcare_marketing_compliance_review"
+      ],
+      "approver_role": "Research librarian",
+      "threshold": "Research librarian approval is required before releasing the draft or acting on the findings.",
+      "gate_agent": "specialized-healthcare-marketing-compliance"
+    }
+  ],
+  "disclosure": {
+    "capabilities": [
+      "grep_search",
+      "read_file"
+    ],
+    "mcp_grants": [],
+    "oversight_gates": [
+      "Research librarian approval is required before releasing the draft or acting on the findings."
+    ],
+    "egress_origins": []
+  }
 }

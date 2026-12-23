@@ -80,7 +80,7 @@ export function useCatalogAssets({ state, dispatch, setField }: UseCatalogAssets
 
   const needsCatalog = state.isCatalogModalOpen || (state.hasSelectedMode && (
     (state.experienceMode === 'guided' && state.guidedStep >= 1) ||
-    (state.experienceMode === 'advanced' && state.step === 2)
+      (state.experienceMode === 'advanced' && state.step <= 2)
   ));
   const isCatalogLoading = Boolean(needsCatalog && state.catalog.length === 0 && !state.catalogLoadError);
 

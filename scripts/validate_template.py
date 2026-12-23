@@ -14,6 +14,13 @@ from typing import Any
 
 import jsonschema
 
+# ModelConfig is camelCase in the Rust consumer. The registry contract uses snake_case.
+MODEL_CONFIG_ALIASES = {
+    "model_id": "modelId", "system_prompt": "systemPrompt", "max_turns": "maxTurns",
+    "max_tokens": "maxTokens", "base_url": "baseUrl", "context_window": "contextWindow",
+    "input_cost_per_m": "inputCostPerM", "output_cost_per_m": "outputCostPerM",
+}
+
 try:
     from scripts.capabilities import DANGEROUS_CAPABILITY_IDS, VALID_CAPABILITY_IDS
     from scripts._generated_contract import (
@@ -411,6 +418,9 @@ def _validate_model_config_slot(
     errors: list[str] = []
     if not isinstance(cfg, dict):
         return [f"{slot_name} must be an object"]
+    for key, alias in MODEL_CONFIG_ALIASES.items():
+        if alias in cfg and cfg[alias] != cfg.get(key):
+            errors.append(f"{slot_name}.{alias} disagrees with {key}")
     required_keys = ("provider", "model_id", "system_prompt") if require_prompt else ("provider", "model_id")
     for key in required_keys:
         value = cfg.get(key)
